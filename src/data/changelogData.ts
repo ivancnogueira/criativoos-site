@@ -45,6 +45,45 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.1.4",
+    anchor: "v1-1-4",
+    date: "2026-11-28",
+    summary:
+      "Desbloqueio completo do GPT/Codex com auto-aprovação segura para geração visual, OpenCode isolado em sandbox XDG, failover multi-conta Google contra Verification Required (HTTP 403), esforços dinâmicos reais incluindo Extra Alto (-xhigh), colagem de imagens Ctrl+V e correção dos previews multi-servidor.",
+    notices: [
+      "A atualização **v1.1.4** consolida todas as correções de compatibilidade entre provedores (GPT/Codex, OpenCode, Gemini/Antigravity), estabilidade do pool de contas e melhorias diretas de usabilidade no chat.",
+    ],
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Esforços Dinâmicos por Modelo (incluindo Extra Alto):** o seletor de modelos passa a puxar e exibir apenas os esforços realmente suportados pelo modelo escolhido (inclusive `-xhigh` / **Extra Alto**), preservando o nível configurado pelo usuário mesmo em turnos leves.",
+          "**Colagem de Imagens via Ctrl+V no Chat:** cole capturas de tela ou imagens da área de transferência diretamente na caixa de mensagem com upload instantâneo e miniatura pronta para envio.",
+          "**Comando `/compact` no Composer:** disponível diretamente no autocomplete `/` e no envio rápido para compactar/reiniciar o contexto mantendo todo o histórico visual intacto.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**OpenCode 100% Isolado em Sandbox XDG:** criação de diretório dedicado dentro do workspace (`dados/opencode/`) evitando herança de MCPs globais externos da máquina e negando ferramentas ociosas em turnos leves.",
+          "**Antigravity Leve & Prioridade de Geração Nativa:** turnos leves desativam 42 ferramentas internas e priorizam Code Assist REST quando compatível; `generate_image` prioriza a conta conectada antes de acionar API Keys pagas e pula pré-geração duplicada quando o modelo já utiliza MCP nativo.",
+          "**Cotas Instantâneas & Previews Multi-Servidor:** janelas de cota hidratam imediatamente a partir do cache ao abrir os anéis laterais e todos os previews da Biblioteca, composer, Workflows e Social Studio roteiam corretamente pelo servidor ativo.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Desbloqueio Total GPT/Codex e Criação Visual:** envio de `capabilities: { experimentalApi: true }` em `initialize` (fim do erro `thread/start.dynamicTools`), política `on-request` com annotations MCP seguras e auto-aprovação restrita às ferramentas do estúdio (`generate_image`), mantendo execução arbitrária de shell bloqueada.",
+          "**Failover Multi-Conta Google para `HTTP 403 / Verification Required`:** detecção automática de conta com verificação exigida, cooldown temporário de 15 minutos e troca transparente para outra conta saudável no pool.",
+          "**Fila FIFO Limpa Após Erros & Fim de Bolhas Vazias:** tarefas iniciadas no chat saem automaticamente de `pendente` quando o turno falha ou é cancelado, e separadores Markdown `---` deixam de criar bolhas vazias abaixo de tabelas.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.3",
     anchor: "v1-1-3",
     date: "2026-11-28",
