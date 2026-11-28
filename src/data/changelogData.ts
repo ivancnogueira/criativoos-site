@@ -45,6 +45,40 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.1.6",
+    anchor: "v1-1-6",
+    date: "2026-11-28",
+    summary:
+      "Correção de schema aberto no conector MCP tool_call (desbloqueando OmniFlash generate_video, Remotion, FFmpeg e ferramentas lazy no Antigravity) e exposição direta de generate_video para o Diretor & Editor de Vídeo.",
+    notices: [
+      "A atualização **v1.1.6** elimina a rejeição de parâmetros dinâmicos em chamadas lazy MCP (`additional properties ... not allowed`) e coloca o motor de vídeo OmniFlash disponível diretamente para o agente especialista.",
+    ],
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "Exposição direta (eager) da ferramenta generate_video para o Diretor & Editor de Vídeo no servidor MCP criativo_studio, mantendo o catálogo enxuto dentro do teto de 15 ferramentas.",
+          "Suporte a arguments_json (objeto serializado em texto) em tool_call e no LazyToolRouter como alternativa segura para provedores e pontes MCP.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "Formatação aberta automática para objetos aninhados sem propriedades declaradas no MCP tools/list (additionalProperties: true sem properties: {}) e fallback { type: \"object\" } no sanitizador Gemini.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Desbloqueio imediato de generate_video (OmniFlash), exec_remotion_render, exec_ffmpeg_edit, read_image e list_library_folders via tool_call no Antigravity, corrigindo o erro de validação de schema em arguments.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.5",
     anchor: "v1-1-5",
     date: "2026-11-28",
