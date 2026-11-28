@@ -45,6 +45,43 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.1.5",
+    anchor: "v1-1-5",
+    date: "2026-11-28",
+    summary:
+      "Envio progressivo em tempo real de cada fala intermediária no chat, remoção do limite de caracteres por mensagem com contexto de até 1 milhão de tokens, captura automática de imagens geradas pelo Antigravity para Biblioteca, anexos visuais nativos no Codex e preservação exata de arquivos selecionados.",
+    notices: [
+      "A atualização **v1.1.5** aproxima a fluidez da conversa em tempo real durante execuções multi-etapa e elimina cortes prematuros de histórico em briefings longos.",
+    ],
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "Envio progressivo das falas intermediárias no chat: textos produzidos pelo agente antes ou entre chamadas de ferramentas já aparecem e são salvos no chat antes do término do turno, mantendo o painel de ferramentas em andamento logo abaixo e sem duplicar na resposta final.",
+          "Streaming ao vivo (onDelta) conectado ao ChatGPT/Codex App Server com envio nativo de anexos visuais em blocos localImage (e fallback automático).",
+          "Captura automática com deduplicação SHA-1 para imagens salvas pelo Antigravity em pastas internas (dados/.light-cwd, agent-sandbox ou antigravity-acp/brain), movendo-as para saidas/artes/ e registrando na Biblioteca.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "Remoção do truncamento artificial por mensagem no modo de ação (historyMaxChars: 0, historyLimit: 20) e orçamentos de janela atualizados para até 1 milhão de tokens, com preservação início + fim (head + tail) em turnos leves.",
+          "Exibição detalhada de chamadas via roteador lazy no Codex (tool_call:<ferramenta>) e regra de parada imediata em erros de conta, verificação (HTTP 403), cota (HTTP 429) ou chave ausente.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Preservação exata dos arquivos escolhidos via attach_files_to_response no CriativoStudioMcpBridge (impedindo a exibição de tentativas descartadas ou duplicadas no chat) e correção da rota fallback /api/arquivos/raw?path=.",
+          "Retomadas visuais curtas como 'tente novamente' e 'novamente' deixam de cair em modo leve no Antigravity e mantêm o MCP ativo com bloqueio do subagente nativo image-generator.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.4",
     anchor: "v1-1-4",
     date: "2026-11-28",
