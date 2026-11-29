@@ -45,6 +45,51 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.1.7",
+    anchor: "v1-1-7",
+    date: "2026-11-28",
+    summary:
+      "Novos agentes Criador de Criativos & Equipes (arquiteto_criativos na tela + Novo Criativo) e Produtor de Cenas IA (produtor_cenas_ia com catálogo de 39 técnicas cinematográficas para Gemini API e Google Flow), correção definitiva do reinício automático do atualizador no Windows, geração direta de vídeos OmniFlash (`steps[].content[].uri`) sem timeout falso, prévia animada de geração de vídeo, diagnóstico explícito de falhas em ferramentas, ativação automática do navegador no Google Flow, fim dos falsos positivos de reCAPTCHA invisível, destravamento da preparação de contexto, isolamento do indicador de execução por conversa, botão Encerrar na Fila, `thoughtSignature` na Gemini API e tela de Atualizações no estilo do site.",
+    notices: [
+      "Quem estiver em versões até a **v1.1.6** deve baixar e rodar o instalador da **v1.1.7** uma última vez para substituir o lançador antigo de atualização no Windows; a partir dela, o botão **Reiniciar para atualizar** passa a reabrir o aplicativo automaticamente.",
+    ],
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Criador de Criativos & Equipes (`arquiteto_criativos`):** novo fluxo padrão **Criar com IA** em **+ Novo Criativo** (com aba **Formulário Manual** preservada) para montar desde um Criativo especialista até equipes completas com pasta na sidebar, habilidades, rotinas e canal compartilhado, com trava anti-escalonamento e confirmação humana para exclusões.",
+          "**Produtor de Cenas IA (`produtor_cenas_ia`):** novo especialista do Estúdio de Vídeo com catálogo nativo de 39 técnicas cinematográficas (`list_video_techniques`), geração via Gemini API (`generate_video`) e Google Flow (`criativo_browser`), continuidade por último frame e handoff estruturado com roteiristas e `editor_video`.",
+          "Tela de Atualizações redesenhada no estilo do Changelog oficial com filtros (**Tudo**, **Novidades**, **Melhorias**, **Correções**), busca rápida e destaque de versão ativa.",
+          "Botão **Encerrar** na listagem e no painel lateral de **Sub-tarefas Paralelas & Fila** para descartar tarefas presas ou em erro com atualização imediata no topo.",
+          "Card animado de prévia em tempo real durante a geração de vídeos no chat (`generate_video`, Remotion e FFmpeg) com formato (`9:16`, `16:9`, `1:1`) e etapa atual.",
+          "Preview renderizado nativo para arquivos `.html` no Painel de Prévia (alternância **Prévia | Código** com recarregamento) e lista compacta expansível para etapas de ferramentas ao vivo.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "Setup de turno protegido por timeouts defensivos de 4s nas consultas de provedores/MCP e prioridade da conta Google/Antigravity conectada para modelos próprios.",
+          "Chamadas HTTP do chat sem teto artificial de 180s com `AbortController` individual por conversa, cancelamento de jobs em segundo plano no **Interromper turno** e exibição explícita do erro diretamente abaixo das etapas de ferramenta.",
+          "Migração dos fluxos de transcrição de áudio/vídeo (`video_transcribe_words`) e fallbacks internos de `gemini-2.5-*` para `gemini-3.8-flash` e `gemini-3-pro-image`, navegador integrado mais responsivo (~20 FPS) e streaming HTTP `206 Partial Content` (`Range`) para carregar vídeos MP4 instantaneamente no chat.",
+          "Diretor & Editor de Vídeo reforçado com direção cinematográfica em 3 atos, continuidade pelo último frame e transições/pan suaves nas composições Remotion.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Detector anti-CAPTCHA atualizado para ignorar `reCAPTCHA Enterprise` invisível/oculto e pausar apenas quando um desafio visual real aparece na tela.",
+          "Auto-updater Windows corrigido via lançador invisível desacoplado (`wscript.exe` / fallback `cmd`) que sobrevive ao fechamento do app, aplica o instalador e reabre automaticamente.",
+          "Isolamento do estado de envio por chat (evitando que todos os agentes exibam **Executando...**), interrupção instantânea no botão **Interromper turno** e preservação de `thoughtSignature` em tool calls do `GeminiProvider`.",
+          "Parser, polling e imagens de referência do `generate_video` (`gemini-omni-1.2-flash`) corrigidos para extrair `steps[].content[].uri` e enviar imagens no formato multimodal `input[]`, eliminando o falso timeout de 5 minutos e o erro `Unknown parameter 'image_inputs'`.",
+          "Ativação automática do navegador integrado (`criativo_browser`) em pedidos de Google Flow, suporte completo a envio de arquivos via `FileChooser` CDP, proteção `keepAliveTimeout` (`120s`) na ponte MCP contra quedas `Transport send error` e tela cheia de vídeos desbloqueada no App Desktop.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.6",
     anchor: "v1-1-6",
     date: "2026-11-28",
