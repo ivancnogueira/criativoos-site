@@ -45,6 +45,44 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.1.8",
+    anchor: "v1-1-8",
+    date: "2026-11-29",
+    summary:
+      "Runtimes autônomos completos para Codex (pacote completo preservando codex-code-mode-host.exe para despacho MCP em modo ação e auto-reparo automático) e Claude Code 100% standalone sem exigir Node ou npm, operação segura em Pasta Autorizada para todas as plataformas (5 primitivas condicionais fs_list, fs_read, fs_mkdir, fs_move e fs_delete com anti-symlink e confirmação humana + paridade nativa no Codex, Claude Code e OpenCode/Antigravity ACP), leitura de vídeos locais e links internos /api/arquivos/raw no read_video com trava anti-SSRF intacta, busca de ferramentas aprimorada no tool_search (Catalogo:, BM25 lexical e sinônimos PT/EN) e miniaturas com frame real dos vídeos MP4 na Biblioteca e Galeria.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Claude Code 100% standalone sem Node/npm:** instalador direto do pacote oficial por plataforma com validação criptográfica (SHA-512/SHA-1) e detecção direta em `node_modules` quando `.bin` estiver ausente.",
+          "**Ferramentas seguras de sistema de arquivos (`fs_list`, `fs_read`, `fs_mkdir`, `fs_move`, `fs_delete`):** expostas condicionalmente apenas para agentes com **Pasta Autorizada** ou acesso ampliado (`0` bytes extras no catálogo padrão), com proteção anti-symlink via `realpathSync`, movimento entre volumes (`EXDEV`) e confirmação humana obrigatória antes de exclusões.",
+          "**Paridade nativa de Pastas Autorizadas em todas as CLIs:** Codex (`workspace-write` + `writable_roots` e aprovação granular), Claude Code (`--add-dir` e `--tools`/`--allowedTools` filtrados por leitura ou escrita) e OpenCode/Antigravity ACP (`additionalDirectories` e validação granular em `session/request_permission`).",
+          "**`tool_search` inteligente (`Catalogo:` + BM25 + sinônimos PT/EN):** índice compacto diretamente na descrição da busca com pontuação BM25 lexical e expansão bidirecional de termos em português e inglês sem estourar o orçamento de contexto.",
+          "**Miniaturas reais para vídeos MP4:** exibição do primeiro frame real dos vídeos na lista lateral da **Biblioteca** e na galeria **Arquivos, ImagePaths & Entregáveis** usando streaming por faixa (`HTTP 206`) com selo discreto de reprodução.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "Pré-instalação e auto-reparo sequencial silencioso em segundo plano no boot para os runtimes **OpenCode**, **Antigravity**, **Codex** e **Claude** sem bloquear a abertura do Cockpit Web nem exibir janelas no Windows.",
+          "Compactação automática de subdescrições de ferramentas extensas (`criativo_browser`) no catálogo MCP padrão para liberar folga no orçamento de contexto (`check:context-budget`).",
+          "Injeção explícita das **Pastas Autorizadas** e permissões (`somente leitura` vs `leitura e escrita`) também no contexto completo de turno e no executor de rotinas/fila em segundo plano.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Pacote standalone completo do **Codex CLI** (`codex-package` preservando `codex-code-mode-host.exe`, `rg.exe` e recursos irmãos no Windows) com auto-reparo automático de instalações parciais, mantendo `code_mode_host` ativo em turnos de ação para ferramentas MCP dos modelos GPT e desligado em respostas leves.",
+          "Suporte no `read_video` para caminhos locais autorizados, URLs `file://` e rotas internas `/api/arquivos/raw?path=`, mantendo a proteção anti-SSRF intacta para endereços externos e rotas loopback arbitrárias.",
+          "Remoção de referências a ferramentas inexistentes (`ler_arquivo`, `listar_arquivos`) do núcleo de instruções do roteador lazy.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.7",
     anchor: "v1-1-7",
     date: "2026-11-28",
