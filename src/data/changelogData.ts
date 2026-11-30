@@ -45,6 +45,48 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.1.9",
+    anchor: "v1-1-9",
+    date: "2026-11-29",
+    summary:
+      "Modo Claro real completo com alternância circular animada no cabeçalho e janela Desktop nativa sincronizada, logos locais reais para os 266 aplicativos da Loja (incluindo CoinMarketCap, Datadog EU, HubSpot e Mem0), conexão em 1 clique para servidores MCP públicos, síntese de voz real com Fish Audio e validação de API ElevenLabs, suporte OAuth 2.1 CIMD + Relay e Client ID customizável, aba Habilidades redesenhada e unificada em 3 colunas com descoberta sob demanda (list_skills), modelos de Criativos integrados ao Criador de Criativos com exportação JSON, páginas em largura total e tooltips globais arredondados.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Modo Claro real em todo o aplicativo:** alternador circular animado no cabeçalho (AnimatedThemeToggler) alterna entre os temas Claro, Carbon Dark e Alto Contraste com transição fluida, persistência imediata e sincronização na barra nativa do aplicativo Desktop.",
+          "**266 logos reais locais na Loja:** logotipos oficiais armazenados diretamente no aplicativo para carregamento instantâneo e offline, servidos com contraste equilibrado em tema claro e escuro (incluindo suporte MIME dedicado para `.ico`).",
+          "**Quatro novos conectores e conexão pública em 1 clique:** adicionados `CoinMarketCap`, `Datadog EU`, `HubSpot` e `Mem0`, além de fluxo direto sem credenciais (`none`) para os 14 servidores HTTP públicos que não exigem login.",
+          "**Voz real e validação na Loja:** síntese de voz MP3 operacional com **Fish Audio** e validação real de chave de API para **Fish Audio** e **ElevenLabs** antes de salvar no Cofre.",
+          "**OAuth 2.1 CIMD, Relay e callback resiliente:** suporte a Client ID Metadata Document, variáveis configuráveis de relay, campo opcional de Client ID próprio no detalhe do app e isenção controlada da rota de callback preservando validação PKCE de `state`.",
+          "**Descoberta sob demanda de habilidades (`list_skills`):** os Criativos agora consultam habilidades instaladas pelo `tool_search` somente quando necessário (`readOnlyHint: true`), mantendo o orçamento enxuto de contexto e respeitando o licenciamento dos pacotes modulares.",
+          "**Tooltips arredondados globais e popover de Criativos:** camada global de tooltips no estilo do card de Uso e Cotas, além de popover animado no rodapé das habilidades listando todos os Criativos vinculados.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Aba Habilidades unificada e redesenhada em Catálogo:** grade full-width em 3 colunas (4 colunas em telas ultrawide), cartões editoriais em 3 zonas com ícones por categoria, chips de filtro rápido, Pacotes Modulares e modal completo de inspeção do `SKILL.md` (com remoção definitiva da aba duplicada em Integrações).",
+          "**Unificação no Criador de Criativos:** modelos prontos, filtros e importação via GitHub agora moram dentro de `+ Novo Criativo -> Formulário Manual` com duplicação em 1 clique e exportação direta de arquivo `.criativo.json`, deixando a Loja focada em **Apps** e **Habilidades**.",
+          "**Páginas em largura total e destaque de seleção:** Biblioteca, Fila, Uso, Integrações, Galeria de Métricas, Comentário -> Direct, Configurações e Automações padronizadas em largura completa (`w-full`) com indicador visual nítido nas barras laterais.",
+          "**Comandos de sessão em canais e fluxos de conector:** comandos `/compact`, `/compactar` e `/novo` disponíveis no menu `/` também dentro de canais em equipe (distinguindo compactação de nova conversa), **GitHub** priorizando Token Pessoal e aviso explícito de compatibilidade para aplicativos exclusivos do macOS.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Autenticação corrigida para **Omnisend**, **HighLevel** e **Tessie**, que utilizam fluxo primário por chave de API.",
+          "Seletor de aparência nas Configurações agora aplica e salva o tema escolhido em toda a interface e janela Desktop, em vez de afetar apenas o editor de Fluxos.",
+          "Contagem de Criativos vinculados e avatares nas habilidades agora ignora assistentes internos ocultos e canonicaliza vínculos por `agente_id` (com fallback seguro por nome), mantendo cartão e popover 100% consistentes.",
+          "Ajustado o contraste de avisos do banner de novidades no tema claro com tokens semânticos nativos.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.8",
     anchor: "v1-1-8",
     date: "2026-11-29",
