@@ -45,6 +45,46 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.0",
+    anchor: "v1-2-0",
+    date: "2026-11-30",
+    summary:
+      "Lançamento oficial dos Fluxos Instagram Pro (fora do BETA): Central 'Minhas Automações' estilo ManyChat com Pastas, Lixeira, 5 Templates em 1 clique e miniaturas reais dos Posts/Reels da Meta API; Construtor Híbrido Split-Screen com Mockup Interativo de iPhone ao vivo e Canvas Visual em Grafo sem perda de dados; novos gatilhos para Stories, Palavra-chave na DM e Resposta Padrão com cooldown; Follow-Gate, coleta CRM, moderação automática de spam, tracking seguro de CTR (Zero-IP), entregáveis PDF A4 via GitHub Pages Whitelist, paginação real de logs e Relay SSE escalável em tempo real.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Central 'Minhas Automações' estilo ManyChat (fora do BETA):** interface full-width em Dual-Theme Claro e Escuro com busca, filtros por gatilho e estado (`LIVE`/`PAUSADA`/`RASCUNHO`), alternância Lista/Grade, Pastas, Lixeira com restauração/purga, duplicação, métricas reais (Execuções, Abertura 24h e CTR) e 5 templates prontos em 1 clique.",
+          "**Catálogo real de Posts e Reels da Meta API:** carregamento direto de publicações, Reels, legendas, miniaturas e avatar do perfil (compatível com Instagram Login e Facebook Page) via proxy seguro anti-CORS/anti-SSRF e painel de Saúde Meta com botão **Sincronizar Comentários Agora**.",
+          "**Construtor Guiado Split-Screen + Preview de iPhone ao vivo:** editor dedicado com seletor visual de publicações, chips de palavras-chave, respostas públicas rotativas, Follow-Gate (*Seguir antes de receber o link*), captura de e-mail/WhatsApp no CRM, modal **Adicionar um link** (até 3 botões) e mockup interativo de iPhone alternando `Publicação`, `Comentários` e `DM`.",
+          "**Construtor Visual em Grafo (Canvas Híbrido Lossless):** edição em canvas com pan/zoom, arrastar nós, auto-layout **Organizar (Tidy)**, conexões por botão, inspetor completo de 9 blocos (incluindo ramificação `branch_buttons`), validador pré-ativação dos limites da Meta e botão **Simular (Dry-Run)** direto na barra superior.",
+          "**Novos gatilhos de Stories, DM Keyword e Resposta Padrão:** automações para Respostas e Menções em Stories (`story_reply` / `story_mention`), palavras-chave diretas na DM (`dm_keyword`) e Resposta Padrão (`default_reply` na aba Básico) com cooldown anti-spam por contato.",
+          "**Moderação automática de comentários e Tracking Seguro CTR:** ocultação automática (`hide=true`, fail-open) de comentários com links, telefones, palavras proibidas ou após responder (inclusive spam sem match de palavra-chave), rastreamento de cliques/CTR via `/api/instagram/t/:token` (Zero-IP, anti-open-redirect) e cancelamento automático de follow-ups quando o seguidor clica ou responde.",
+          "**Entregáveis Públicos em PDF A4 via GitHub Pages Whitelist:** gere PDFs A4 nativos e páginas web públicas direto pelo Diretor de Entregáveis com publicação restrita a repositórios autorizados em **Apps -> GitHub**, verificação híbrida de propagação e vínculo em 1 clique nos botões da DM.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Conexão Meta simplificada e Relay SSE escalável:** tela redesenhada em 2 modos principais (PC e VPS) com Relay SSE em tempo real (`<1s`), reconexão com backoff exponencial + jitter (10s a 5min), opção de fallback automático para Modo 1 após 60s offline e Modo 3 disponível em *Opções avançadas*.",
+          "**Métricas SQL reais e logs paginados no servidor:** contadores de DMs enviadas agora isolam exclusivamente envios reais da Meta (`private_reply` + `dm_24h`), acompanhados de filtros por categoria e paginação server-side (25/50/100/200 itens por página).",
+          "**Atualização reativa em tempo real e handoff para Criativos IA:** a central de Fluxos Instagram escuta eventos WebSocket (`comment_dm:updated`) com debounce e o bloco `handoff_agent` aciona o executor real de Criativos dentro da janela oficial de 24h.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Blindagem anti-duplicação em DMs cobrindo eventos concorrentes (`standby` + `messaging` + poller), deduplicação por `messageId`, mutex por contato, debounce de re-clique, supressão de texto espelho de botão e persistência real de `ig_user_id` após divergência de IGSID entre comentário e Direct.",
+          "Corrigidos o bug SQL de polling em `MetaCommentPollingWorker`, a normalização unificada de `conta_id` em regras/configurações/analytics, o pause em `waiting_input` para botões `postback` de `send_message` e o Simulador Dry-Run para todos os 5 tipos de gatilho.",
+          "Eliminados disparos indevidos de OAuth no navegador para servidores configurados com PAT/API Key e adicionado auto-bootstrap automático ao publicar no GitHub Pages em repositórios recém-criados.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.1.9",
     anchor: "v1-1-9",
     date: "2026-11-29",
