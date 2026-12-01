@@ -1,21 +1,101 @@
-import React, { useEffect, useState } from "react";
-import { HomePage } from "./pages/HomePage";
-import { ThankYouPage } from "./pages/ThankYouPage";
-import { SupportCenterPage } from "./pages/SupportCenterPage";
-import { SupportAdminPage } from "./pages/SupportAdminPage";
-import { ChangelogPage } from "./pages/ChangelogPage";
-import { PresentationMigrationPage } from "./pages/PresentationMigrationPage";
-import { PresentationBlackPage } from "./pages/PresentationBlackPage";
-import { PresenterScriptPage } from "./pages/PresenterScriptPage";
-import { WhatsAppCampaignKitPage } from "./pages/WhatsAppCampaignKitPage";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { RouteSeoSync } from "./components/seo/RouteSeoSync";
+import { SiteVariantProvider, useSiteVariant } from "./context/SiteVariantContext";
+
+const IS_SALES_ONLY_BUILD =
+  typeof __SALES_PAGE_ONLY__ !== "undefined" ? __SALES_PAGE_ONLY__ : false;
+const BUILD_VARIANT =
+  typeof __SITE_VARIANT__ !== "undefined" ? __SITE_VARIANT__ : "official";
+
+// Homes por variante: nos builds exclusivos de coprodutora, o Rollup elimina as demais paginas do bundle final.
+const OfficialHomePage =
+  BUILD_VARIANT === "official" || import.meta.env.DEV
+    ? lazy(() => import("./pages/HomePage").then((m) => ({ default: m.HomePage })))
+    : null;
+
+const SilvanaHomePage =
+  BUILD_VARIANT === "silvana" || BUILD_VARIANT === "official" || import.meta.env.DEV
+    ? lazy(() =>
+        import("./pages/partners/SilvanaHomePage").then((m) => ({
+          default: m.SilvanaHomePage,
+        }))
+      )
+    : null;
+
+const DieniHomePage =
+  BUILD_VARIANT === "dieni" || BUILD_VARIANT === "official" || import.meta.env.DEV
+    ? lazy(() =>
+        import("./pages/partners/DieniHomePage").then((m) => ({
+          default: m.DieniHomePage,
+        }))
+      )
+    : null;
+
+// Paginas centrais/internas: excluidas automaticamente do bundle quando VITE_SITE_VARIANT e coprodutora.
+const ThankYouPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() => import("./pages/ThankYouPage").then((m) => ({ default: m.ThankYouPage })))
+  : null;
+const SupportCenterPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/SupportCenterPage").then((m) => ({ default: m.SupportCenterPage }))
+    )
+  : null;
+const SupportAdminPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/SupportAdminPage").then((m) => ({ default: m.SupportAdminPage }))
+    )
+  : null;
+const ChangelogPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() => import("./pages/ChangelogPage").then((m) => ({ default: m.ChangelogPage })))
+  : null;
+const PresentationMigrationPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/PresentationMigrationPage").then((m) => ({
+        default: m.PresentationMigrationPage,
+      }))
+    )
+  : null;
+const PresentationBlackPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/PresentationBlackPage").then((m) => ({
+        default: m.PresentationBlackPage,
+      }))
+    )
+  : null;
+const PresenterScriptPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/PresenterScriptPage").then((m) => ({
+        default: m.PresenterScriptPage,
+      }))
+    )
+  : null;
+const WhatsAppCampaignKitPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/WhatsAppCampaignKitPage").then((m) => ({
+        default: m.WhatsAppCampaignKitPage,
+      }))
+    )
+  : null;
+
+// Rotas centrais que pertencem sempre ao dominio principal (criativoos.com.br)
+const CENTRAL_REDIRECT_ROUTES = new Set([
+  "/obrigado",
+  "/changelog",
+  "/suporte",
+  "/suporte/admin",
+]);
 
 function normalizePathname(raw: string): string {
   const clean = (raw || "/").split("?")[0].split("#")[0].replace(/\/+$/, "");
   return clean === "" ? "/" : clean;
 }
 
-export const App: React.FC = () => {
+const PageLoaderFallback: React.FC = () => (
+  <div className="min-h-screen bg-[#050608] text-[#F8FAFC]" aria-busy="true" />
+);
+
+const AppRouter: React.FC = () => {
+  const variant = useSiteVariant();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== "undefined" ? normalizePathname(window.location.pathname) : "/"
   );
@@ -28,31 +108,68 @@ export const App: React.FC = () => {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  let page: React.ReactNode = <HomePage />;
+  // Nos dominios das coprodutoras, rotas centrais (/obrigado, /changelog, /suporte) redirecionam para o dominio oficial.
+  useEffect(() => {
+    if (!variant.salesPageOnly || typeof window === "undefined") return;
+    if (CENTRAL_REDIRECT_ROUTES.has(pathname)) {
+      const target = `${variant.officialBaseUrl}${pathname}${window.location.search}${window.location.hash}`;
+      window.location.replace(target);
+    }
+  }, [pathname, variant]);
 
-  if (pathname === "/apresentacao-migracao") {
-    page = <PresentationMigrationPage />;
-  } else if (pathname === "/apresentacao-black" || pathname === "/apresentacao") {
-    page = <PresentationBlackPage />;
-  } else if (pathname === "/meu-roteiro") {
-    page = <PresenterScriptPage />;
-  } else if (pathname === "/kit-whatsapp") {
-    page = <WhatsAppCampaignKitPage />;
-  } else if (pathname === "/obrigado") {
-    page = <ThankYouPage />;
-  } else if (pathname === "/changelog") {
-    page = <ChangelogPage />;
-  } else if (pathname === "/suporte") {
-    page = <SupportCenterPage />;
-  } else if (pathname === "/suporte/admin") {
-    page = <SupportAdminPage />;
+  const renderVariantHome = (): React.ReactNode => {
+    if (variant.id === "silvana" && SilvanaHomePage) {
+      return <SilvanaHomePage />;
+    }
+    if (variant.id === "dieni" && DieniHomePage) {
+      return <DieniHomePage />;
+    }
+    if (OfficialHomePage) {
+      return <OfficialHomePage />;
+    }
+    if (SilvanaHomePage) return <SilvanaHomePage />;
+    if (DieniHomePage) return <DieniHomePage />;
+    return null;
+  };
+
+  let page: React.ReactNode = renderVariantHome();
+
+  if (!variant.salesPageOnly) {
+    if (pathname === "/apresentacao-migracao" && PresentationMigrationPage) {
+      page = <PresentationMigrationPage />;
+    } else if (
+      (pathname === "/apresentacao-black" || pathname === "/apresentacao") &&
+      PresentationBlackPage
+    ) {
+      page = <PresentationBlackPage />;
+    } else if (pathname === "/meu-roteiro" && PresenterScriptPage) {
+      page = <PresenterScriptPage />;
+    } else if (pathname === "/kit-whatsapp" && WhatsAppCampaignKitPage) {
+      page = <WhatsAppCampaignKitPage />;
+    } else if (pathname === "/obrigado" && ThankYouPage) {
+      page = <ThankYouPage />;
+    } else if (pathname === "/changelog" && ChangelogPage) {
+      page = <ChangelogPage />;
+    } else if (pathname === "/suporte" && SupportCenterPage) {
+      page = <SupportCenterPage />;
+    } else if (pathname === "/suporte/admin" && SupportAdminPage) {
+      page = <SupportAdminPage />;
+    }
   }
 
   return (
     <>
-      <RouteSeoSync pathname={pathname} />
-      {page}
+      <RouteSeoSync pathname={variant.salesPageOnly ? "/" : pathname} />
+      <Suspense fallback={<PageLoaderFallback />}>{page}</Suspense>
     </>
+  );
+};
+
+export const App: React.FC = () => {
+  return (
+    <SiteVariantProvider>
+      <AppRouter />
+    </SiteVariantProvider>
   );
 };
 

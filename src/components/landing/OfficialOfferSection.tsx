@@ -1,11 +1,20 @@
 import React from "react";
 import { ArrowRight, Check, Flame, Sparkles } from "lucide-react";
-import { OFFICIAL_PUBLIC_PLANS } from "../../config/campaignLinks";
+import { OFFICIAL_PUBLIC_PLANS, type PlanOfferSpec } from "../../config/campaignLinks";
+import { useSiteVariant } from "../../context/SiteVariantContext";
 import { ElectricBorder } from "../fx/ElectricBorder";
 import { BorderGlow } from "../fx/BorderGlow";
 import { SpecularButton } from "../fx/SpecularButton";
 
-export const OfficialOfferSection: React.FC = () => {
+export interface OfficialOfferSectionProps {
+  plansOverride?: readonly PlanOfferSpec[];
+}
+
+export const OfficialOfferSection: React.FC<OfficialOfferSectionProps> = ({
+  plansOverride,
+}) => {
+  const variant = useSiteVariant();
+  const plans = plansOverride ?? OFFICIAL_PUBLIC_PLANS;
   return (
     <section
       id="planos"
@@ -33,8 +42,10 @@ export const OfficialOfferSection: React.FC = () => {
         </div>
 
         <div className="mt-16 grid gap-8 lg:grid-cols-3 lg:items-stretch">
-          {OFFICIAL_PUBLIC_PLANS.map((plan) => {
+          {plans.map((plan) => {
             const isHero = Boolean(plan.highlighted);
+            const resolvedCheckoutUrl =
+              plansOverride ? plan.checkoutUrl : variant.checkout[plan.id] || plan.checkoutUrl;
 
             const cardContent = (
               <div className="flex h-full flex-col justify-between">
@@ -133,7 +144,7 @@ export const OfficialOfferSection: React.FC = () => {
 
                 <div className="mt-8">
                   <SpecularButton
-                    href={plan.checkoutUrl}
+                    href={resolvedCheckoutUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant={isHero ? "volt" : "glass"}

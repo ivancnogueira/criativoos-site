@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown, LifeBuoy } from "lucide-react";
 import { SUPPORT_CENTER_URL } from "../../config/campaignLinks";
+import { useSiteVariant } from "../../context/SiteVariantContext";
 
 const FAQ_ITEMS = [
   {
@@ -34,7 +35,13 @@ const FAQ_ITEMS = [
 ];
 
 export const FaqSection: React.FC = () => {
+  const variant = useSiteVariant();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const externalBase = variant.footer.externalBaseUrl?.replace(/\/+$/, "") || "";
+  const supportHref = externalBase ? `${externalBase}${SUPPORT_CENTER_URL}` : SUPPORT_CENTER_URL;
+  const externalLinkProps = externalBase
+    ? { target: "_blank" as const, rel: "noopener noreferrer" }
+    : {};
 
   return (
     <section
@@ -67,7 +74,8 @@ export const FaqSection: React.FC = () => {
                 seu cenário.
               </p>
               <a
-                href={SUPPORT_CENTER_URL}
+                href={supportHref}
+                {...externalLinkProps}
                 className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#B9FC01] px-5 py-3 font-display text-sm font-extrabold text-[#050608] transition hover:brightness-110"
               >
                 <LifeBuoy className="h-4 w-4" />

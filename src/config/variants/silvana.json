@@ -1,0 +1,47 @@
+{
+  "id": "silvana",
+  "name": "CriativoOS by Silvana",
+  "salesPageOnly": true,
+  "officialBaseUrl": "https://criativoos.com.br",
+  "domains": [],
+  "coBranding": {
+    "enabled": true,
+    "prefix": "by",
+    "label": "Silvana Rosa",
+    "roleLabel": "Partner Oficial CriativoOS",
+    "profileUrl": ""
+  },
+  "seo": {
+    "siteName": "CriativoOS by Silvana",
+    "title": "CriativoOS by Silvana | Equipe de 15 Especialistas com IA no Seu Computador",
+    "description": "Conheca o CriativoOS com Silvana: 15 Criativos de IA com seu rosto real, operador de computador, +253 aplicativos conectados e aprovacao pelo WhatsApp.",
+    "ogTitle": "CriativoOS by Silvana | Seu Computador Operado Por 15 Criativos Autonomos",
+    "ogDescription": "Veja exemplos reais e ative o CriativoOS: 15 especialistas de IA, navegador inteligente, +253 apps conectados e aprovacao em 1 clique pelo WhatsApp.",
+    "ogImage": "/og-criativoos.jpg",
+    "ogImageAlt": "CriativoOS by Silvana: Sistema Operacional Autonomo com 15 Criativos de IA",
+    "robots": "noindex, follow",
+    "canonicalDomain": ""
+  },
+  "tracking": {
+    "metaPixelId": "",
+    "gtmId": "",
+    "ga4Id": "",
+    "clarityId": ""
+  },
+  "checkout": {
+    "individual": "#checkout-silvana-individual",
+    "agencia10": "#checkout-silvana-agencia10",
+    "ilimitado": "#checkout-silvana-ilimitado"
+  },
+  "footer": {
+    "showChangelogLink": true,
+    "showSupportLink": true,
+    "externalBaseUrl": "https://criativoos.com.br"
+  },
+  "media": {
+    "formats": {},
+    "cockpit": {},
+    "whatsapp": {},
+    "gallery": []
+  }
+}

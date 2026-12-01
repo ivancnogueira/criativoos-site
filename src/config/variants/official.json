@@ -1,0 +1,47 @@
+{
+  "id": "official",
+  "name": "CriativoOS Oficial",
+  "salesPageOnly": false,
+  "officialBaseUrl": "https://criativoos.com.br",
+  "domains": [
+    "criativoos.com.br",
+    "www.criativoos.com.br"
+  ],
+  "coBranding": {
+    "enabled": false,
+    "prefix": "by",
+    "label": "CriativoOS"
+  },
+  "seo": {
+    "siteName": "CriativoOS",
+    "title": "CriativoOS | Equipe de 15 Especialistas com IA e Automacao no Seu Computador",
+    "description": "Centralize operacao de computador, navegador inteligente, +253 aplicativos e 15 Criativos de IA com seu rosto real, nuvem 24h e aprovacao pelo WhatsApp.",
+    "ogTitle": "CriativoOS | Seu Computador Operado Por 15 Criativos Autonomos",
+    "ogDescription": "Substitua ferramentas separadas de R$ 4.950+/mes por um sistema instalado no seu computador com 15 especialistas de IA, +253 aplicativos conectados e aprovacao pelo WhatsApp.",
+    "ogImage": "/og-criativoos.jpg",
+    "ogImageAlt": "CriativoOS: Sistema Operacional Autonomo no Computador e Nuvem 24h com 15 Criativos de IA",
+    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "canonicalDomain": "https://criativoos.com.br"
+  },
+  "tracking": {
+    "metaPixelId": "",
+    "gtmId": "",
+    "ga4Id": "",
+    "clarityId": ""
+  },
+  "checkout": {
+    "individual": "#checkout-oficial-individual",
+    "agencia10": "#checkout-oficial-agencia10",
+    "ilimitado": "#checkout-oficial-ilimitado"
+  },
+  "footer": {
+    "showChangelogLink": true,
+    "showSupportLink": true
+  },
+  "media": {
+    "formats": {},
+    "cockpit": {},
+    "whatsapp": {},
+    "gallery": []
+  }
+}

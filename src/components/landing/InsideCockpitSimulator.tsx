@@ -12,6 +12,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { LiveCriativoMascot } from "../mascots/LiveCriativoMascot";
+import { useSiteVariant } from "../../context/SiteVariantContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,12 +98,17 @@ const VIEWS: readonly StudioViewSpec[] = [
 ];
 
 export const InsideCockpitSimulator: React.FC = () => {
+  const variant = useSiteVariant();
   const sectionRef = useRef<HTMLElement | null>(null);
   const windowRef = useRef<HTMLDivElement | null>(null);
   const [activeId, setActiveId] = useState<StudioViewId>("conversa");
   const [lightThemeDemo, setLightThemeDemo] = useState(false);
 
   const current = VIEWS.find((v) => v.id === activeId) ?? VIEWS[0];
+  const chatPreviewImg = variant.media.cockpit.chatPreview || current.previewImage;
+  const reelsPrimaryImg = variant.media.cockpit.reelsPrimary || "/images/criativo-ia-stories.webp";
+  const reelsSecondaryImg =
+    variant.media.cockpit.reelsSecondary || "/images/criativo-ia-operacao-v2-editorial.webp";
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
@@ -456,15 +462,25 @@ export const InsideCockpitSimulator: React.FC = () => {
                 <div className="relative flex w-full max-w-md items-center justify-center gap-3">
                   <div className="overflow-hidden rounded-3xl border border-current/15 bg-black/30 p-2 shadow-2xl">
                     <img
-                      src="/images/criativo-ia-stories.webp"
+                      src={reelsPrimaryImg}
                       alt="Estúdio de Reels e Stories Verticais"
+                      onError={(e) => {
+                        const fallback = "/images/criativo-ia-stories.webp";
+                        if (e.currentTarget.src.endsWith(fallback)) return;
+                        e.currentTarget.src = fallback;
+                      }}
                       className="max-h-[340px] w-auto rounded-2xl object-cover"
                     />
                   </div>
                   <div className="hidden overflow-hidden rounded-3xl border border-current/15 bg-black/30 p-2 shadow-2xl sm:block">
                     <img
-                      src="/images/criativo-ia-operacao-v2-editorial.webp"
+                      src={reelsSecondaryImg}
                       alt="Calendário Visual CriativoOS"
+                      onError={(e) => {
+                        const fallback = "/images/criativo-ia-operacao-v2-editorial.webp";
+                        if (e.currentTarget.src.endsWith(fallback)) return;
+                        e.currentTarget.src = fallback;
+                      }}
                       className="max-h-[280px] w-auto rounded-2xl object-cover opacity-90"
                     />
                   </div>
@@ -472,8 +488,12 @@ export const InsideCockpitSimulator: React.FC = () => {
               ) : (
                 <div className="overflow-hidden rounded-3xl border border-current/15 bg-black/30 p-2 shadow-2xl">
                   <img
-                    src={current.previewImage}
+                    src={chatPreviewImg}
                     alt={current.headline}
+                    onError={(e) => {
+                      if (e.currentTarget.src.endsWith(current.previewImage)) return;
+                      e.currentTarget.src = current.previewImage;
+                    }}
                     className="max-h-[360px] w-auto rounded-2xl object-cover"
                   />
                 </div>

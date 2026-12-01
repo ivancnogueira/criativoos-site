@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { LiveCriativoMascot } from "../mascots/LiveCriativoMascot";
 import { CRIATIVOS_15_ROSTER, type MascotShape } from "../../data/criativosRoster";
+import { useSiteVariant } from "../../context/SiteVariantContext";
 
 interface OrbitSlot {
   idx: number;
@@ -193,6 +194,7 @@ const MOBILE_ORBIT_SLOTS: readonly OrbitSlot[] = [
  * - Zero scrollbar vertical em Desktop/Notebook/Tablet (md:h-[100dvh])
  */
 export const HeroConcept1Frontier: React.FC = () => {
+  const variant = useSiteVariant();
   const rootRef = useRef<HTMLElement | null>(null);
   const posterSvgRef = useRef<SVGSVGElement | null>(null);
   const posterTextRef = useRef<SVGTextElement | null>(null);
@@ -319,11 +321,38 @@ export const HeroConcept1Frontier: React.FC = () => {
       {/* Topbar Minimalista Sem Menu */}
       <header className="relative z-20 shrink-0 w-full border-b border-white/10 bg-[#050608]/80 px-4 py-2.5 backdrop-blur-md sm:px-6 md:px-10 xl:px-16 xl:py-3">
         <div className="flex w-full items-center justify-between gap-4">
-          <img
-            src="/logo-criativoos-dark.svg"
-            alt="CriativoOS"
-            className="h-6 w-auto shrink-0 md:h-7"
-          />
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <img
+              src="/logo-criativoos-dark.svg"
+              alt="CriativoOS"
+              className="h-6 w-auto shrink-0 md:h-7"
+            />
+            {variant.coBranding.enabled && (
+              <>
+                <span className="h-4 w-px shrink-0 bg-white/15" aria-hidden="true" />
+                {variant.coBranding.profileUrl ? (
+                  <a
+                    href={variant.coBranding.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-w-0 items-center gap-1 rounded-full border border-[#B9FC01]/30 bg-[#B9FC01]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white transition hover:border-[#B9FC01]/60 hover:bg-[#B9FC01]/15 sm:text-[11px]"
+                  >
+                    <span className="text-zinc-400">{variant.coBranding.prefix}:</span>
+                    <span className="truncate text-[#B9FC01]">
+                      {variant.coBranding.label}
+                    </span>
+                  </a>
+                ) : (
+                  <span className="inline-flex min-w-0 items-center gap-1 rounded-full border border-[#B9FC01]/30 bg-[#B9FC01]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white sm:text-[11px]">
+                    <span className="text-zinc-400">{variant.coBranding.prefix}:</span>
+                    <span className="truncate text-[#B9FC01]">
+                      {variant.coBranding.label}
+                    </span>
+                  </span>
+                )}
+              </>
+            )}
+          </div>
 
           <div className="flex shrink-0 items-center gap-4">
             <span className="hidden items-center gap-2 whitespace-nowrap font-mono text-[11px] text-zinc-400 sm:inline-flex">

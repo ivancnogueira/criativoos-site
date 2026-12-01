@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { CheckCheck, MessageCircle, Send, ShieldCheck, Smartphone } from "lucide-react";
+import { useSiteVariant } from "../../context/SiteVariantContext";
 
 interface ChatMessage {
   sender: "user" | "criativo";
@@ -77,8 +78,20 @@ const SCENARIOS: Record<
 };
 
 export const WhatsAppApprovalSimulator: React.FC = () => {
+  const variant = useSiteVariant();
   const [scenario, setScenario] = useState<keyof typeof SCENARIOS>("carrossel");
   const current = SCENARIOS[scenario];
+
+  const resolvePreviewImage = (fallbackImage?: string): string | undefined => {
+    if (!fallbackImage) return undefined;
+    if (scenario === "carrossel") {
+      return variant.media.whatsapp.carrosselPreview || fallbackImage;
+    }
+    if (scenario === "ajustar") {
+      return variant.media.whatsapp.ajustePreview || fallbackImage;
+    }
+    return fallbackImage;
+  };
 
   return (
     <section id="whatsapp" className="border-t border-white/[0.06] bg-[#07090D] py-20 lg:py-24">
@@ -185,8 +198,12 @@ export const WhatsAppApprovalSimulator: React.FC = () => {
                       {msg.previewImage && (
                         <div className="mb-3 overflow-hidden rounded-xl border border-[#B9FC01]/40 bg-[#07080C]">
                           <img
-                            src={msg.previewImage}
+                            src={resolvePreviewImage(msg.previewImage)}
                             alt="Prévia do Criativo"
+                            onError={(e) => {
+                              if (!msg.previewImage || e.currentTarget.src.endsWith(msg.previewImage)) return;
+                              e.currentTarget.src = msg.previewImage;
+                            }}
                             className="h-44 w-full object-cover"
                           />
                           <div className="flex gap-1.5 p-2 font-mono text-[10px]">

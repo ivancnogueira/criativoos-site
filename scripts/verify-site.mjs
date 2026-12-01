@@ -95,6 +95,7 @@ async function run() {
     path.join(ROOT, "index.html"),
     ...walkFiles(path.join(ROOT, "src/components")),
     ...walkFiles(path.join(ROOT, "src/pages")),
+    ...walkFiles(path.join(ROOT, "src/config/variants")),
     path.join(ROOT, "src/data/criativosRoster.ts"),
     path.join(ROOT, "src/data/changelogData.ts"),
     path.join(ROOT, "src/data/keynoteSlidesData.ts"),
@@ -121,6 +122,7 @@ async function run() {
 
   const publicLeakFiles = [
     ...fs.readdirSync(path.join(ROOT, "src/components/landing")).map((f) => path.join("src/components/landing", f)),
+    ...fs.readdirSync(path.join(ROOT, "src/pages/partners")).map((f) => path.join("src/pages/partners", f)),
     "src/data/changelogData.ts",
     "src/pages/ChangelogPage.tsx",
   ];

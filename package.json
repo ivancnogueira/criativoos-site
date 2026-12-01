@@ -9,7 +9,12 @@
   "description": "Ecossistema comercial oficial do CriativoOS (criativoos.com.br): Landing Page Oficial, Apresentações Nível Ômega em 4 Atos, Teleprompter, Kit WhatsApp e Pós-Compra v1.0.3.",
   "scripts": {
     "dev": "vite",
+    "dev:silvana": "node scripts/run-variant.mjs dev silvana",
+    "dev:dieni": "node scripts/run-variant.mjs dev dieni",
     "build": "vite build",
+    "build:official": "node scripts/run-variant.mjs build official",
+    "build:silvana": "node scripts/run-variant.mjs build silvana",
+    "build:dieni": "node scripts/run-variant.mjs build dieni",
     "preview": "vite preview",
     "start": "node server.js",
     "typecheck": "tsc --noEmit",

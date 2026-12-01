@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useSiteVariant } from "../../context/SiteVariantContext";
 
 interface RouteSeoMeta {
   title: string;
@@ -98,12 +99,44 @@ function upsertCanonical(href: string): void {
   el.setAttribute("href", href);
 }
 
+function toAbsoluteUrl(baseDomain: string, urlOrPath: string): string {
+  if (/^https?:\/\//i.test(urlOrPath)) return urlOrPath;
+  const cleanBase = baseDomain.replace(/\/+$/, "");
+  const cleanPath = urlOrPath.startsWith("/") ? urlOrPath : `/${urlOrPath}`;
+  return `${cleanBase}${cleanPath}`;
+}
+
 /**
- * Sincroniza title, description, robots e canonical de acordo com a rota ativa,
- * mantendo a Home indexavel e protegendo paginas privadas de campanha e pos-compra.
+ * Sincroniza title, description, robots, Open Graph e canonical de acordo com a variante e rota ativa,
+ * mantendo a Home oficial indexavel e aplicando noindex + OG proprio nas paginas de coprodutoras.
  */
 export const RouteSeoSync: React.FC<{ pathname: string }> = ({ pathname }) => {
+  const variant = useSiteVariant();
+
   useEffect(() => {
+    if (variant.salesPageOnly) {
+      const baseDomain = variant.seo.canonicalDomain || variant.officialBaseUrl;
+      const canonicalUrl = `${baseDomain.replace(/\/+$/, "")}/`;
+      const ogImageUrl = toAbsoluteUrl(baseDomain, variant.seo.ogImage);
+
+      document.title = variant.seo.title;
+      upsertMeta("name", "description", variant.seo.description);
+      upsertMeta("name", "robots", variant.seo.robots);
+      upsertMeta("name", "googlebot", variant.seo.robots);
+      upsertMeta("property", "og:site_name", variant.seo.siteName);
+      upsertMeta("property", "og:url", canonicalUrl);
+      upsertMeta("property", "og:title", variant.seo.ogTitle);
+      upsertMeta("property", "og:description", variant.seo.ogDescription);
+      upsertMeta("property", "og:image", ogImageUrl);
+      upsertMeta("property", "og:image:secure_url", ogImageUrl);
+      upsertMeta("property", "og:image:alt", variant.seo.ogImageAlt);
+      upsertMeta("name", "twitter:title", variant.seo.ogTitle);
+      upsertMeta("name", "twitter:description", variant.seo.ogDescription);
+      upsertMeta("name", "twitter:image", ogImageUrl);
+      upsertCanonical(canonicalUrl);
+      return;
+    }
+
     const meta = ROUTE_SEO_MAP[pathname] ?? HOME_SEO;
     const canonicalUrl = `${DOMAIN}${meta.canonicalPath}`;
 
@@ -115,7 +148,7 @@ export const RouteSeoSync: React.FC<{ pathname: string }> = ({ pathname }) => {
     upsertMeta("property", "og:title", meta.title);
     upsertMeta("property", "og:description", meta.description);
     upsertCanonical(canonicalUrl);
-  }, [pathname]);
+  }, [pathname, variant]);
 
   return null;
 };

@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { LiveCriativoMascot } from "../mascots/LiveCriativoMascot";
 import type { MascotShape } from "../../data/criativosRoster";
+import { useSiteVariant } from "../../context/SiteVariantContext";
+import type { FormatMediaKey } from "../../config/variants/types";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -25,7 +27,7 @@ interface SatelliteSpec {
 }
 
 interface FormatSpec {
-  key: string;
+  key: FormatMediaKey;
   tabLabel: string;
   badge: string;
   title: string;
@@ -221,7 +223,8 @@ const GALLERY_STRIP = [
 const DOUBLED_STRIP = [...GALLERY_STRIP, ...GALLERY_STRIP];
 
 export const UnifiedStudioOutputsSection: React.FC = () => {
-  const [activeKey, setActiveKey] = useState<string>("carrossel");
+  const variant = useSiteVariant();
+  const [activeKey, setActiveKey] = useState<FormatMediaKey>("carrossel");
   const pinRef = useRef<HTMLDivElement | null>(null);
   const pinTriggerRef = useRef<ScrollTrigger | null>(null);
   const lastIdxRef = useRef<number>(0);
@@ -231,6 +234,10 @@ export const UnifiedStudioOutputsSection: React.FC = () => {
     FORMATS.findIndex((f) => f.key === activeKey)
   );
   const current = FORMATS[activeIdx] ?? FORMATS[0];
+  const currentImage = variant.media.formats[current.key] || current.image;
+  const galleryStrip =
+    variant.media.gallery.length > 0 ? variant.media.gallery : GALLERY_STRIP;
+  const doubledStrip = [...galleryStrip, ...galleryStrip];
 
   useEffect(() => {
     const pinEl = pinRef.current;
@@ -382,8 +389,12 @@ export const UnifiedStudioOutputsSection: React.FC = () => {
           <div className="flex flex-col items-center lg:col-span-4">
             <div className="relative w-full max-w-[360px] overflow-hidden rounded-[2rem] border-2 border-[#B9FC01]/45 bg-[#0D1018] p-2 shadow-[0_22px_65px_rgba(0,0,0,0.8),0_0_40px_rgba(185,252,1,0.12)]">
               <img
-                src={current.image}
+                src={currentImage}
                 alt={current.title}
+                onError={(e) => {
+                  if (e.currentTarget.src.endsWith(current.image)) return;
+                  e.currentTarget.src = current.image;
+                }}
                 className="mx-auto max-h-[340px] w-full rounded-[1.4rem] object-cover lg:max-h-[360px]"
               />
               <div className="absolute right-3.5 bottom-3.5 left-3.5 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#050608]/95 px-3.5 py-2 backdrop-blur-xl">
@@ -474,7 +485,7 @@ export const UnifiedStudioOutputsSection: React.FC = () => {
       {/* (b) Faixa Full-Bleed Abaixo e Fora do Pin para Nunca Cortar o Palco */}
       <div className="overflow-hidden border-t border-white/[0.06] py-10 lg:py-12">
         <div className="marquee-track-left">
-          {DOUBLED_STRIP.map((img, idx) => (
+          {doubledStrip.map((img, idx) => (
             <div
               key={`${img.id}-${idx}`}
               className="group relative h-[280px] w-[224px] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0E15] shadow-2xl transition duration-300 hover:scale-[1.03] hover:border-[#B9FC01]/60 sm:h-[310px] sm:w-[248px]"
