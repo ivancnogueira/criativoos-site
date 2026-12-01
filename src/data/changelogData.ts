@@ -45,6 +45,42 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.1",
+    anchor: "v1-2-1",
+    date: "2026-12-01",
+    summary:
+      "Licenciamento Dinâmico e Upgrades Automáticos: suporte completo a planos customizados e intermediários, rotação automática de chave e prefixo na migração de planos com aliases transparentes, add-ons cumulativos de servidores extras (+1/+2/+3) e limites personalizados, cota unificada de servidores próprios (locais + VPS), sincronização inteligente (polling a cada 5 minutos, revalidação ao focar a aba, checagem silenciosa ao atingir o limite e propagação entre peers) e downgrade não-destrutivo com pausa/retomada inline.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Licenciamento Dinâmico e Planos Customizados:** criação de planos intermediários e personalizados com limites sob medida de servidores/marcas e exibição automática de `plan_label` em todo o ecossistema.",
+          "**Migração Automática com Rotação de Chave e Aliases:** upgrades e downgrades entre planos passam a atualizar o prefixo da licença automaticamente mantendo as chaves anteriores aceitas de forma transparente em ativação, heartbeat, claims e relay (com opção manual de preservar a chave quando desejado).",
+          "**Add-ons Cumulativos de Servidores Extras (+1 / +2 / +3):** liberação rápida de servidores adicionais e limites customizados por licença diretamente no Painel Administrativo ou por regras de webhook com cálculo de reembolso granular.",
+          "**Downgrade Não-Destrutivo com Pausar e Retomar Inline:** ao reduzir o limite de um plano, os servidores excedentes são preservados com segurança em disco, sinalizados por banner orientativo no Cockpit e gerenciáveis inline pelo seletor de servidores.",
+          "**Sincronização Inteligente e Propagação entre Peers:** atualização automática de licença a cada 5 minutos, revalidação ao retornar o foco para a aba do Cockpit, sync silencioso ao abrir modais bloqueados por cota e propagação automática entre instâncias.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Cota Unificada de Servidores Próprios:** contagem unificada de servidores locais e VPS ativos pertencentes à licença (desconsiderando servidores pausados e de equipe) validada contra o certificado Ed25519.",
+          "**Transparência em Configurações e Modais:** a aba Configurações -> Licença, o Workspace Rail e os modais de Novo Servidor Local / Conectar VPS exibem o breakdown base + extras, contagem de pausados e avisos claros de migração.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "Eliminada a necessidade de desativar e reativar manualmente a licença no Cockpit após upgrades de plano ou contratação de servidores extras.",
+          "Corrigidos bloqueios desatualizados ao abrir os modais de criação de servidor local ou conexão VPS logo após a liberação de nova cota no Painel.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.0",
     anchor: "v1-2-0",
     date: "2026-11-30",
