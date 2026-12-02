@@ -45,6 +45,41 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.2",
+    anchor: "v1-2-2",
+    date: "2026-12-02",
+    summary:
+      "Hotfix de performance do Cofre e novas melhorias de produtividade no Cockpit: cache seguro em memória no Vault AES-256-GCM eliminando travamentos de CPU e timeouts da v1.2.1, prévia nativa inline de arquivos PDF no chat, caixa de digitação expansível, extração direta de Design System com `extract_design`, reuso inteligente de abas, abertura automática de entregáveis publicados no GitHub Pages, recuperação automática de respostas vazias no Antigravity ACP e correção de streaming na janela destacada do navegador.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Prévia Nativa de PDF no Chat:** visualize arquivos PDF diretamente no painel lateral de prévia via iframe inline com barra rápida para recarregar, abrir em nova aba ou baixar, servidos com `Content-Disposition: inline`.",
+          "**Abertura Automática no GitHub Pages:** ao concluir `publish_deliverable` com publicação em GitHub Pages, o navegador integrado abre automaticamente a URL pública do entregável para conferência imediata.",
+          "**Extração de Design System (`extract_design`):** nova ação nativa em `criativo_browser` para capturar paleta de cores, variáveis CSS, tipografia e estilo visual de páginas web em uma única chamada estruturada.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Caixa de Digitação Expansível no Chat:** barra de mensagem redesenhada com crescimento automático entre `44px` e `260px` conforme múltiplas linhas são digitadas, mantendo os controles organizados na base.",
+          "**Reuso Inteligente de Abas no Navegador:** comandos `open` para endereços equivalentes reutilizam a aba já aberta em vez de duplicar abas da mesma página.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Eliminação de Travamentos e Timeouts da v1.2.1:** cache limitado em memória no `VaultService`, otimização na validação de upgrades de licença e estabilização de callbacks em `useLicenseAutoSync`, encerrando os bloqueios de CPU, timeouts de 15s e falhas de RPC `initialize`.",
+          "**Janela Destacada do Navegador Integrado (`?detachedBrowser=1`):** corrigida a ausência de conexão WebSocket (`ws.connect()`), exibindo os quadros ao vivo imediatamente e ressincronizando as abas após reconexão.",
+          "**Recuperação Automática no Antigravity ACP:** quando uma sessão conclui chamadas de ferramentas mas retorna resposta textual vazia, o executor solicita automaticamente uma síntese final.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.1",
     anchor: "v1-2-1",
     date: "2026-12-01",
