@@ -23,7 +23,7 @@ import { CriativoSymbol } from "../components/brand/CriativoSymbol";
 import { BorderGlow } from "../components/fx/BorderGlow";
 import { ElectricBorder } from "../components/fx/ElectricBorder";
 import { SpecularButton } from "../components/fx/SpecularButton";
-import { WORKSHOP_LINKS } from "../config/campaignLinks";
+import { WHATSAPP_COMMUNITY_URL, WORKSHOP_LINKS } from "../config/campaignLinks";
 
 const WORKSHOP_FAQS = [
   {
@@ -485,7 +485,7 @@ export const WorkshopPage: React.FC = () => {
             <a href="/ficha-do-negocio" className="hover:text-white">
               Ficha do Negócio
             </a>
-            <a href={WORKSHOP_LINKS.groupUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white">
+            <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-white">
               <Users className="h-3.5 w-3.5" />
               Comunidade
             </a>

@@ -353,20 +353,37 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
               </span>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-baseline gap-3">
-              <span className="font-mono text-sm text-zinc-400 line-through">
-                De 12x de R$ 107,91 (R$ 997/ano)
-              </span>
-            </div>
+            <div className="mt-3 grid items-center gap-4 sm:grid-cols-[1fr_auto]">
+              <div>
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="font-mono text-sm text-zinc-400 line-through">
+                    De 12x de R$ 107,91 (R$ 997/ano)
+                  </span>
+                </div>
 
-            <div className="mt-1 flex items-baseline gap-2 font-display">
-              <span className="text-xl font-extrabold text-[#B9FC01] sm:text-2xl">12x de</span>
-              <span className="text-5xl font-extrabold text-white sm:text-6xl">
-                {heroPlan.installmentValue}
-              </span>
-            </div>
-            <div className="mt-1.5 text-base font-bold text-zinc-100">
-              ou <strong className="text-[#B9FC01]">{heroPlan.priceCash} à vista</strong> · Pagamento único sem anuidade
+                <div className="mt-1 flex items-baseline gap-2 font-display">
+                  <span className="text-xl font-extrabold text-[#B9FC01] sm:text-2xl">12x de</span>
+                  <span className="text-5xl font-extrabold text-white sm:text-6xl">
+                    {heroPlan.installmentValue}
+                  </span>
+                </div>
+                <div className="mt-1.5 text-base font-bold text-zinc-100">
+                  ou <strong className="text-[#B9FC01]">{heroPlan.priceCash} à vista</strong> · Pagamento único sem anuidade
+                </div>
+              </div>
+
+              <div className="flex flex-col items-center gap-1.5">
+                <OfferQrCode
+                  url={heroPlan.checkoutUrl}
+                  label={heroPlan.name}
+                  highlighted
+                  compact
+                />
+                <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#B9FC01]">
+                  <QrCode className="h-3 w-3" />
+                  QR Checkout Direto
+                </span>
+              </div>
             </div>
 
             <a

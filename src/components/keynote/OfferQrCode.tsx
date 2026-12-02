@@ -6,12 +6,14 @@ interface OfferQrCodeProps {
   url: string;
   label: string;
   highlighted?: boolean;
+  compact?: boolean;
 }
 
 export const OfferQrCode: React.FC<OfferQrCodeProps> = ({
   url,
   label,
   highlighted = false,
+  compact = false,
 }) => {
   const [dataUrl, setDataUrl] = useState<string>("");
 
@@ -44,9 +46,13 @@ export const OfferQrCode: React.FC<OfferQrCodeProps> = ({
 
   return (
     <div
-      className={`mx-auto flex w-full max-w-[215px] flex-col items-center rounded-2xl bg-white p-3 transition ${
+      className={`mx-auto flex w-full flex-col items-center bg-white transition ${
+        compact ? "max-w-[126px] rounded-xl p-2" : "max-w-[215px] rounded-2xl p-3"
+      } ${
         highlighted
-          ? "ring-4 ring-[#B9FC01]/70 shadow-[0_0_35px_rgba(185,252,1,0.3)]"
+          ? compact
+            ? "ring-2 ring-[#B9FC01]/80 shadow-[0_0_24px_rgba(185,252,1,0.3)]"
+            : "ring-4 ring-[#B9FC01]/70 shadow-[0_0_35px_rgba(185,252,1,0.3)]"
           : "ring-1 ring-white/20 shadow-xl"
       }`}
     >

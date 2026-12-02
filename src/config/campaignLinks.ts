@@ -73,9 +73,11 @@ const env = import.meta.env ?? {};
 
 export const WORKSHOP_LINKS = {
   ticketCheckoutUrl:
-    (env.VITE_WORKSHOP_CHECKOUT_URL as string | undefined) || "#checkout-workshop",
+    (env.VITE_WORKSHOP_CHECKOUT_URL as string | undefined) ||
+    "https://criativoos.carrinho.app/one-checkout/ocmtb/39740754",
   groupUrl:
-    (env.VITE_WORKSHOP_GROUP_URL as string | undefined) || WHATSAPP_COMMUNITY_URL,
+    (env.VITE_WORKSHOP_GROUP_URL as string | undefined) ||
+    "https://chat.whatsapp.com/J2fNDU3R1FuAhbaFQrRCN5",
   zoomUrl:
     (env.VITE_WORKSHOP_ZOOM_URL as string | undefined) || "#sala-workshop",
   fichaUrl: "/ficha-do-negocio",
