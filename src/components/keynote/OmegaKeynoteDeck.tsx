@@ -101,7 +101,11 @@ export const OmegaKeynoteDeck: React.FC<OmegaKeynoteDeckProps> = ({ edition }) =
               />
             </a>
             <span className="rounded-full border border-[#B9FC01]/40 bg-[#B9FC01]/10 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#B9FC01]">
-              {edition === "migration" ? "Migração Fundadores" : "Black Friday"}
+              {edition === "migration"
+                ? "Migração Fundadores"
+                : edition === "workshop"
+                  ? "Workshop Ao Vivo"
+                  : "Black Friday"}
             </span>
           </div>
 

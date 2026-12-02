@@ -1,4 +1,4 @@
-export type KeynoteEdition = "migration" | "black";
+export type KeynoteEdition = "migration" | "black" | "workshop";
 
 export type ActNumber = 1 | 2 | 3 | 4;
 
@@ -26,6 +26,7 @@ export const KEYNOTE_ACTS: readonly KeynoteActMeta[] = [
 
 export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlideSpec[] {
   const isMig = edition === "migration";
+  const isWorkshop = edition === "workshop";
 
   return [
     {
@@ -33,12 +34,16 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       act: 1,
       badge: isMig
         ? "COMUNICADO OFICIAL · MEMBROS FUNDADORES (1ª IMERSÃO)"
-        : "LANÇAMENTO OFICIAL · QUINTA-FEIRA BLACK",
+        : isWorkshop
+          ? "WORKSHOP AO VIVO · OPERAÇÃO & AGÊNCIA DE IA"
+          : "LANÇAMENTO OFICIAL · QUINTA-FEIRA BLACK",
       title: isMig
         ? "Do Criativo AI Studio para o Novo CriativoOS"
-        : "Sua Operação Inteira e 15 Criativos de IA no Seu Computador",
+        : isWorkshop
+          ? "De Babá da IA para Uma Equipe de 15 Criativos e Agência de IA no Seu PC"
+          : "Sua Operação Inteira e 15 Criativos de IA no Seu Computador",
       subtitle:
-        "Muito além de conteúdo: opere seu computador, conecte +253 apps, rode 24h na nuvem e aprove campanhas no WhatsApp.",
+        "Muito além de conteúdo: opere seu computador, conecte +253 apps, atenda clientes em pastas isoladas, rode 24h na nuvem e aprove campanhas no WhatsApp.",
       presenterCue: "Cumprimente a sala mostrando a capa com os personagens cyberpunk e os mascotes.",
     },
     {
@@ -177,11 +182,14 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
     {
       id: 16,
       act: 4,
-      badge: "ATO 4 · ECONOMIA REAL NO SEU CAIXA",
-      title: "Quanto custa hoje fazer tudo isso fora do CriativoOS?",
-      subtitle:
-        "Social media, designer, editor de vídeos e assinaturas em dólar passam fácil de R$ 59.400 por ano.",
-      presenterCue: "Contraste o custo mensal tradicional antes de mostrar a tabela oficial.",
+      badge: isWorkshop ? "ATO 4 · ECONOMIA PRÓPRIA + LUCRO COMO AGÊNCIA" : "ATO 4 · ECONOMIA REAL NO SEU CAIXA",
+      title: isWorkshop
+        ? "Economize R$ 59.400+/ano na sua operação (ou fature R$ 1.500+/mês por cliente)"
+        : "Quanto custa hoje fazer tudo isso fora do CriativoOS?",
+      subtitle: isWorkshop
+        ? "1 único cliente de consultoria/agência a R$ 1.500/mês gera R$ 18.000/ano e paga a licença definitiva mais de 7x no 1º mês."
+        : "Social media, designer, editor de vídeos e assinaturas em dólar passam fácil de R$ 59.400 por ano.",
+      presenterCue: "Contraste o custo mensal tradicional + matemática do 1º cliente B2B antes da tabela oficial.",
     },
     {
       id: 17,
@@ -197,13 +205,19 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       act: 4,
       badge: isMig
         ? "ATO 4 · PRÉ-LANÇAMENTO EXCLUSIVO MEMBROS FUNDADORES"
-        : "ATO 4 · CONDIÇÃO ESPECIAL LANÇAMENTO QUINTA BLACK",
+        : isWorkshop
+          ? "ATO 4 · CONDIÇÃO FECHADA DE ALUNO DO WORKSHOP · LOTE VIRADA 2027"
+          : "ATO 4 · CONDIÇÃO ESPECIAL LANÇAMENTO QUINTA BLACK",
       title: isMig
         ? "Condição Fundador: a partir de 12x de R$ 5,09 com Vitalício no Ilimitado"
-        : "Lote Quinta Black: a partir de 12x de R$ 9,97 com Vitalício no Ilimitado",
+        : isWorkshop
+          ? "Lote Fechado Workshop: a partir de 12x de R$ 9,97 com Vitalício no Ilimitado"
+          : "Lote Quinta Black: a partir de 12x de R$ 9,97 com Vitalício no Ilimitado",
       subtitle: isMig
         ? "Exclusivo da 1ª imersão: garanta o Agência Ilimitada Vitalício por apenas 12x de R$ 10,50 (ou R$ 97 à vista)."
-        : "Exclusivo desta janela: garanta o Agência Ilimitada Vitalício por apenas 12x de R$ 20,25 (ou R$ 197,00 à vista).",
+        : isWorkshop
+          ? "Válido até domingo 23h59 para alunos: garanta o Agência Ilimitada Vitalício por apenas 12x de R$ 20,25 (ou R$ 197,00 à vista)."
+          : "Exclusivo desta janela: garanta o Agência Ilimitada Vitalício por apenas 12x de R$ 20,25 (ou R$ 197,00 à vista).",
       presenterCue: isMig
         ? "Destaque que são apenas +R$ 1,08/mês do Agência 10 para o Ilimitado Vitalício."
         : "Destaque que são apenas +R$ 2,05/mês do Agência 10 para o Ilimitado Vitalício.",
@@ -222,8 +236,12 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       act: 4,
       badge: isMig
         ? "ATO 4 · TUDO QUE VOCÊ LEVA · ILIMITADO VITALÍCIO"
-        : "ATO 4 · REFORÇO DE OFERTA · ILIMITADO VITALÍCIO",
-      title: "Tudo o Que Você Desbloqueia Hoje no Agência Ilimitada Vitalício",
+        : isWorkshop
+          ? "ATO 4 · TUDO QUE VOCÊ DESBLOQUEIA HOJE + BÔNUS SÁBADO"
+          : "ATO 4 · REFORÇO DE OFERTA · ILIMITADO VITALÍCIO",
+      title: isWorkshop
+        ? "Tudo o Que Você Desbloqueia Hoje + Bônus Ao Vivo de Quarta-Feira"
+        : "Tudo o Que Você Desbloqueia Hoje no Agência Ilimitada Vitalício",
       subtitle:
         "Uma decisão única hoje para nunca mais pagar anuidade e operar marcas, PCs e 15 Criativos sem limite.",
       presenterCue: "REFORÇO DO PITCH: Leia cada um dos 8 entregáveis e mostre o valor absurdamente baixo da parcela.",
@@ -242,10 +260,13 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       act: 4,
       badge: isMig
         ? "ATO 4 · ESCANEIE AGORA · MIGRAÇÃO FUNDADOR"
-        : "ATO 4 · ESCANEIE AGORA · BLACK FRIDAY",
+        : isWorkshop
+          ? "ATO 4 · ESCANEIE AGORA · CONDIÇÃO EXCLUSIVA WORKSHOP"
+          : "ATO 4 · ESCANEIE AGORA · BLACK FRIDAY",
       title: "Aponte a Câmera do Celular e Garanta Sua Licença Agora",
-      subtitle:
-        "Escaneie o QR Code do plano escolhido na tela ou clique no botão correspondente.",
+      subtitle: isWorkshop
+        ? "Use o MESMO E-MAIL do seu ingresso para converter sua chave trial de 7 dias em Vitalícia na hora."
+        : "Escaneie o QR Code do plano escolhido na tela ou clique no botão correspondente.",
       presenterCue: "Deixe esta tela em largura total com os 3 QR Codes visíveis enquanto responde dúvidas da sala.",
     },
   ];

@@ -179,6 +179,10 @@ async function run() {
     for (const route of [
       "/",
       "/changelog",
+      "/ficha-do-negocio",
+      "/workshop",
+      "/obrigado-workshop",
+      "/apresentacao-workshop",
       "/apresentacao-migracao",
       "/apresentacao-black",
       "/apresentacao",
@@ -193,7 +197,12 @@ async function run() {
       const html = await res.text();
       assert.ok(html.includes("CriativoOS"), `HTML da rota ${route} inválido`);
       const xRobots = res.headers.get("x-robots-tag");
-      if (route === "/" || route === "/changelog") {
+      if (
+        route === "/" ||
+        route === "/changelog" ||
+        route === "/ficha-do-negocio" ||
+        route === "/workshop"
+      ) {
         assert.ok(!xRobots, `Rota pública ${route} não deve possuir X-Robots-Tag bloqueante (${xRobots})`);
       } else {
         assert.equal(xRobots, "noindex, nofollow", `Rota privada ${route} precisa retornar X-Robots-Tag: noindex, nofollow`);

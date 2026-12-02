@@ -1,4 +1,4 @@
-export type CampaignWave = "official" | "migration" | "black";
+export type CampaignWave = "official" | "migration" | "black" | "workshop";
 
 export interface PlanOfferSpec {
   id: "individual" | "agencia10" | "ilimitado";
@@ -49,6 +49,10 @@ export const CRIATIVOOS_RELEASE = {
 export const SITE_URLS = {
   domain: "https://criativoos.com.br",
   home: "/",
+  fichaDoNegocio: "/ficha-do-negocio",
+  workshop: "/workshop",
+  workshopThankYou: "/obrigado-workshop",
+  presentationWorkshop: "/apresentacao-workshop",
   presentationMigration: "/apresentacao-migracao",
   presentationBlack: "/apresentacao-black",
   presentationAlias: "/apresentacao",
@@ -66,6 +70,16 @@ export const WHATSAPP_COMMUNITY_URL =
 export const SUPPORT_EMAIL = "suporte@criativoos.com.br";
 
 const env = import.meta.env ?? {};
+
+export const WORKSHOP_LINKS = {
+  ticketCheckoutUrl:
+    (env.VITE_WORKSHOP_CHECKOUT_URL as string | undefined) || "#checkout-workshop",
+  groupUrl:
+    (env.VITE_WORKSHOP_GROUP_URL as string | undefined) || WHATSAPP_COMMUNITY_URL,
+  zoomUrl:
+    (env.VITE_WORKSHOP_ZOOM_URL as string | undefined) || "#sala-workshop",
+  fichaUrl: "/ficha-do-negocio",
+} as const;
 
 export const CHECKOUT_URLS = {
   official: {
@@ -96,6 +110,17 @@ export const CHECKOUT_URLS = {
     agencia10:
       "https://payfast.greenn.com.br/207841/offer/kcnsgN?b_id_1=207842&b_offer_1=IMkvZN",
     ilimitado:
+      "https://payfast.greenn.com.br/207841?ch_id=145806&b_id_1=207842&b_offer_1=IMkvZN",
+  },
+  workshop: {
+    individual:
+      (env.VITE_CHECKOUT_WORKSHOP_INDIVIDUAL as string | undefined) ||
+      "https://payfast.greenn.com.br/207841/offer/OCTWeq?b_id_1=207842&b_offer_1=IMkvZN",
+    agencia10:
+      (env.VITE_CHECKOUT_WORKSHOP_AGENCIA10 as string | undefined) ||
+      "https://payfast.greenn.com.br/207841/offer/kcnsgN?b_id_1=207842&b_offer_1=IMkvZN",
+    ilimitado:
+      (env.VITE_CHECKOUT_WORKSHOP_ILIMITADO as string | undefined) ||
       "https://payfast.greenn.com.br/207841?ch_id=145806&b_id_1=207842&b_offer_1=IMkvZN",
   },
 } as const;
@@ -180,7 +205,9 @@ export const OFFICIAL_PUBLIC_PLANS: readonly PlanOfferSpec[] = [
   },
 ];
 
-export function getCampaignOfferPlans(edition: "migration" | "black"): readonly PlanOfferSpec[] {
+export function getCampaignOfferPlans(
+  edition: "migration" | "black" | "workshop"
+): readonly PlanOfferSpec[] {
   if (edition === "migration") {
     return [
       {
@@ -253,6 +280,83 @@ export function getCampaignOfferPlans(edition: "migration" | "black"): readonly 
           "EXCLUSIVO: Acesso Vitalício sem taxa de renovação anual incluso sem custo extra",
           "Marcas, clientes e servidores na nuvem ilimitados em até 5 computadores",
           "Todos os 15 Criativos completos incluindo os 3 Diretores de Vídeos para Reels",
+        ],
+      },
+    ];
+  }
+
+  if (edition === "workshop") {
+    return [
+      {
+        id: "individual",
+        code: "CRIA-IND",
+        name: "Individual",
+        tagline: "Condição fechada de aluno do Workshop para operação própria (até 2 marcas).",
+        anchorInstallments: "12x de R$ 32,15",
+        anchorPrice: "R$ 297",
+        installmentValue: "R$ 9,97",
+        installmentsText: "12x de R$ 9,97",
+        priceCash: "R$ 97,00",
+        billingCycle: "Licença Anual (12 meses)",
+        brandsLimit: "2 marcas",
+        pcsLimit: "2 PCs",
+        criativosCount: "9 Criativos Base",
+        vitalicioIncluded: false,
+        orderBumpNote:
+          "No checkout: por +R$ 37 você transforma em VITALÍCIO e libera os 6 Criativos extras (15 no total para até 2 marcas).",
+        checkoutUrl: CHECKOUT_URLS.workshop.individual,
+        features: [
+          "Operador de Computador, Navegador Inteligente e +253 apps para Windows, Mac e Linux",
+          "9 Criativos Base + Calendário Visual + Postagem oficial no Instagram",
+          "Peça tarefas e aprove tudo direto pelo seu WhatsApp com 10 IAs gratuitas inclusas",
+        ],
+      },
+      {
+        id: "agencia10",
+        code: "CRIA-AG10",
+        name: "Agência 10",
+        tagline: "Licença anual intermediária para atender até 10 clientes em pastas isoladas.",
+        anchorInstallments: "12x de R$ 97,09",
+        anchorPrice: "R$ 897",
+        installmentValue: "R$ 18,20",
+        installmentsText: "12x de R$ 18,20",
+        priceCash: "R$ 177,00",
+        billingCycle: "Licença Anual (12 meses)",
+        brandsLimit: "10 marcas",
+        pcsLimit: "3 PCs",
+        criativosCount: "12 Criativos (Base + Bônus)",
+        isDecoy: true,
+        badge: "Licença Anual",
+        vitalicioIncluded: false,
+        checkoutUrl: CHECKOUT_URLS.workshop.agencia10,
+        features: [
+          "9 Base + 3 Bônus (Rosto Real, Concorrentes e PDFs) + automações no PC e Nuvem 24h",
+          "Licença anual (não inclui o Acesso Vitalício nem os 3 Diretores de Reels)",
+          "Até 10 marcas ou clientes em 3 computadores",
+        ],
+      },
+      {
+        id: "ilimitado",
+        code: "CRIA-AGIL",
+        name: "Agência Ilimitada",
+        tagline: "Por apenas +R$ 2,05/mês (ou +R$ 20 à vista) você libera Clientes Ilimitados, Vídeos Reels e Vitalício.",
+        anchorInstallments: "12x de R$ 107,91",
+        anchorPrice: "R$ 997",
+        installmentValue: "R$ 20,25",
+        installmentsText: "12x de R$ 20,25",
+        priceCash: "R$ 197,00",
+        billingCycle: "PASSAPORTE VITALÍCIO WORKSHOP INCLUSO",
+        brandsLimit: "Marcas ilimitadas",
+        pcsLimit: "5 PCs",
+        criativosCount: "Todos os 15 (+ Vídeos Reels)",
+        highlighted: true,
+        badge: "VITALÍCIO WORKSHOP + BÔNUS SÁBADO · +R$ 2,05/mês vs. Ag. 10",
+        vitalicioIncluded: true,
+        checkoutUrl: CHECKOUT_URLS.workshop.ilimitado,
+        features: [
+          "EXCLUSIVO: Acesso Vitalício sem mensalidade e sem renovação anual incluso",
+          "Clientes e marcas ilimitados em pastas isoladas para Agência & Consultoria (até 5 PCs)",
+          "Todos os 15 Criativos completos incluindo Rosto Real, Concorrentes, PDFs e 3 Diretores Reels",
         ],
       },
     ];

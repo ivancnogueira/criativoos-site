@@ -76,6 +76,34 @@ const WhatsAppCampaignKitPage = !IS_SALES_ONLY_BUILD
       }))
     )
   : null;
+const FichaDoNegocioPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/FichaDoNegocioPage").then((m) => ({
+        default: m.FichaDoNegocioPage,
+      }))
+    )
+  : null;
+const WorkshopPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/WorkshopPage").then((m) => ({
+        default: m.WorkshopPage,
+      }))
+    )
+  : null;
+const WorkshopThankYouPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/WorkshopThankYouPage").then((m) => ({
+        default: m.WorkshopThankYouPage,
+      }))
+    )
+  : null;
+const PresentationWorkshopPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/PresentationWorkshopPage").then((m) => ({
+        default: m.PresentationWorkshopPage,
+      }))
+    )
+  : null;
 
 // Rotas centrais que pertencem sempre ao dominio principal (criativoos.com.br)
 const CENTRAL_REDIRECT_ROUTES = new Set([
@@ -83,6 +111,10 @@ const CENTRAL_REDIRECT_ROUTES = new Set([
   "/changelog",
   "/suporte",
   "/suporte/admin",
+  "/ficha-do-negocio",
+  "/workshop",
+  "/obrigado-workshop",
+  "/apresentacao-workshop",
 ]);
 
 function normalizePathname(raw: string): string {
@@ -107,6 +139,12 @@ const AppRouter: React.FC = () => {
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
+
+  const handleNavigate = (path: string) => {
+    window.history.pushState({}, "", path);
+    setPathname(normalizePathname(path));
+    window.scrollTo(0, 0);
+  };
 
   // Nos dominios das coprodutoras, rotas centrais (/obrigado, /changelog, /suporte) redirecionam para o dominio oficial.
   useEffect(() => {
@@ -154,6 +192,14 @@ const AppRouter: React.FC = () => {
       page = <SupportCenterPage />;
     } else if (pathname === "/suporte/admin" && SupportAdminPage) {
       page = <SupportAdminPage />;
+    } else if (pathname === "/ficha-do-negocio" && FichaDoNegocioPage) {
+      page = <FichaDoNegocioPage onNavigate={handleNavigate} />;
+    } else if (pathname === "/workshop" && WorkshopPage) {
+      page = <WorkshopPage />;
+    } else if (pathname === "/obrigado-workshop" && WorkshopThankYouPage) {
+      page = <WorkshopThankYouPage />;
+    } else if (pathname === "/apresentacao-workshop" && PresentationWorkshopPage) {
+      page = <PresentationWorkshopPage />;
     }
   }
 

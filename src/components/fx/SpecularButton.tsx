@@ -4,6 +4,7 @@ interface SpecularButtonProps {
   children: React.ReactNode;
   href?: string;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
   target?: string;
   rel?: string;
   variant?: "volt" | "glass";
@@ -18,6 +19,7 @@ export const SpecularButton: React.FC<SpecularButtonProps> = ({
   children,
   href,
   onClick,
+  type = "button",
   target,
   rel,
   variant = "volt",
@@ -69,7 +71,7 @@ export const SpecularButton: React.FC<SpecularButtonProps> = ({
   return (
     <button
       ref={ref as React.RefObject<HTMLButtonElement>}
-      type="button"
+      type={type}
       onClick={onClick}
       onPointerMove={handleMove}
       className={combined}

@@ -77,6 +77,34 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: "noindex, nofollow",
     canonicalPath: "/suporte/admin",
   },
+  "/ficha-do-negocio": {
+    title: "CriativoOS | Ficha Estrategica do Negocio",
+    description:
+      "Preencha o diagnostico interativo oficial do CriativoOS e gere na hora o Dossie Executivo do seu negocio em PDF para operacao com IA.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/ficha-do-negocio",
+  },
+  "/workshop": {
+    title: "CriativoOS | Workshop Ao Vivo Sua Equipe & Agencia de IA",
+    description:
+      "Aprenda em 1 manha ao vivo a criar seu agente do zero, estruturar sua Ficha Estrategica e operar negocios ou clientes com o CriativoOS.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/workshop",
+  },
+  "/obrigado-workshop": {
+    title: "CriativoOS | Inscricao Confirmada no Workshop",
+    description: "Passos de boas-vindas, acesso ao Grupo VIP e download do CriativoOS.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/obrigado-workshop",
+  },
+  "/apresentacao-workshop": {
+    title: "CriativoOS | Apresentacao Oficial Workshop Ao Vivo",
+    description: "Apresentacao privada Nivel Omega do Workshop CriativoOS.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/apresentacao-workshop",
+  },
 };
 
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {

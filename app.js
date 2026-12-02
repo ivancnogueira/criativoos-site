@@ -24,12 +24,14 @@ const __dirname = path.dirname(__filename);
 
 const PRIVATE_NOINDEX_PATHS = new Set([
   "/obrigado",
+  "/obrigado-workshop",
   "/suporte",
   "/suporte/admin",
   "/meu-roteiro",
   "/kit-whatsapp",
   "/apresentacao-migracao",
   "/apresentacao-black",
+  "/apresentacao-workshop",
   "/apresentacao",
 ]);
 

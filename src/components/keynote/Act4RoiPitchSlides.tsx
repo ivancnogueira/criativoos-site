@@ -25,6 +25,7 @@ interface Props {
 
 export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
   const isMig = edition === "migration";
+  const isWorkshop = edition === "workshop";
   const wavePlans = getCampaignOfferPlans(edition);
   const heroPlan = wavePlans[2];
 
@@ -58,18 +59,28 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
           innerClassName="flex h-full flex-col justify-between !p-7 sm:!p-9"
         >
           <div>
-            <div className="font-mono text-xs font-bold text-[#B9FC01]">COM O CRIATIVOOS NO SEU PC</div>
+            <div className="font-mono text-xs font-bold text-[#B9FC01]">
+              {isWorkshop ? "OPERAÇÃO PRÓPRIA + MODO AGÊNCIA B2B" : "COM O CRIATIVOOS NO SEU PC"}
+            </div>
             <h4 className="mt-3 font-display text-2xl font-extrabold text-white sm:text-3xl">
-              Se paga na 1ª campanha ou no 1º cliente atendido
+              {isWorkshop
+                ? "1 único cliente a R$ 1.500/mês = R$ 18.000/ano"
+                : "Se paga na 1ª campanha ou no 1º cliente atendido"}
             </h4>
             <ul className="mt-4 space-y-2.5 text-base font-medium text-zinc-200 sm:text-lg">
               <li>• Operador de PC + Navegador + 253 Apps</li>
-              <li>• 15 Criativos com seu rosto real + Vídeos Reels</li>
-              <li>• 10 IAs gratuitas já inclusas sem gasto extra</li>
+              <li>• 15 Criativos com Rosto Real + Raio-X Concorrentes + Reels</li>
+              <li>
+                {isWorkshop
+                  ? "• Paga a licença Ilimitada Vitalícia 7,5x logo no 1º mês"
+                  : "• 10 IAs gratuitas já inclusas sem gasto extra"}
+              </li>
             </ul>
           </div>
           <div className="mt-6 rounded-2xl bg-black/45 px-5 py-3.5 font-mono text-sm font-bold text-[#B9FC01] sm:text-base">
-            Economia real acima de 95% no ano.
+            {isWorkshop
+              ? "Economia acima de 95% para você e margem altíssima com clientes."
+              : "Economia real acima de 95% no ano."}
           </div>
         </BorderGlow>
       </div>
@@ -123,7 +134,9 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
             <Sparkles className="h-4 w-4" />
             {isMig
               ? "FASE 1 · PRÉ-LANÇAMENTO FUNDADORES · VITALÍCIO INCLUSO NO ILIMITADO"
-              : "FASE 2 · LANÇAMENTO QUINTA BLACK · VITALÍCIO INCLUSO NO ILIMITADO"}
+              : isWorkshop
+                ? "CONDIÇÃO FECHADA DE ALUNO · LOTE VIRADA 2027 · VITALÍCIO NO ILIMITADO"
+                : "FASE 2 · LANÇAMENTO QUINTA BLACK · VITALÍCIO INCLUSO NO ILIMITADO"}
           </span>
         </div>
 
@@ -250,8 +263,12 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
         desc: "Comece com custo zero por fora ou conecte seu ChatGPT, Claude, Gemini ou Grok.",
       },
       {
-        title: "WhatsApp 24h + Área de Membros + Comunidade",
-        desc: "Aulas gravadas passo a passo, grupo oficial VIP e comando direto pelo celular.",
+        title: isWorkshop
+          ? "Bônus Sábado: Sessão Ao Vivo Nuvem 24h & Agência"
+          : "WhatsApp 24h + Área de Membros + Comunidade",
+        desc: isWorkshop
+          ? "Sessão coletiva na quarta-feira (09/12 às 20h) para quem fechar o Ilimitado hoje + Área de Membros e Comunidade."
+          : "Aulas gravadas passo a passo, grupo oficial VIP e comando direto pelo celular.",
       },
     ];
 
@@ -372,7 +389,7 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
       <div className="w-full rounded-3xl border border-[#B9FC01]/50 bg-[#12160F] p-8 sm:p-10">
         <ShieldCheck className="mx-auto h-14 w-14 text-[#B9FC01]" />
         <h4 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">
-          7 Dias de Garantia Incondicional + Ativação Imediata v1.0.3
+          7 Dias de Garantia Incondicional + Ativação Imediata v1.1.1
         </h4>
 
         <div className="mx-auto mt-6 grid max-w-5xl gap-4 text-left sm:grid-cols-3">
