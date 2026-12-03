@@ -45,6 +45,40 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.3",
+    anchor: "v1-2-3",
+    date: "2026-12-02",
+    summary:
+      "Leitura universal automática de PDFs e anexos multimodais para todos os provedores e plataformas (Windows, Linux e macOS): extração automática de texto em PDFs anexados e no contexto recente da conversa (como ao repetir tentativas), suporte a .pdf em fs_read, blocos de imagem nativos no OpenCode ACP e Claude CLI, filtragem estrita no Gemini/Antigravity contra erro 400 de imagem e aprovação persistente de pastas pelo chat via request_folder_access.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Leitura Universal de PDF no Chat e Contexto:** extração automática do texto de PDFs anexados via `unpdf` multiplataforma para **todos os modelos** (Claude, OpenCode, ChatGPT/Codex, Gemini/Antigravity e APIs), incluindo recuperação automática de PDFs enviados recentemente no histórico da conversa.",
+          "**Leitura de PDF em Pastas Autorizadas (`fs_read`):** `fs_read` passa a decodificar e retornar texto de arquivos `.pdf` dentro de pastas autorizadas sem rejeição de arquivo binário.",
+          "**Aprovação Real de Pastas pelo Chat (`request_folder_access`):** nova ferramenta interativa que exibe cartão de confirmação com caminho e permissão (`read` ou `read_write`), grava em **Pastas Autorizadas**, invalida caches de sessão e libera `fs_list` e `fs_read` imediatamente no mesmo turno.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Imagens Multimodais no OpenCode ACP e Claude CLI:** envio nativo de imagens anexadas como blocos `{ type: \"image\" }` no OpenCode ACP (com retry text-only automático para modelos sem visão) e liberação segura somente leitura (`--tools Read` e `--add-dir recursos`) no Claude CLI apenas quando há anexos no turno.",
+          "**Caminhos Completos e Visão Limpa de Anexos:** os turnos passam o caminho absoluto dos anexos e restringem referências visuais estritamente a imagens raster (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`).",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Correção de Erro 400 (`Unable to process input image`) no Gemini / Antigravity:** bloqueado o vazamento de arquivos `.pdf` em `selectBalancedVisualAssets`, `agent-reply-visual-intent`, `codeassist-executor` e `antigravity-acp-connection`.",
+          "**Aprovação de Pasta no Assistente de Configuração:** corrigida a desconexão onde aprovar via `ask_ui` não persistia a pasta no agente nem habilitava leitura na sessão ativa.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.2",
     anchor: "v1-2-2",
     date: "2026-12-02",
