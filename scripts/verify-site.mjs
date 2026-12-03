@@ -99,6 +99,7 @@ async function run() {
     path.join(ROOT, "src/data/criativosRoster.ts"),
     path.join(ROOT, "src/data/changelogData.ts"),
     path.join(ROOT, "src/data/keynoteSlidesData.ts"),
+    path.join(ROOT, "src/data/workshopKeynoteData.ts"),
     path.join(ROOT, "src/data/presenterScriptData.ts"),
     path.join(ROOT, "src/config/campaignLinks.ts"),
   ];
@@ -136,7 +137,7 @@ async function run() {
     }
   }
 
-  // 4. Verificar os 4 Atos + 20 Slides nas apresentações Nível Ômega
+  // 4. Verificar os 4 Atos + 20 Slides nas apresentações Nível Ômega + Deck exclusivo do Workshop
   const slidesSrc = readUtf8("src/data/keynoteSlidesData.ts");
   for (const marker of [
     "Ato 1 · Visão de Mercado",
@@ -145,6 +146,16 @@ async function run() {
     "Ato 4 · ROI & Condição Única",
   ]) {
     assert.ok(slidesSrc.includes(marker), `Marcador de Ato ausente: ${marker}`);
+  }
+
+  const workshopSlidesSrc = readUtf8("src/data/workshopKeynoteData.ts");
+  for (const marker of [
+    "Babá da IA",
+    "Agente Prospector",
+    "Consultor Comercial & Prospecção",
+    "CONDIÇÃO FECHADA DE ALUNO",
+  ]) {
+    assert.ok(workshopSlidesSrc.includes(marker), `Marcador do Workshop ausente: ${marker}`);
   }
 
   // 5. Verificar Kit WhatsApp completo (Grupos + 1:1 para as 2 campanhas)
