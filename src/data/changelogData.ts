@@ -45,6 +45,37 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.4",
+    anchor: "v1-2-4",
+    date: "2026-12-03",
+    summary:
+      "Modelos reais do Claude com família e versão completas e indicador Suporta imagem, descoberta universal das cotas reais (janelas de 5h e semanal) em Windows, Linux e macOS via protocolo nativo get_usage do CLI com auto-refresh OAuth, formatação legível de planos (Claude Pro, Claude Max) e detecção transparente de sessão OAuth expirada.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Cotas Reais Universais do Claude (5h e Semanal):** leitura ao vivo das janelas de consumo (5 horas, semanal e limites específicos por família quando presentes) via protocolo nativo `get_usage` do Claude CLI com auto-refresh OAuth em Windows, Linux e macOS, fallback direto para `/api/oauth/usage` e deduplicação de processos concorrentes.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Modelos Reais do Claude no Seletor:** normalização completa do catálogo `initialize` e `cache/model-catalog`, exibindo família e versão completas (como `Claude Opus 5.5`, `Claude Sonnet 5.5`, `Claude Fable 5.2` e `Claude Haiku 5.5`), indicador **Suporta imagem** e níveis de esforço reais.",
+          "**Planos Legíveis e Popover Limpo:** substituição de identificadores internos (`stripe_subscription`) pelos nomes legíveis da assinatura (`Claude Pro`, `Claude Max`, `Claude Team`) e remoção de cabeçalho duplicado no popover de uso do Claude.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Detecção Real de Sessão Expirada:** quando o OAuth da conta Claude expira (respeitando Credential Manager no Windows e Keychain no macOS), o Cockpit passa a sinalizar **Sessão expirada** com botão direto para reconectar em **Conexões**, em vez de exibir **Conectada** com anel de cota vazio.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.3",
     anchor: "v1-2-3",
     date: "2026-12-02",
