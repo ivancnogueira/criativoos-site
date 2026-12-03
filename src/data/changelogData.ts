@@ -45,6 +45,46 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.5",
+    anchor: "v1-2-5",
+    date: "2026-12-03",
+    summary:
+      "Resiliência total do Cofre SQLite (CRV-VAULT-002) para nunca mais bloquear conversas diante de credenciais legadas, seletor nativo de pastas do sistema operacional no painel de Pastas Autorizadas, leitura paginada de PDFs extensos, exibição de cota do OpenCode nos anéis de uso, abertura automática do chat já posicionada no fim do histórico e pacote completo de endurecimento de segurança.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Seletor Nativo de Pastas do Sistema:** botão direto em **Pastas Autorizadas** para abrir a janela nativa de escolha de diretório do sistema operacional (Windows Explorer / Finder / seletor desktop), mantendo navegador local seguro como alternativa.",
+          "**Cota do OpenCode e Paginação de PDFs Extensos:** exibição da cota real do OpenCode nos anéis de uso do Cockpit e leitura completa ou paginada (`startPage`/`endPage` e `offsetBytes`) para documentos PDF grandes acima de 25 páginas.",
+          "**Diagnóstico Granular do Cofre:** `GET /api/vault/status` passa a detalhar separadamente cada chave armazenada com status de legibilidade (`legivel` e `chaves_ilegiveis`), facilitando suporte e auditoria local.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Abertura de Conversas no Fim do Histórico:** os chats agora abrem diretamente posicionados na mensagem mais recente, preservando o estado de rolagem sem saltos visuais do topo ao final.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Resiliência do Cofre SQLite (`CRV-VAULT-002`):** implementado isolamento por chave (`getSecretSafe` e `tryGetSecret`) para que uma única credencial cifrada com outra chave mestra (como migração de máquina, perfil do Windows ou ambiente dev/prod) não derrube mais conversas do chat, listagem de contas nativas, servidores MCP nem provedores gratuitos como OpenCode.",
+          "**Polimento de Mensagens e Leitura de PDF:** removido o ponto final duplicado nos avisos de erro do chat e corrigida a extração de texto em PDFs extensos.",
+        ],
+      },
+      {
+        type: "security",
+        heading: "Segurança",
+        items: [
+          "**Hardening Completo do Daemon, Desktop e Infraestrutura:** validação estrita de `Origin`/CORS cross-origin, `/health` sem exposição de caminho absoluto de banco, modo fail-closed em bind remoto e RBAC, cabeçalhos anti-XSS em preview de arquivos, rate limit em rotas sensíveis de sistema/autenticação, proteção contra auto-aprovação forjada e hardening de Docker e instaladores.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.4",
     anchor: "v1-2-4",
     date: "2026-12-03",
