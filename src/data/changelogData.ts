@@ -45,6 +45,22 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.6",
+    anchor: "v1-2-6",
+    date: "2026-12-03",
+    summary:
+      "Hotfix crítico de inicialização do CriativoOS Desktop (Windows, macOS e Linux): corrigida a verificação de saúde /health entre o daemon local e o launcher do Electron que causava timeout após a atualização para a v1.2.5.",
+    groups: [
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Inicialização do CriativoOS Desktop (`/health`):** corrigida a incompatibilidade entre o campo retornado por `GET /health` (`status: \"ok\"`) e a validação do `daemon-launcher` (`ok === true`), eliminando o erro de timeout ao abrir o aplicativo após a atualização da `v1.2.5`.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.5",
     anchor: "v1-2-5",
     date: "2026-12-03",
