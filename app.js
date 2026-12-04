@@ -3,7 +3,7 @@ import express from "express";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { getLatestReleaseInfo } from "./lib/latest-release.js";
+import { FALLBACK_RELEASE, getLatestReleaseInfo } from "./lib/latest-release.js";
 
 try {
   if (typeof process.loadEnvFile === "function") {
@@ -32,6 +32,7 @@ const PRIVATE_NOINDEX_PATHS = new Set([
   "/apresentacao-migracao",
   "/apresentacao-black",
   "/apresentacao-workshop",
+  "/roteiro-workshop",
   "/apresentacao",
 ]);
 
@@ -138,7 +139,7 @@ export function createSiteApp(options = {}) {
     res.status(200).json({
       status: "ok",
       service: "criativoos-site",
-      release: "v1.0.4",
+      release: FALLBACK_RELEASE.version,
       timestamp: new Date().toISOString(),
     });
   });

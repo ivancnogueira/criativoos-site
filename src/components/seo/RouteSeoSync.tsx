@@ -105,6 +105,12 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: "noindex, nofollow",
     canonicalPath: "/apresentacao-workshop",
   },
+  "/roteiro-workshop": {
+    title: "CriativoOS | Roteiro & Teleprompter do Workshop",
+    description: "Roteiro privado separado em 3 Atos para conducao ao vivo do Workshop.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/roteiro-workshop",
+  },
 };
 
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {

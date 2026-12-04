@@ -104,6 +104,13 @@ const PresentationWorkshopPage = !IS_SALES_ONLY_BUILD
       }))
     )
   : null;
+const WorkshopScriptPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/WorkshopScriptPage").then((m) => ({
+        default: m.WorkshopScriptPage,
+      }))
+    )
+  : null;
 
 // Rotas centrais que pertencem sempre ao dominio principal (criativoos.com.br)
 const CENTRAL_REDIRECT_ROUTES = new Set([
@@ -115,6 +122,7 @@ const CENTRAL_REDIRECT_ROUTES = new Set([
   "/workshop",
   "/obrigado-workshop",
   "/apresentacao-workshop",
+  "/roteiro-workshop",
 ]);
 
 function normalizePathname(raw: string): string {
@@ -200,6 +208,8 @@ const AppRouter: React.FC = () => {
       page = <WorkshopThankYouPage />;
     } else if (pathname === "/apresentacao-workshop" && PresentationWorkshopPage) {
       page = <PresentationWorkshopPage />;
+    } else if (pathname === "/roteiro-workshop" && WorkshopScriptPage) {
+      page = <WorkshopScriptPage />;
     }
   }
 

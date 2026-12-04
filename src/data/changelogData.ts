@@ -45,6 +45,42 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.7",
+    anchor: "v1-2-7",
+    date: "2026-12-04",
+    summary:
+      "Auto-update nativo reescrito com instalador NSIS e reinicio automatico no desktop, orquestracao autonoma de agencia (conversa viva 1-para-1, Mesa Redonda e rotinas ao vivo no chat), failover multi-conta Gemini sem perda de sessao, publicacao Meta completa para Carrossel e Reels com envio previo ao Copywriter, preview blindado e cartao de resposta estilo WhatsApp.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Orquestracao Autonoma da Agencia e Rotinas Ao Vivo:** conversa viva 1-para-1 entre especialistas com revisao de Diretores, modo opcional Mesa Redonda (1 a 4 rodadas) nos canais de equipe e transmissao em tempo real das etapas das rotinas no chat com botao para interromper a execucao.",
+          "**Publicacao Meta Completa com Ponte Publica:** suporte integral para Carrossel multi-lamina e Reels via Resumable Upload retornando permalink real, com validacao que separa legenda pronta do pedido original e permite gerar legenda pelo Copywriter antes da aprovacao.",
+          "**Resposta Estilo WhatsApp e Conclusao Celebrativa:** cartao visual de citacao acima do compositor de mensagens, acoes funcionais no hover das mensagens do usuario (copiar, fixar, responder e ramificar), operacao assincrona em segundo plano (HTTP 202) durante publicacoes e tela celebrativa ao concluir o Assistente de Configuracao.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Auto-Update Nativo Desktop (NSIS, macOS e Linux):** telemetria ao vivo com bytes baixados e velocidade em KB/s ou MB/s, botao unico para reiniciar abrindo o instalador e reabrindo o CriativoOS automaticamente, alem do modal Novidades integrado ao cabecalho.",
+          "**Diretrizes dos 16 Especialistas e Workspace Seguro:** atualizacao das diretrizes em dois niveis (Diretores e Especialistas Autonomos), padronizacao das 16 habilidades com acesso seguro as Pastas Autorizadas em modo workspace e mascaramento das chaves de licenca no historico de migracao.",
+          "**Propagacao no GitHub Pages e OpenCode CLI:** verificacao de blob SHA-256 para evitar reenvios duplicados ao publicar entregaveis e leitura semver estavel de versoes instaladas do OpenCode CLI.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correcoes",
+        items: [
+          "**Failover Multi-Conta Gemini e Antigravity:** alternancia imediata diante de verificacao 403, cota ou creditos esgotados (com cooldown separado para texto e imagem e payload compativel em loadCodeAssist), mantendo a sessao ACP de texto ativa quando uma ferramenta de imagem falha.",
+          "**Preview Mobile Blindado no Chat e nas Rotinas:** bloqueio estrito contra arquivos Markdown na vitrine visual, isolamento do preview ao agente ativo e tratamento de imagens quebradas sem falhas visuais.",
+          "**Fila FIFO, Onboarding e Ramificacoes:** prevenida dupla execucao entre chat e fila de tarefas, corrigida a exibicao do logotipo acima de 100 arquivos no workspace e isoladas ramificacoes manuais das subthreads de rotinas.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.6",
     anchor: "v1-2-6",
     date: "2026-12-03",
