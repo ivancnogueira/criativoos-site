@@ -2,7 +2,7 @@
 
 Dominio oficial: https://criativoos.com.br/
 Nome oficial do software: CriativoOS
-Versao publica: v1.2.9
+Versao publica: v1.2.10
 Categoria: Software de Automacao de Desktop, Orquestracao de Workflows e Estudio Criativo com Inteligencia Artificial
 Sistemas suportados: Windows, macOS, Linux e Servidor VPS Linux / Docker 24h
 Idioma e mercado: Portugues do Brasil (pt-BR), Brasil

@@ -45,6 +45,29 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.10",
+    anchor: "v1-2-10",
+    date: "2026-12-05",
+    summary:
+      "Hotfix dedicado ao ecossistema macOS com geração de binário Universal verdadeiro (Intel x64 + Apple Silicon arm64) nos instaladores .dmg/.zip e detecção correta da arquitetura darwin-x64 para runtimes locais.",
+    groups: [
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Detecção de Runtimes para Mac Intel (darwin-x64):** resolução automática diferenciada entre processadores Intel (darwin-x64) e Apple Silicon (darwin-arm64) nos provedores e ferramentas locais.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Instalador macOS Universal Real (Intel x64 + Apple Silicon arm64):** adicionada a flag --universal nos scripts dist:desktop:mac e dist:mac do electron-builder, corrigindo o erro de incompatibilidade ao abrir o CriativoOS.dmg em Macs com processador Intel.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.9",
     anchor: "v1-2-9",
     date: "2026-12-04",
