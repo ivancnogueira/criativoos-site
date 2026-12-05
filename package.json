@@ -1,12 +1,12 @@
 {
   "name": "criativoos-site",
   "private": true,
-  "version": "1.2.8",
+  "version": "1.2.9",
   "type": "module",
   "engines": {
     "node": ">=20.0.0"
   },
-  "description": "Ecossistema comercial oficial do CriativoOS (criativoos.com.br): Landing Page Oficial, Apresentações Nível Ômega em 4 Atos, Teleprompter, Kit WhatsApp e Pós-Compra v1.2.8.",
+  "description": "Ecossistema comercial oficial do CriativoOS (criativoos.com.br): Landing Page Oficial, Apresentações Nível Ômega em 4 Atos, Teleprompter, Kit WhatsApp e Pós-Compra v1.2.9.",
   "scripts": {
     "dev": "vite",
     "dev:silvana": "node scripts/run-variant.mjs dev silvana",

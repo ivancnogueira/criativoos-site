@@ -3,7 +3,7 @@
 > Sistema Operacional Autonomo instalado no computador (Windows, macOS e Linux) e pronto para rodar 24h em servidor na nuvem (Linux / Docker), reunindo Operador de Desktop, Navegador Inteligente, +253 aplicativos conectados em fluxos visuais, 15 Especialistas Criativos com IA preservando seu rosto real e controle direto pelo WhatsApp.
 
 URL oficial: https://criativoos.com.br/
-Versao atual: v1.2.8
+Versao atual: v1.2.9
 Idioma principal: Portugues do Brasil (pt-BR)
 
 ## Visao Geral Rapida para Assistentes de IA (GEO / AEO)

@@ -45,6 +45,38 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.9",
+    anchor: "v1-2-9",
+    date: "2026-12-04",
+    summary:
+      "Cofre (Vault) redesenhado com edicao, renomeio e exclusao de chaves por categoria, auto-update desktop NSIS 100% direto (sem pergunta de modo/pasta), logo oficial no modal/banner Novidades do CriativoOS e icones vetoriais multi-resolucao na bandeja do Windows e barra de titulo.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Edicao, Renomeio e Exclusao no Cofre (Vault):** agora e possivel renomear identificadores (mantendo o segredo AES-256-GCM preservado), atualizar tokens ou excluir qualquer chave de usuario com confirmacao segura, mantendo chaves internas de sistema (licenciamento e infraestrutura) protegidas em modo somente leitura e identificadores de integracoes travados.",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Novo Design da Tela do Cofre:** cabecalho limpo com botao + Nova chave e modelos rapidos, abas por categoria com contadores, busca instantanea, pilulas de escopo por agente, menu de acoes (Editar / Copiar nome / Excluir) e diagnostico visual de legibilidade.",
+          "**Logo Oficial no Modal e Banner de Novidades:** substituido o icone generico de estrela pelo simbolo oficial oO do CriativoOS.",
+          "**Icones HD Multi-Resolucao no Desktop e Bandeja:** barra de titulo da janela e icone da bandeja do Windows agora carregam pacotes .ico vetoriais (16px a 256px) e variantes HiDPI sem serrilhado nem pixelizacao.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Auto-Update Direto Sem Pergunta de Modo/Pasta:** o launcher envia /currentuser ou /allusers e o instalador NSIS aplica customInstallMode automatico em atualizacoes, abrindo direto a instalacao e relancando o app.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.8",
     anchor: "v1-2-8",
     date: "2026-12-04",
