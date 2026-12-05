@@ -68,8 +68,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const secs = String(secondsLeft % 60).padStart(2, "0");
 
-  // SLIDE 10: DIVISOR DO 2º ATO (LIMPO E DIRETO)
-  if (slideId === 10) {
+  // SLIDE 12: DIVISOR DO 2º ATO (LIMPO E DIRETO)
+  if (slideId === 12) {
     const roadmap = [
       { num: "01", title: "Agente do Zero" },
       { num: "02", title: "Equipe Pronta" },
@@ -97,8 +97,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 11: ANATOMIA DE UM AGENTE (4 PILARES CURTOS)
-  if (slideId === 11) {
+  // SLIDE 13: ANATOMIA DE UM AGENTE (4 PILARES CURTOS)
+  if (slideId === 13) {
     const pillars = [
       { num: "01", title: "Cargo & Missão", desc: "O que faz e limites claros" },
       { num: "02", title: "Contexto Fixo", desc: "Ficha + arquivos da pasta" },
@@ -126,8 +126,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 12: PRATICA #1 - AGENTE PROSPECTOR DO ZERO (CLEAN + BOTOES COPIAR)
-  if (slideId === 12) {
+  // SLIDE 14: PRATICA #1 - AGENTE PROSPECTOR DO ZERO (CLEAN + BOTOES COPIAR)
+  if (slideId === 14) {
     return (
       <div className="mx-auto w-full max-w-5xl space-y-6 text-left">
         <div className="grid gap-6 md:grid-cols-2">
@@ -196,8 +196,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 13: CONTRASTE 1 A MÃO VS 15 PRONTOS
-  if (slideId === 13) {
+  // SLIDE 15: CONTRASTE 1 A MÃO VS 15 PRONTOS
+  if (slideId === 15) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left md:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#12151C] p-9">
@@ -232,8 +232,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 14: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
-  if (slideId === 14) {
+  // SLIDE 16: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
+  if (slideId === 16) {
     const baseRoster = CRIATIVOS_15_ROSTER.filter((c) => c.tier === "base");
 
     return (
@@ -262,8 +262,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 15: COORDENAÇÃO EM EQUIPE + QR DA FICHA DO NEGÓCIO
-  if (slideId === 15) {
+  // SLIDE 17: COORDENAÇÃO EM EQUIPE + QR DA FICHA DO NEGÓCIO
+  if (slideId === 17) {
     const teamFlow = [
       { step: "1. Ficha PDF", actor: "Contexto Único" },
       { step: "2. Estrategista", actor: "Pauta & Ângulo" },
@@ -309,8 +309,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 16: PRÁTICA #2 - PLANO DE 7 DIAS EM MINUTOS
-  if (slideId === 16) {
+  // SLIDE 18: PRÁTICA #2 - PLANO DE 7 DIAS EM MINUTOS
+  if (slideId === 18) {
     const week = [
       { day: "DIA 01", focus: "Quebra de Mito", format: "Carrossel" },
       { day: "DIA 02", focus: "Bastidores Reais", format: "Feed Foto" },
@@ -352,8 +352,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 17: PRÁTICA #3 - POSTAGEM AUTOMÁTICA DIÁRIA + APROVAÇÃO 1 NO ZAP
-  if (slideId === 17) {
+  // SLIDE 19: PRÁTICA #3 - POSTAGEM AUTOMÁTICA DIÁRIA + APROVAÇÃO 1 NO ZAP
+  if (slideId === 19) {
     return (
       <div className="mx-auto grid w-full max-w-5xl items-stretch gap-6 text-left lg:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#12151C] p-8">
@@ -415,7 +415,7 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 18: PAUSA + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
+  // SLIDE 20: PAUSA + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
   return (
     <div className="mx-auto grid w-full max-w-5xl items-center gap-6 text-left lg:grid-cols-12">
       <div className="rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 text-center lg:col-span-5">

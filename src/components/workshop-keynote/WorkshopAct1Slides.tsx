@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import {
   ArrowRight,
+  BarChart3,
   Bot,
   Briefcase,
   Building2,
@@ -12,8 +13,11 @@ import {
   Globe,
   Layers,
   MessageSquare,
+  PenTool,
   Sparkles,
   UserCheck,
+  Users,
+  Video,
   X,
 } from "lucide-react";
 import { BorderGlow } from "../fx/BorderGlow";
@@ -208,8 +212,61 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 4: OS 3 NÍVEIS DE USO DA IA NO MERCADO
+  // SLIDE 4 (NOVO): O PESO REAL DA OPERAÇÃO ATUAL (4 A 6 ESPECIALISTAS POR CONTA)
   if (slideId === 4) {
+    const roles = [
+      { icon: FileText, title: "Estratégia & Pauta", sub: "Calendário, ofertas e SEO" },
+      { icon: PenTool, title: "Copy & Ganchos", sub: "Legendas, ads e retenção" },
+      { icon: Video, title: "Design & Cortes", sub: "Carrosséis, Reels e motion" },
+      { icon: BarChart3, title: "Automação & Dados", sub: "WhatsApp, CRM e métricas" },
+    ];
+
+    return (
+      <div className="mx-auto w-full max-w-6xl space-y-6 text-left">
+        <div className="grid items-center gap-6 lg:grid-cols-12">
+          <div className="flex flex-col justify-between rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 sm:p-10 lg:col-span-5">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
+                OPERAÇÃO DIGITAL HOJE
+              </span>
+              <Users className="h-6 w-6 text-[#B9FC01]" />
+            </div>
+            <div className="my-6 font-display text-6xl font-extrabold text-white sm:text-7xl">
+              4 a 6
+            </div>
+            <div className="font-display text-2xl font-extrabold text-[#B9FC01]">
+              especialistas por conta
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {roles.map((r) => {
+              const Icon = r.icon;
+              return (
+                <div
+                  key={r.title}
+                  className="rounded-2xl border border-white/15 bg-[#12151C] p-6"
+                >
+                  <Icon className="h-6 w-6 text-[#B9FC01]" />
+                  <h3 className="mt-4 font-display text-xl font-extrabold text-white">
+                    {r.title}
+                  </h3>
+                  <p className="mt-1 text-sm font-semibold text-zinc-400">{r.sub}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 text-center font-display text-lg font-bold text-zinc-200">
+          Sem um sistema central, você vira essa equipe inteira ou paga caro por ela.
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 5: OS 3 NÍVEIS DE USO DA IA NO MERCADO
+  if (slideId === 5) {
     const levels = [
       {
         step: "NÍVEL 01",
@@ -271,8 +328,8 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 5: 4 PILARES DE AUTOMAÇÃO DO NEGÓCIO
-  if (slideId === 5) {
+  // SLIDE 6: 4 PILARES DE AUTOMAÇÃO DO NEGÓCIO
+  if (slideId === 6) {
     const pillars = [
       {
         icon: Cpu,
@@ -326,8 +383,77 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 6: OPORTUNIDADE 2027 (NUMEROS GIGANTES LIMPOS)
-  if (slideId === 6) {
+  // SLIDE 7 (NOVO): QUANTO CUSTA MANTER MARKETING NO BRASIL HOJE (SEM MIDIA PAGA)
+  if (slideId === 7) {
+    const benchmarks = [
+      {
+        tag: "1 ANALISTA CLT · CAGED",
+        title: "Contratação Interna",
+        cost: "~R$ 4.900",
+        unit: "/mês",
+        line1: "Salário base R$ 2.900 + encargos",
+        line2: "1 pessoa cobrindo todas as frentes",
+        highlight: false,
+      },
+      {
+        tag: "PME / NEGÓCIO LOCAL",
+        title: "Enxuto a Estruturado",
+        cost: "R$ 2.800 a 12 mil",
+        unit: "/mês",
+        line1: "Equipe / agência: R$ 2,5k a 12k",
+        line2: "Ferramentas avulsas: R$ 300 a 800",
+        highlight: true,
+      },
+      {
+        tag: "EMPREENDEDOR DIGITAL",
+        title: "Enxuto ao Squad de Escala",
+        cost: "R$ 5.600 a 37 mil+",
+        unit: "/mês",
+        line1: "Equipe + cortes: R$ 5k a 35k+",
+        line2: "Stack IA & tokens: R$ 600 a 2.000",
+        highlight: false,
+      },
+    ];
+
+    return (
+      <div className="mx-auto w-full max-w-6xl space-y-5 text-left">
+        <div className="grid gap-5 md:grid-cols-3">
+          {benchmarks.map((b) => (
+            <div
+              key={b.tag}
+              className={`flex flex-col justify-between rounded-3xl border p-7 ${
+                b.highlight
+                  ? "border-[#B9FC01]/50 bg-[#12180E]"
+                  : "border-white/15 bg-[#12151C]"
+              }`}
+            >
+              <div>
+                <div className="font-mono text-xs font-extrabold text-[#B9FC01]">{b.tag}</div>
+                <div className="mt-2 font-display text-lg font-bold text-zinc-200">{b.title}</div>
+                <div className="mt-5 font-display text-3xl font-extrabold text-white sm:text-4xl">
+                  {b.cost}
+                  <span className="text-lg text-zinc-400">{b.unit}</span>
+                </div>
+              </div>
+
+              <div className="mt-6 space-y-1.5 border-t border-white/10 pt-4 text-sm font-semibold text-zinc-300">
+                <div>• {b.line1}</div>
+                <div>• {b.line2}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 text-center font-mono text-xs font-bold text-zinc-300 sm:text-sm">
+          Stack separado de IA e automações (DM, agendamento, fluxos):{" "}
+          <span className="text-[#B9FC01]">R$ 300 a R$ 2.000/mês</span> adicionais.
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 8: OPORTUNIDADE 2027 (COM LASTRO REAL CAGED + ECONOMIA DA PME)
+  if (slideId === 8) {
     return (
       <div className="mx-auto w-full max-w-5xl space-y-5 text-left">
         <div className="grid gap-6 md:grid-cols-2">
@@ -336,10 +462,10 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
               CAMINHO 01 · SEU NEGÓCIO
             </span>
             <div className="mt-6 font-display text-5xl font-extrabold text-white sm:text-6xl">
-              R$ 4.950<span className="text-2xl text-zinc-400">/mês</span>
+              R$ 4.900+<span className="text-2xl text-zinc-400">/mês</span>
             </div>
             <p className="mt-4 text-lg font-semibold text-zinc-300">
-              Economia real frente a equipe e SaaS gringo
+              Economia frente a 1 CLT (CAGED) ou operação PME enxuta + stack de IA
             </p>
           </div>
 
@@ -357,20 +483,20 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
               <span className="text-xl text-zinc-200">/mês por cliente</span>
             </div>
             <p className="mt-4 text-lg font-semibold text-white">
-              Empresas querem IA, mas não têm quem opere
+              Metade do custo tradicional de uma PME, entregando sistema + WhatsApp
             </p>
           </BorderGlow>
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-4 text-center font-display text-lg font-bold text-zinc-200">
-          O mercado paga pelo sistema rodando, não por prompts soltos.
+          Para o empresário é redução de custo. Para você é receita recorrente.
         </div>
       </div>
     );
   }
 
-  // SLIDE 7: REPLICAÇÃO EM PASTAS ISOLADAS
-  if (slideId === 7) {
+  // SLIDE 9: REPLICAÇÃO EM PASTAS ISOLADAS
+  if (slideId === 9) {
     const workspaces = [
       { name: "Sua Marca", tag: "Operação Própria", accent: true },
       { name: "Clínica Odonto", tag: "Cliente 01", accent: false },
@@ -412,8 +538,8 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 8: ESTEIRA DO CONSULTOR B2B EM 4 PASSOS
-  if (slideId === 8) {
+  // SLIDE 10: ESTEIRA DO CONSULTOR B2B EM 4 PASSOS
+  if (slideId === 10) {
     const steps = [
       { num: "01", icon: FileText, title: "Diagnóstico", detail: "Ficha PDF em 30 min" },
       { num: "02", icon: Globe, title: "Raio-X", detail: "Brechas de concorrentes" },
@@ -450,7 +576,7 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 9: A MATEMÁTICA DO CONSULTOR
+  // SLIDE 11: A MATEMÁTICA DO CONSULTOR + CONTRASTE REAL DE MARGEM
   const tiers = [
     { clients: "1 Cliente", monthly: "R$ 1.500/mês", yearly: "R$ 18.000/ano", hero: false },
     { clients: "3 Clientes", monthly: "R$ 4.500/mês", yearly: "R$ 54.000/ano", hero: false },
@@ -458,19 +584,19 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 text-left">
+    <div className="mx-auto w-full max-w-5xl space-y-5 text-left">
       <div className="grid gap-5 md:grid-cols-3">
         {tiers.map((t) => (
           <div
             key={t.clients}
-            className={`flex flex-col justify-between rounded-3xl border p-8 ${
+            className={`flex flex-col justify-between rounded-3xl border p-7 ${
               t.hero
                 ? "border-[#B9FC01] bg-[#13190E] shadow-[0_0_50px_rgba(185,252,1,0.18)]"
                 : "border-white/15 bg-[#12151C]"
             }`}
           >
             <div className="font-mono text-sm font-extrabold text-[#B9FC01]">{t.clients}</div>
-            <div className="my-6 font-display text-4xl font-extrabold text-white sm:text-5xl">
+            <div className="my-5 font-display text-4xl font-extrabold text-white sm:text-5xl">
               {t.yearly}
             </div>
             <div className="text-base font-bold text-zinc-300">{t.monthly}</div>
@@ -478,8 +604,15 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
         ))}
       </div>
 
-      <div className="text-center font-display text-lg font-bold text-zinc-200">
-        Operação replicável no mesmo PC: atenda 10 clientes com esforço de 1.
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="rounded-2xl border border-red-500/30 bg-[#161013] px-5 py-4 font-mono text-xs font-bold text-zinc-200 sm:text-sm">
+          <span className="text-red-400">Consultor tradicional:</span> 30% a 45% + R$ 1.500 a
+          4.500/cliente em parceiros
+        </div>
+        <div className="rounded-2xl border border-[#B9FC01]/45 bg-[#12180E] px-5 py-4 font-mono text-xs font-bold text-white sm:text-sm">
+          <span className="text-[#B9FC01]">Com CriativoOS:</span> sem custo de social media,
+          designer e editor por cliente
+        </div>
       </div>
     </div>
   );

@@ -25,8 +25,8 @@ interface Props {
 export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
   const workshopPlans = getCampaignOfferPlans("workshop");
 
-  // SLIDE 19: DIVISOR DO 3º ATO
-  if (slideId === 19) {
+  // SLIDE 21: DIVISOR DO 3º ATO
+  if (slideId === 21) {
     const questions = [
       { num: "01", label: "O que acontece na sexta?" },
       { num: "02", label: "O que você recebe hoje?" },
@@ -50,8 +50,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 20: PASSE TRIAL 7 DIAS VS. LICENÇA COMPLETA
-  if (slideId === 20) {
+  // SLIDE 22: PASSE TRIAL 7 DIAS VS. LICENÇA COMPLETA
+  if (slideId === 22) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left lg:grid-cols-2">
         <div className="rounded-3xl border border-zinc-700/70 bg-[#12141B] p-8 sm:p-10">
@@ -108,8 +108,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 21: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
-  if (slideId === 21) {
+  // SLIDE 23: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
+  if (slideId === 23) {
     const proSix = [
       {
         avatar: "/images/avatars/consistencia_visual.png",
@@ -165,8 +165,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 22: VALUE STACK - TUDO O QUE VOCE RECEBE
-  if (slideId === 22) {
+  // SLIDE 24: VALUE STACK - TUDO O QUE VOCE RECEBE
+  if (slideId === 24) {
     const stack = [
       "App nativo Windows, Mac & Linux",
       "10 IAs gratuitas já inclusas",
@@ -197,8 +197,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 23: ANCORAGEM FORA VS TABELA OFICIAL
-  if (slideId === 23) {
+  // SLIDE 25: ANCORAGEM FORA VS TABELA OFICIAL
+  if (slideId === 25) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left md:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-red-500/30 bg-[#161013] p-8 sm:p-10">
@@ -240,8 +240,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 24: DIFERENCA ENTRE OS 3 PLANOS (TABELA VISUAL LIMPA)
-  if (slideId === 24) {
+  // SLIDE 26: DIFERENCA ENTRE OS 3 PLANOS (TABELA VISUAL LIMPA)
+  if (slideId === 26) {
     const rows = [
       { label: "Marcas / Clientes", ind: "Até 2", ag10: "Até 10", ilim: "ILIMITADOS" },
       { label: "Computadores", ind: "2 PCs", ag10: "3 PCs", ilim: "5 PCs + VPS 24h" },
@@ -298,8 +298,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 25: CONDICAO FECHADA DE ALUNO (3 CARDS DE PRECO + DECOY)
-  if (slideId === 25) {
+  // SLIDE 27: CONDICAO FECHADA DE ALUNO (3 CARDS DE PRECO + DECOY)
+  if (slideId === 27) {
     return (
       <div className="mx-auto w-full max-w-6xl space-y-5 text-left">
         <div className="grid gap-5 md:grid-cols-3">
@@ -367,8 +367,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 26: BONUS DE ACAO RAPIDA + GARANTIA + MESMO E-MAIL
-  if (slideId === 26) {
+  // SLIDE 28: BONUS DE ACAO RAPIDA + GARANTIA + MESMO E-MAIL
+  if (slideId === 28) {
     const pillars = [
       {
         icon: CalendarClock,
@@ -421,7 +421,7 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 27: TELA FINAL DOS 3 QR CODES DIRETOS (LIMPA E ESCANEÁVEL)
+  // SLIDE 29: TELA FINAL DOS 3 QR CODES DIRETOS (LIMPA E ESCANEÁVEL)
   return (
     <div className="mx-auto w-full max-w-6xl space-y-5">
       <div className="grid gap-5 md:grid-cols-3">
