@@ -45,6 +45,30 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.8",
+    anchor: "v1-2-8",
+    date: "2026-12-04",
+    summary:
+      "Reposicionamento integral dos controles e overlays da tela de Fluxos Criativos para dentro do quadro do editor com quebra responsiva (flex-wrap), mantendo todos os botoes e paineis contidos na area util, alem do ajuste final do instalador NSIS desktop.",
+    groups: [
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Editor de Fluxos Criativos Contido no Quadro:** HUD superior, barra de ferramentas inferior (+ Adicionar no), widget de Uso, busca, minimapa, zoom e drawer do inspetor agora utilizam posicionamento relativo ao container do editor com flex-wrap responsivo.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Fim da Sobreposicao e Truncamento em Fluxos Criativos:** removida a ancoragem fixed que fazia os controles superiores e o widget inferior invadirem o cabecalho principal, o banner de novidades e a barra lateral de Automacoes.",
+          "**Instalador NSIS Windows:** ajustado o comando nativo de relancamento automatico apos atualizacao (ExecShellAsUser direto no installer.nsh).",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.7",
     anchor: "v1-2-7",
     date: "2026-12-04",
