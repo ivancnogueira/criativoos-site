@@ -1,14 +1,17 @@
 import React from "react";
 import {
   ArrowUpRight,
+  BadgePercent,
   CalendarClock,
   Check,
   Crown,
   Lock,
   QrCode,
+  Share2,
   ShieldCheck,
   Sparkles,
   Users,
+  Wallet,
   X,
 } from "lucide-react";
 import {
@@ -25,8 +28,8 @@ interface Props {
 export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
   const workshopPlans = getCampaignOfferPlans("workshop");
 
-  // SLIDE 21: DIVISOR DO 3º ATO
-  if (slideId === 21) {
+  // SLIDE 25: DIVISOR DO 3º ATO
+  if (slideId === 25) {
     const questions = [
       { num: "01", label: "O que acontece na sexta?" },
       { num: "02", label: "O que você recebe hoje?" },
@@ -50,8 +53,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 22: PASSE TRIAL 7 DIAS VS. LICENÇA COMPLETA
-  if (slideId === 22) {
+  // SLIDE 26: PASSE TRIAL 7 DIAS VS. LICENÇA COMPLETA
+  if (slideId === 26) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left lg:grid-cols-2">
         <div className="rounded-3xl border border-zinc-700/70 bg-[#12141B] p-8 sm:p-10">
@@ -108,8 +111,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 23: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
-  if (slideId === 23) {
+  // SLIDE 27: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
+  if (slideId === 27) {
     const proSix = [
       {
         avatar: "/images/avatars/consistencia_visual.png",
@@ -165,8 +168,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 24: VALUE STACK - TUDO O QUE VOCE RECEBE
-  if (slideId === 24) {
+  // SLIDE 28: VALUE STACK - TUDO O QUE VOCE RECEBE
+  if (slideId === 28) {
     const stack = [
       "App nativo Windows, Mac & Linux",
       "10 IAs gratuitas já inclusas",
@@ -197,8 +200,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 25: ANCORAGEM FORA VS TABELA OFICIAL
-  if (slideId === 25) {
+  // SLIDE 29: ANCORAGEM FORA VS TABELA OFICIAL
+  if (slideId === 29) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left md:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-red-500/30 bg-[#161013] p-8 sm:p-10">
@@ -240,8 +243,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 26: DIFERENCA ENTRE OS 3 PLANOS (TABELA VISUAL LIMPA)
-  if (slideId === 26) {
+  // SLIDE 30: DIFERENCA ENTRE OS 3 PLANOS (TABELA VISUAL LIMPA)
+  if (slideId === 30) {
     const rows = [
       { label: "Marcas / Clientes", ind: "Até 2", ag10: "Até 10", ilim: "ILIMITADOS" },
       { label: "Computadores", ind: "2 PCs", ag10: "3 PCs", ilim: "5 PCs + VPS 24h" },
@@ -298,8 +301,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 27: CONDICAO FECHADA DE ALUNO (3 CARDS DE PRECO + DECOY)
-  if (slideId === 27) {
+  // SLIDE 31: CONDICAO FECHADA DE ALUNO (3 CARDS DE PRECO + DECOY)
+  if (slideId === 31) {
     return (
       <div className="mx-auto w-full max-w-6xl space-y-5 text-left">
         <div className="grid gap-5 md:grid-cols-3">
@@ -367,8 +370,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 28: BONUS DE ACAO RAPIDA + GARANTIA + MESMO E-MAIL
-  if (slideId === 28) {
+  // SLIDE 32: BONUS DE ACAO RAPIDA + GARANTIA + MESMO E-MAIL
+  if (slideId === 32) {
     const pillars = [
       {
         icon: CalendarClock,
@@ -421,7 +424,82 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 29: TELA FINAL DOS 3 QR CODES DIRETOS (LIMPA E ESCANEÁVEL)
+  // SLIDE 33 (NOVO): PROGRAMA OFICIAL DE AFILIADOS CRIATIVOOS (ATÉ 30%)
+  if (slideId === 33) {
+    const benefits = [
+      {
+        icon: Share2,
+        title: "Link Próprio",
+        desc: "Ative direto no painel após garantir sua licença.",
+      },
+      {
+        icon: Wallet,
+        title: "Payback Rápido",
+        desc: "Indicações da tabela oficial já pagam seu investimento.",
+      },
+      {
+        icon: Users,
+        title: "Renda Paralela",
+        desc: "Recomende para empresários, amigos e outros alunos.",
+      },
+    ];
+
+    return (
+      <div className="mx-auto w-full max-w-5xl space-y-5 text-left">
+        <div className="grid items-stretch gap-6 md:grid-cols-12">
+          <BorderGlow
+            backgroundColor="rgba(16, 22, 14, 0.96)"
+            colors={["#B9FC01", "#31cf76", "#38bdf8"]}
+            borderRadius={24}
+            className="md:col-span-5"
+            innerClassName="flex h-full flex-col justify-between !p-8"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase text-[#B9FC01]">
+                <BadgePercent className="h-4 w-4" />
+                BENEFÍCIO DE LICENCIADO
+              </div>
+              <div className="mt-5 font-display text-6xl font-extrabold text-[#B9FC01] sm:text-7xl">
+                30%
+              </div>
+              <div className="mt-1 font-display text-xl font-extrabold text-white">
+                de comissão até este teto
+              </div>
+            </div>
+            <p className="mt-6 text-sm font-semibold text-zinc-200">
+              Quem garante o CriativoOS pode se tornar Afiliado Oficial e transformar recomendações em caixa direto.
+            </p>
+          </BorderGlow>
+
+          <div className="grid gap-4 md:col-span-7">
+            {benefits.map((b) => {
+              const Icon = b.icon;
+              return (
+                <div
+                  key={b.title}
+                  className="flex items-center gap-5 rounded-2xl border border-white/15 bg-[#12151C] px-6 py-5"
+                >
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#B9FC01]/15 text-[#B9FC01]">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-xl font-extrabold text-white">{b.title}</h3>
+                    <p className="mt-0.5 text-sm font-medium text-zinc-300">{b.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[#B9FC01]/40 bg-[#12180E] px-6 py-4 text-center font-display text-lg font-bold text-white">
+          Além de economizar ou faturar com clientes, sua própria indicação pode zerar 100% do seu investimento.
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 34: TELA FINAL DOS 3 QR CODES DIRETOS (LIMPA E ESCANEÁVEL)
   return (
     <div className="mx-auto w-full max-w-6xl space-y-5">
       <div className="grid gap-5 md:grid-cols-3">

@@ -99,6 +99,12 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: "noindex, nofollow",
     canonicalPath: "/obrigado-workshop",
   },
+  "/entregaveis-workshop": {
+    title: "CriativoOS | Cofre de Entregaveis do Workshop",
+    description: "Baixe os 3 materiais exclusivos do Workshop inserindo as senhas reveladas ao vivo.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/entregaveis-workshop",
+  },
   "/apresentacao-workshop": {
     title: "CriativoOS | Apresentacao Oficial Workshop Ao Vivo",
     description: "Apresentacao privada Nivel Omega do Workshop CriativoOS.",

@@ -14,6 +14,7 @@ import {
   Play,
   RotateCcw,
   Sparkles,
+  Unlock,
   Wrench,
 } from "lucide-react";
 import { CRIATIVOS_15_ROSTER } from "../../data/criativosRoster";
@@ -32,7 +33,7 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
   const [copiedSpec, setCopiedSpec] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
-  // Timer limpo de 15 minutos do Slide 18
+  // Timer limpo de 15 minutos do Slide 22
   const [secondsLeft, setSecondsLeft] = useState(15 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
 
@@ -68,8 +69,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const secs = String(secondsLeft % 60).padStart(2, "0");
 
-  // SLIDE 12: DIVISOR DO 2º ATO (LIMPO E DIRETO)
-  if (slideId === 12) {
+  // SLIDE 14: DIVISOR DO 2º ATO (LIMPO E DIRETO)
+  if (slideId === 14) {
     const roadmap = [
       { num: "01", title: "Agente do Zero" },
       { num: "02", title: "Equipe Pronta" },
@@ -97,8 +98,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 13: ANATOMIA DE UM AGENTE (4 PILARES CURTOS)
-  if (slideId === 13) {
+  // SLIDE 15: ANATOMIA DE UM AGENTE (4 PILARES CURTOS)
+  if (slideId === 15) {
     const pillars = [
       { num: "01", title: "Cargo & Missão", desc: "O que faz e limites claros" },
       { num: "02", title: "Contexto Fixo", desc: "Ficha + arquivos da pasta" },
@@ -126,8 +127,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 14: PRATICA #1 - AGENTE PROSPECTOR DO ZERO (CLEAN + BOTOES COPIAR)
-  if (slideId === 14) {
+  // SLIDE 16: PRATICA #1 - AGENTE PROSPECTOR DO ZERO (CLEAN + BOTOES COPIAR)
+  if (slideId === 16) {
     return (
       <div className="mx-auto w-full max-w-5xl space-y-6 text-left">
         <div className="grid gap-6 md:grid-cols-2">
@@ -196,8 +197,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 15: CONTRASTE 1 A MÃO VS 15 PRONTOS
-  if (slideId === 15) {
+  // SLIDE 17: CONTRASTE 1 A MÃO VS 15 PRONTOS
+  if (slideId === 17) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left md:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#12151C] p-9">
@@ -232,8 +233,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 16: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
-  if (slideId === 16) {
+  // SLIDE 18: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
+  if (slideId === 18) {
     const baseRoster = CRIATIVOS_15_ROSTER.filter((c) => c.tier === "base");
 
     return (
@@ -262,8 +263,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 17: COORDENAÇÃO EM EQUIPE + QR DA FICHA DO NEGÓCIO
-  if (slideId === 17) {
+  // SLIDE 19: COORDENAÇÃO EM EQUIPE + QR DA FICHA DO NEGÓCIO
+  if (slideId === 19) {
     const teamFlow = [
       { step: "1. Ficha PDF", actor: "Contexto Único" },
       { step: "2. Estrategista", actor: "Pauta & Ângulo" },
@@ -309,8 +310,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 18: PRÁTICA #2 - PLANO DE 7 DIAS EM MINUTOS
-  if (slideId === 18) {
+  // SLIDE 20: PRÁTICA #2 - PLANO DE 7 DIAS EM MINUTOS
+  if (slideId === 20) {
     const week = [
       { day: "DIA 01", focus: "Quebra de Mito", format: "Carrossel" },
       { day: "DIA 02", focus: "Bastidores Reais", format: "Feed Foto" },
@@ -352,8 +353,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 19: PRÁTICA #3 - POSTAGEM AUTOMÁTICA DIÁRIA + APROVAÇÃO 1 NO ZAP
-  if (slideId === 19) {
+  // SLIDE 21: PRÁTICA #3 - POSTAGEM AUTOMÁTICA DIÁRIA + APROVAÇÃO 1 NO ZAP
+  if (slideId === 21) {
     return (
       <div className="mx-auto grid w-full max-w-5xl items-stretch gap-6 text-left lg:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#12151C] p-8">
@@ -415,55 +416,161 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 20: PAUSA + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
-  return (
-    <div className="mx-auto grid w-full max-w-5xl items-center gap-6 text-left lg:grid-cols-12">
-      <div className="rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 text-center lg:col-span-5">
-        <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
-          INTERVALO AO VIVO
+  // SLIDE 22: PAUSA + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
+  if (slideId === 22) {
+    return (
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-6 text-left lg:grid-cols-12">
+        <div className="rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 text-center lg:col-span-5">
+          <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
+            INTERVALO AO VIVO
+          </div>
+          <div className="my-5 font-mono text-6xl font-extrabold text-white sm:text-7xl">
+            {mins}:{secs}
+          </div>
+          <div className="flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTimerRunning((r) => !r)}
+              className="volt-button inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-extrabold"
+            >
+              {timerRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              {timerRunning ? "Pausar" : "Iniciar"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTimerRunning(false);
+                setSecondsLeft(15 * 60);
+              }}
+              title="Resetar 15:00"
+              className="rounded-full border border-white/15 bg-white/[0.06] p-2.5 text-zinc-200 hover:bg-white/10"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-        <div className="my-5 font-mono text-6xl font-extrabold text-white sm:text-7xl">
-          {mins}:{secs}
-        </div>
-        <div className="flex items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => setTimerRunning((r) => !r)}
-            className="volt-button inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-extrabold"
-          >
-            {timerRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            {timerRunning ? "Pausar" : "Iniciar"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setTimerRunning(false);
-              setSecondsLeft(15 * 60);
-            }}
-            title="Resetar 15:00"
-            className="rounded-full border border-white/15 bg-white/[0.06] p-2.5 text-zinc-200 hover:bg-white/10"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </button>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+          {[
+            { icon: Cpu, title: "Operador de PC", sub: "Pastas e planilhas locais" },
+            { icon: Globe, title: "Navegador Seguro", sub: "Pausa antes de senhas" },
+            { icon: Layers, title: "+253 Aplicativos", sub: "Drive, Gmail, Notion" },
+            { icon: Cloud, title: "Nuvem 24h (VPS)", sub: "Rotinas mesmo PC fechado" },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <div key={item.title} className="rounded-2xl border border-white/15 bg-[#12151C] p-6">
+                <Icon className="h-6 w-6 text-[#B9FC01]" />
+                <div className="mt-4 font-display text-xl font-extrabold text-white">{item.title}</div>
+                <div className="mt-1 text-sm font-medium text-zinc-400">{item.sub}</div>
+              </div>
+            );
+          })}
         </div>
       </div>
+    );
+  }
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-        {[
-          { icon: Cpu, title: "Operador de PC", sub: "Pastas e planilhas locais" },
-          { icon: Globe, title: "Navegador Seguro", sub: "Pausa antes de senhas" },
-          { icon: Layers, title: "+253 Aplicativos", sub: "Drive, Gmail, Notion" },
-          { icon: Cloud, title: "Nuvem 24h (VPS)", sub: "Rotinas mesmo PC fechado" },
-        ].map((item) => {
-          const Icon = item.icon;
-          return (
-            <div key={item.title} className="rounded-2xl border border-white/15 bg-[#12151C] p-6">
-              <Icon className="h-6 w-6 text-[#B9FC01]" />
-              <div className="mt-4 font-display text-xl font-extrabold text-white">{item.title}</div>
-              <div className="mt-1 text-sm font-medium text-zinc-400">{item.sub}</div>
+  // SLIDE 23 (NOVO): SENHA #2 DO 2º ATO - GUIA OFICIAL DO ALUNO
+  if (slideId === 23) {
+    return (
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
+        <BorderGlow
+          backgroundColor="rgba(16, 22, 14, 0.96)"
+          colors={["#B9FC01", "#31cf76", "#38bdf8"]}
+          borderRadius={28}
+          className="lg:col-span-8"
+          innerClassName="flex flex-col justify-between !p-8 sm:!p-10"
+        >
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
+              <Unlock className="h-4 w-4" />
+              ENTREGA DO 2º ATO · GUIA PRÁTICO LIBERADO
             </div>
-          );
-        })}
+
+            <div className="mt-5 rounded-2xl border border-[#B9FC01]/45 bg-black/55 px-6 py-5 text-center sm:text-left">
+              <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+                SENHA DE DESBLOQUEIO
+              </div>
+              <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
+                AGENTE7DIAS
+              </div>
+            </div>
+
+            <ul className="mt-6 space-y-2.5 text-base font-semibold text-zinc-100">
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Checklist Pré-Voo + Ativação em 4 Cliques (Passe 7 Dias)</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Blueprint completo do Agente Consultor &amp; Prospecção</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Comandos exatos de Plano 7 Dias + Postagem com 1 no Zap</span>
+              </li>
+            </ul>
+          </div>
+        </BorderGlow>
+
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-[#12151C] p-6 text-center lg:col-span-4">
+          <OfferQrCode
+            url="https://criativoos.com.br/entregaveis-workshop"
+            label="Baixar Guia do Aluno"
+            highlighted
+          />
+          <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
+            criativoos.com.br/entregaveis-workshop
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 24 (NOVO): ENTREGÁVEL SURPRESA PRÉ-PITCH - KIT PROPOSTA COMERCIAL & CONTRATO B2B
+  return (
+    <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
+      <div className="rounded-3xl border-2 border-[#B9FC01] bg-[#13190E] p-8 shadow-[0_0_55px_rgba(185,252,1,0.2)] sm:p-10 lg:col-span-8">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#B9FC01] px-3.5 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-[#050608]">
+          <Sparkles className="h-4 w-4" />
+          PRESENTE SURPRESA · ANTES DO PITCH
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-[#B9FC01]/50 bg-black/60 px-6 py-5 text-center sm:text-left">
+          <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+            SENHA DE DESBLOQUEIO DO 3º MATERIAL
+          </div>
+          <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
+            PROPOSTAB2B
+          </div>
+        </div>
+
+        <ul className="mt-6 space-y-2.5 text-base font-semibold text-white">
+          <li className="flex items-center gap-2.5">
+            <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+            <span>Carta-Proposta B2B pronta (1 página com ancoragem CLT x Agência)</span>
+          </li>
+          <li className="flex items-center gap-2.5">
+            <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+            <span>Cláusulas Brasil: LGPD, limite de alterações e posse dos ativos</span>
+          </li>
+          <li className="flex items-center gap-2.5">
+            <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+            <span>Prompt Mestre para gerar propostas sob medida em 2 minutos</span>
+          </li>
+        </ul>
+      </div>
+
+      <div className="flex flex-col items-center justify-center rounded-3xl border border-[#B9FC01]/45 bg-[#12151C] p-6 text-center lg:col-span-4">
+        <OfferQrCode
+          url="https://criativoos.com.br/entregaveis-workshop"
+          label="Baixar Kit Surpresa"
+          highlighted
+        />
+        <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
+          criativoos.com.br/entregaveis-workshop
+        </div>
       </div>
     </div>
   );

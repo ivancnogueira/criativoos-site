@@ -92,7 +92,7 @@ export const WorkshopScriptPage: React.FC = () => {
                   tab === "script" ? "bg-[#B9FC01] text-[#0D0D0D]" : "text-zinc-300"
                 }`}
               >
-                Roteiro (29 Slides)
+                Roteiro ({WORKSHOP_SCRIPT_BLOCKS.length} Slides)
               </button>
               <button
                 type="button"
@@ -325,7 +325,7 @@ export const WorkshopScriptPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 font-display text-lg font-extrabold text-white">
                   <FileText className="h-5 w-5 text-[#B9FC01]" />
-                  Blueprint Completo do Agente Prospector (Slide 14)
+                  Blueprint Completo do Agente Prospector (Slide 16)
                 </div>
                 <button
                   type="button"
@@ -348,7 +348,7 @@ export const WorkshopScriptPage: React.FC = () => {
             <div className="rounded-3xl border border-white/10 bg-[#141416] p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="font-display text-lg font-extrabold text-white">
-                  Comando de Teste Ao Vivo (Slide 14)
+                  Comando de Teste Ao Vivo (Slide 16)
                 </div>
                 <button
                   type="button"

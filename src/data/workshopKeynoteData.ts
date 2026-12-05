@@ -28,7 +28,7 @@ export const WORKSHOP_ACTS: readonly WorkshopActMeta[] = [
   {
     act: 3,
     shortTitle: "3º Ato · Pitch",
-    label: "3º Ato · Oferta, Planos & Condição Exclusiva",
+    label: "3º Ato · Oferta, Planos, Afiliados & QR Codes",
   },
 ];
 
@@ -52,7 +52,7 @@ export const WORKSHOP_AGENT_TEST_PROMPT =
 
 export const WORKSHOP_SLIDES: readonly WorkshopSlideSpec[] = [
   // =========================================================================
-  // 1º ATO: MERCADO, USOS DE IA, AUTOMAÇÃO DO NEGÓCIO & CONSULTORIA B2B (1-11)
+  // 1º ATO: MERCADO, USOS DE IA, AUTOMAÇÃO, CONSULTORIA B2B & SENHA #1 (1-13)
   // =========================================================================
   {
     id: 1,
@@ -64,179 +64,214 @@ export const WORKSHOP_SLIDES: readonly WorkshopSlideSpec[] = [
   {
     id: 2,
     act: 1,
+    badge: "1º ATO · COFRE DO WORKSHOP",
+    title: "3 Materiais Desbloqueados Ao Vivo",
+    subtitle: "Cada Ato libera uma senha na tela para baixar seus PDFs executivos.",
+  },
+  {
+    id: 3,
+    act: 1,
     badge: "1º ATO · OBJETIVO DA SALA",
     title: "Qual é o seu foco hoje?",
   },
   {
-    id: 3,
+    id: 4,
     act: 1,
     badge: "1º ATO · O ERRO DO MERCADO",
     title: "Chat solto vs. Sistema no seu PC",
   },
   {
-    id: 4,
+    id: 5,
     act: 1,
     badge: "1º ATO · O PESO DA OPERAÇÃO ATUAL",
     title: "Por que 1 pessoa trava sem sistema",
   },
   {
-    id: 5,
+    id: 6,
     act: 1,
     badge: "1º ATO · OS 3 NÍVEIS DE USO DA IA",
     title: "Onde o mercado trava vs. quem lucra",
   },
   {
-    id: 6,
+    id: 7,
     act: 1,
     badge: "1º ATO · AUTOMAÇÃO DO NEGÓCIO",
     title: "Muito além de criar posts",
     subtitle: "4 motores operando juntos na sua máquina ou nuvem 24h.",
   },
   {
-    id: 7,
+    id: 8,
     act: 1,
     badge: "1º ATO · REALIDADE DO MERCADO BRASILEIRO",
     title: "Quanto custa manter marketing no Brasil hoje",
     subtitle: "Estimativas mensais de equipe e ferramentas (fora verba de anúncios).",
   },
   {
-    id: 8,
+    id: 9,
     act: 1,
     badge: "1º ATO · OPORTUNIDADE 2027",
     title: "Dois caminhos de retorno imediato",
   },
   {
-    id: 9,
+    id: 10,
     act: 1,
     badge: "1º ATO · MODELO DE REPLICAÇÃO",
     title: "1 sistema. Vários clientes sem mistura.",
   },
   {
-    id: 10,
+    id: 11,
     act: 1,
     badge: "1º ATO · ESTEIRA DO CONSULTOR B2B",
     title: "Como atender clientes em 4 passos",
   },
   {
-    id: 11,
+    id: 12,
     act: 1,
     badge: "1º ATO · A CONTA E A MARGEM DO CONSULTOR",
     title: "Mesma estrutura. Margem quase integral.",
   },
+  {
+    id: 13,
+    act: 1,
+    badge: "1º ATO · SENHA #1 LIBERADA",
+    title: "Playbook Oficial: Consultor & Agência de IA",
+    subtitle: "Escaneie o QR Code ou acesse /entregaveis-workshop e digite a senha.",
+  },
 
   // =========================================================================
-  // 2º ATO: PRÁTICA AO VIVO (AGENTE DO ZERO, EQUIPE, 7 DIAS & POSTAGEM) (12-20)
+  // 2º ATO: PRÁTICA AO VIVO, SENHA #2 & ENTREGÁVEL SURPRESA PRÉ-PITCH (14-24)
   // =========================================================================
   {
-    id: 12,
+    id: 14,
     act: 2,
     badge: "2º ATO · HORA DA PRÁTICA",
     title: "Do zero à semana postando sozinha",
   },
   {
-    id: 13,
+    id: 15,
     act: 2,
     badge: "2º ATO · ANATOMIA DO AGENTE",
     title: "Os 4 pilares de um agente confiável",
   },
   {
-    id: 14,
+    id: 16,
     act: 2,
     badge: "2º ATO · PRÁTICA #1 AO VIVO",
     title: "Agente Prospector do Zero",
     subtitle: "Consultor Comercial & Prospecção",
   },
   {
-    id: 15,
+    id: 17,
     act: 2,
     badge: "2º ATO · A VIRADA DE ESCALA",
     title: "1 criado à mão vs. 15 prontos de fábrica",
   },
   {
-    id: 16,
+    id: 18,
     act: 2,
     badge: "2º ATO · AGENTES QUE JÁ VÊM PRONTOS",
     title: "Os 9 especialistas da Equipe Base",
   },
   {
-    id: 17,
+    id: 19,
     act: 2,
     badge: "2º ATO · TRABALHO EM EQUIPE",
     title: "Como os agentes se coordenam",
     subtitle: "Da Ficha Estratégica à peça final sem retrabalho.",
   },
   {
-    id: 18,
+    id: 20,
     act: 2,
     badge: "2º ATO · PRÁTICA #2",
     title: "Plano editorial de 7 dias em minutos",
   },
   {
-    id: 19,
+    id: 21,
     act: 2,
     badge: "2º ATO · PRÁTICA #3",
     title: "Postagem diária + Aprovação 1 no Zap",
   },
   {
-    id: 20,
+    id: 22,
     act: 2,
     badge: "2º ATO · OPERAÇÃO EM SEGUNDO PLANO",
     title: "Pausa rápida & Motores em ação",
   },
+  {
+    id: 23,
+    act: 2,
+    badge: "2º ATO · SENHA #2 LIBERADA",
+    title: "Guia Oficial do Aluno: Piloto Automático",
+    subtitle: "Manual completo com checklist, blueprint e comandos usados na aula.",
+  },
+  {
+    id: 24,
+    act: 2,
+    badge: "PRESENTE SURPRESA · PRÉ-PITCH",
+    title: "Kit Proposta Comercial & Blindagem B2B",
+    subtitle: "Entregável extra liberado antes de abrir a condição oficial dos planos.",
+  },
 
   // =========================================================================
-  // 3º ATO: PITCH DE VENDAS, ENTREGA, DIFERENÇA ENTRE PLANOS & QR CODES (21-29)
+  // 3º ATO: PITCH, PLANOS, AFILIADOS 30% & QR CODES (25-34)
   // =========================================================================
   {
-    id: 21,
+    id: 25,
     act: 3,
     badge: "3º ATO · CONTINUIDADE",
     title: "O próximo passo do seu setup",
   },
   {
-    id: 22,
+    id: 26,
     act: 3,
     badge: "3º ATO · TRIAL VS. DEFINITIVO",
     title: "O que muda ao ativar sua licença",
   },
   {
-    id: 23,
+    id: 27,
     act: 3,
     badge: "3º ATO · DESBLOQUEIO PRO",
     title: "Os 6 especialistas liberados no definitivo",
   },
   {
-    id: 24,
+    id: 28,
     act: 3,
     badge: "3º ATO · TUDO O QUE VOCÊ RECEBE",
     title: "Ecossistema completo no seu PC",
   },
   {
-    id: 25,
+    id: 29,
     act: 3,
     badge: "3º ATO · REFERÊNCIA DE MERCADO",
     title: "Custo tradicional vs. Tabela pública",
   },
   {
-    id: 26,
+    id: 30,
     act: 3,
     badge: "3º ATO · DIFERENÇA ENTRE OS PLANOS",
     title: "Compare o que cada licença entrega",
   },
   {
-    id: 27,
+    id: 31,
     act: 3,
     badge: "3º ATO · CONDIÇÃO FECHADA DE ALUNO",
     title: "Lote fechado válido até Domingo 23h59",
   },
   {
-    id: 28,
+    id: 32,
     act: 3,
     badge: "3º ATO · BÔNUS & GARANTIA",
     title: "Ação rápida, risco zero e chave preservada",
   },
   {
-    id: 29,
+    id: 33,
+    act: 3,
+    badge: "3º ATO · PROGRAMA OFICIAL DE AFILIADOS",
+    title: "Recupere até 100% indicando com 30% de comissão",
+    subtitle: "Exclusivo para quem garante a licença oficial do CriativoOS.",
+  },
+  {
+    id: 34,
     act: 3,
     badge: "3º ATO · ESCOLHA SEU PLANO",
     title: "Escaneie o QR Code e ative agora",

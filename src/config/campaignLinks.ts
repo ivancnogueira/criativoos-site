@@ -52,6 +52,7 @@ export const SITE_URLS = {
   fichaDoNegocio: "/ficha-do-negocio",
   workshop: "/workshop",
   workshopThankYou: "/obrigado-workshop",
+  workshopDeliverables: "/entregaveis-workshop",
   presentationWorkshop: "/apresentacao-workshop",
   workshopScript: "/roteiro-workshop",
   presentationMigration: "/apresentacao-migracao",
