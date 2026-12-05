@@ -364,7 +364,7 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
 
         <div className="rounded-2xl border border-[#B9FC01]/40 bg-[#12180E] px-6 py-4 text-center font-display text-lg font-extrabold text-white">
           <Sparkles className="mr-2 inline h-5 w-5 text-[#B9FC01]" />
-          Apenas <span className="text-[#B9FC01]">+R$ 2,05/mês (ou R$ 20 à vista)</span> separa o Anual 10 do <span className="text-[#B9FC01]">VITALÍCIO ILIMITADO + REELS</span>.
+          Apenas <span className="text-[#B9FC01]">+R$ 2,16/mês (ou R$ 20 à vista)</span> separa o Anual 10 do <span className="text-[#B9FC01]">VITALÍCIO ILIMITADO + REELS</span>.
         </div>
       </div>
     );

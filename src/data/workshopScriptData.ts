@@ -68,8 +68,8 @@ export const WORKSHOP_OBJECTIONS: readonly WorkshopObjectionItem[] = [
   {
     objection: "Posso parcelar no cartão?",
     answer:
-      "Sim, em até 12x de R$ 20,25 no Agência Ilimitada Vitalício, menos de R$ 0,70 por dia.",
-    highlight: "12x de R$ 20,25",
+      "Sim, em até 12x de R$ 21,32 no Agência Ilimitada Vitalício, cerca de R$ 0,70 por dia.",
+    highlight: "12x de R$ 21,32",
   },
 ];
 
@@ -352,10 +352,10 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideId: 30,
     act: 3,
     timeSlot: "12h37 - 12h44",
-    slideTitle: "Condição Fechada de Aluno + Decoy (+R$ 2,05/mês)",
-    stageDirection: "[APONTE PARA A DIFERENÇA DE +R$ 2,05/MÊS ENTRE AGÊNCIA 10 E ILIMITADO VITALÍCIO.]",
+    slideTitle: "Condição Fechada de Aluno + Decoy (+R$ 2,16/mês)",
+    stageDirection: "[APONTE PARA A DIFERENÇA DE +R$ 2,16/MÊS ENTRE AGÊNCIA 10 E ILIMITADO VITALÍCIO.]",
     spokenText:
-      "Como vocês investiram para estar aqui ao vivo hoje, liberei o lote fechado válido até amanhã, domingo, às 23h59: Individual a 12x de R$ 9,97 (com opção no checkout de +R$ 37 para Vitalício em 2 marcas), Agência 10 anual a 12x de R$ 18,20 e Agência Ilimitada VITALÍCIA a 12x de R$ 20,25 ou R$ 197 à vista. Olhem a conta: R$ 2,05 por mês separa um plano anual de 10 clientes do plano VITALÍCIO Ilimitado com Reels.",
+      "Como vocês investiram para estar aqui ao vivo hoje, liberei o lote fechado válido até amanhã, domingo, às 23h59: Individual a 12x de R$ 10,50 (com opção no checkout de +R$ 37 para Vitalício em 2 marcas), Agência 10 anual a 12x de R$ 19,16 e Agência Ilimitada VITALÍCIA a 12x de R$ 21,32 ou R$ 197 à vista. Olhem a conta: R$ 2,16 por mês separa um plano anual de 10 clientes do plano VITALÍCIO Ilimitado com Reels.",
   },
   {
     slideId: 31,
