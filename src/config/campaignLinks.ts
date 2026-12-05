@@ -119,13 +119,13 @@ export const CHECKOUT_URLS = {
   workshop: {
     individual:
       (env.VITE_CHECKOUT_WORKSHOP_INDIVIDUAL as string | undefined) ||
-      "https://payfast.greenn.com.br/207841/offer/OCTWeq?b_id_1=207842&b_offer_1=IMkvZN",
+      "https://silvanarosa.carrinho.app/one-checkout/ocmtb/39801483",
     agencia10:
       (env.VITE_CHECKOUT_WORKSHOP_AGENCIA10 as string | undefined) ||
-      "https://payfast.greenn.com.br/207841/offer/kcnsgN?b_id_1=207842&b_offer_1=IMkvZN",
+      "https://silvanarosa.carrinho.app/one-checkout/ocmtb/39801553",
     ilimitado:
       (env.VITE_CHECKOUT_WORKSHOP_ILIMITADO as string | undefined) ||
-      "https://payfast.greenn.com.br/207841?ch_id=145806&b_id_1=207842&b_offer_1=IMkvZN",
+      "https://silvanarosa.carrinho.app/one-checkout/ocmtb/39801595",
   },
 } as const;
 
