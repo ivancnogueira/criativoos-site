@@ -34,11 +34,11 @@ export const WORKSHOP_DELIVERABLES: readonly WorkshopDeliverableItem[] = [
     fileName: "Playbook-Consultor-e-Agencia-de-IA-CriativoOS.pdf",
     fileLabel: "PDF Cinematográfico · 8 Páginas A4",
     password: "CONSULTOR2027",
-    hint: "Senha revelada ao vivo no 1º Ato, ao final do bloco de Consultoria B2B.",
+    hint: "Senha revelada ao vivo no meio do 1º Ato (Slide 11), antes do passo a passo de como atender clientes.",
   },
   {
     id: "guia-aluno",
-    orderLabel: "MATERIAL 02 · 2º ATO",
+    orderLabel: "MATERIAL 02 · INÍCIO DO 2º ATO",
     actBadge: "PRÁTICA & PILOTO AUTOMÁTICO",
     title: "Guia Oficial do Aluno: Da Instalação ao Piloto Automático",
     subtitle: "Manual Prático de Sala · Passe Trial 7 Dias",
@@ -54,7 +54,7 @@ export const WORKSHOP_DELIVERABLES: readonly WorkshopDeliverableItem[] = [
     fileName: "Guia-do-Aluno-Workshop-CriativoOS.pdf",
     fileLabel: "PDF Prático · 5 Páginas A4",
     password: "AGENTE7DIAS",
-    hint: "Senha revelada ao vivo no 2º Ato, após montarmos o agente e a semana de postagens.",
+    hint: "Senha revelada ao vivo no início do 2º Ato (Slide 15), antes da instalação e criação do agente.",
   },
   {
     id: "kit-proposta-b2b",

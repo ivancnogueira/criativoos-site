@@ -325,7 +325,7 @@ export const WorkshopScriptPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 font-display text-lg font-extrabold text-white">
                   <FileText className="h-5 w-5 text-[#B9FC01]" />
-                  Blueprint Completo do Agente Prospector (Slide 16)
+                  Blueprint Completo do Agente Prospector (Slide 17)
                 </div>
                 <button
                   type="button"
@@ -348,7 +348,7 @@ export const WorkshopScriptPage: React.FC = () => {
             <div className="rounded-3xl border border-white/10 bg-[#141416] p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="font-display text-lg font-extrabold text-white">
-                  Comando de Teste Ao Vivo (Slide 16)
+                  Comando de Teste Ao Vivo (Slide 17)
                 </div>
                 <button
                   type="button"

@@ -121,25 +121,25 @@ export const WORKSHOP_SLIDES: readonly WorkshopSlideSpec[] = [
   {
     id: 11,
     act: 1,
-    badge: "1º ATO · ESTEIRA DO CONSULTOR B2B",
-    title: "Como atender clientes em 4 passos",
+    badge: "1º ATO · SENHA #1 LIBERADA",
+    title: "Playbook Oficial: Consultor & Agência de IA",
+    subtitle: "Baixe agora antes de vermos o método para atender clientes.",
   },
   {
     id: 12,
     act: 1,
-    badge: "1º ATO · A CONTA E A MARGEM DO CONSULTOR",
-    title: "Mesma estrutura. Margem quase integral.",
+    badge: "1º ATO · ESTEIRA DO CONSULTOR B2B",
+    title: "Como atender clientes em 4 passos",
   },
   {
     id: 13,
     act: 1,
-    badge: "1º ATO · SENHA #1 LIBERADA",
-    title: "Playbook Oficial: Consultor & Agência de IA",
-    subtitle: "Escaneie o QR Code ou acesse /entregaveis-workshop e digite a senha.",
+    badge: "1º ATO · A CONTA E A MARGEM DO CONSULTOR",
+    title: "Mesma estrutura. Margem quase integral.",
   },
 
   // =========================================================================
-  // 2º ATO: PRÁTICA AO VIVO, SENHA #2 & ENTREGÁVEL SURPRESA PRÉ-PITCH (14-24)
+  // 2º ATO: GUIA ANTES DA INSTALAÇÃO, PRÁTICA AO VIVO & SURPRESA PRÉ-PITCH (14-24)
   // =========================================================================
   {
     id: 14,
@@ -150,59 +150,59 @@ export const WORKSHOP_SLIDES: readonly WorkshopSlideSpec[] = [
   {
     id: 15,
     act: 2,
+    badge: "2º ATO · SENHA #2 LIBERADA ANTES DA INSTALAÇÃO",
+    title: "Guia Oficial do Aluno: Da Instalação ao Piloto Automático",
+    subtitle: "Baixe agora para acompanhar a instalação, blueprint e comandos passo a passo.",
+  },
+  {
+    id: 16,
+    act: 2,
     badge: "2º ATO · ANATOMIA DO AGENTE",
     title: "Os 4 pilares de um agente confiável",
   },
   {
-    id: 16,
+    id: 17,
     act: 2,
     badge: "2º ATO · PRÁTICA #1 AO VIVO",
     title: "Agente Prospector do Zero",
     subtitle: "Consultor Comercial & Prospecção",
   },
   {
-    id: 17,
+    id: 18,
     act: 2,
     badge: "2º ATO · A VIRADA DE ESCALA",
     title: "1 criado à mão vs. 15 prontos de fábrica",
   },
   {
-    id: 18,
+    id: 19,
     act: 2,
     badge: "2º ATO · AGENTES QUE JÁ VÊM PRONTOS",
     title: "Os 9 especialistas da Equipe Base",
   },
   {
-    id: 19,
+    id: 20,
     act: 2,
     badge: "2º ATO · TRABALHO EM EQUIPE",
     title: "Como os agentes se coordenam",
     subtitle: "Da Ficha Estratégica à peça final sem retrabalho.",
   },
   {
-    id: 20,
+    id: 21,
     act: 2,
     badge: "2º ATO · PRÁTICA #2",
     title: "Plano editorial de 7 dias em minutos",
   },
   {
-    id: 21,
+    id: 22,
     act: 2,
     badge: "2º ATO · PRÁTICA #3",
     title: "Postagem diária + Aprovação 1 no Zap",
   },
   {
-    id: 22,
-    act: 2,
-    badge: "2º ATO · OPERAÇÃO EM SEGUNDO PLANO",
-    title: "Pausa rápida & Motores em ação",
-  },
-  {
     id: 23,
     act: 2,
-    badge: "2º ATO · SENHA #2 LIBERADA",
-    title: "Guia Oficial do Aluno: Piloto Automático",
-    subtitle: "Manual completo com checklist, blueprint e comandos usados na aula.",
+    badge: "2º ATO · OPERAÇÃO EM SEGUNDO PLANO",
+    title: "Pausa rápida (5 min) & Motores em ação",
   },
   {
     id: 24,

@@ -622,8 +622,65 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 11: ESTEIRA DO CONSULTOR B2B EM 4 PASSOS
+  // SLIDE 11 (MOVIDO): SENHA #1 DO 1º ATO - PLAYBOOK CONSULTOR & AGENCIA DE IA (LOGO APOS SLIDE 10)
   if (slideId === 11) {
+    return (
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
+        <BorderGlow
+          backgroundColor="rgba(16, 22, 14, 0.96)"
+          colors={["#B9FC01", "#31cf76", "#38bdf8"]}
+          borderRadius={28}
+          className="lg:col-span-8"
+          innerClassName="flex flex-col justify-between !p-8 sm:!p-10"
+        >
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
+              <Unlock className="h-4 w-4" />
+              ENTREGA DO 1º ATO · DOWNLOAD LIBERADO
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-[#B9FC01]/45 bg-black/55 px-6 py-5 text-center sm:text-left">
+              <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+                SENHA DE DESBLOQUEIO
+              </div>
+              <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
+                CONSULTOR2027
+              </div>
+            </div>
+
+            <ul className="mt-6 space-y-2.5 text-base font-semibold text-zinc-100">
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Benchmarks Brasil + Margem B2B vs. agências tradicionais</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Call Diagnóstica de 30 min + 5 Scripts + 5 Objeções</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Pacotes R$ 1.200 a R$ 6.000/mês + Onboarding 14d &amp; SLAs</span>
+              </li>
+            </ul>
+          </div>
+        </BorderGlow>
+
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-[#12151C] p-6 text-center lg:col-span-4">
+          <OfferQrCode
+            url="https://criativoos.com.br/entregaveis-workshop"
+            label="Baixar Playbook"
+            highlighted
+          />
+          <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
+            criativoos.com.br/entregaveis-workshop
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 12: ESTEIRA DO CONSULTOR B2B EM 4 PASSOS
+  if (slideId === 12) {
     const steps = [
       { num: "01", icon: FileText, title: "Diagnóstico", detail: "Ficha PDF em 30 min" },
       { num: "02", icon: Globe, title: "Raio-X", detail: "Brechas de concorrentes" },
@@ -660,99 +717,42 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 12: A MATEMÁTICA DO CONSULTOR + CONTRASTE REAL DE MARGEM
-  if (slideId === 12) {
-    const tiers = [
-      { clients: "1 Cliente", monthly: "R$ 1.500/mês", yearly: "R$ 18.000/ano", hero: false },
-      { clients: "3 Clientes", monthly: "R$ 4.500/mês", yearly: "R$ 54.000/ano", hero: false },
-      { clients: "5 Clientes", monthly: "R$ 7.500/mês", yearly: "R$ 90.000/ano", hero: true },
-    ];
+  // SLIDE 13: A MATEMÁTICA DO CONSULTOR + CONTRASTE REAL DE MARGEM
+  const tiers = [
+    { clients: "1 Cliente", monthly: "R$ 1.500/mês", yearly: "R$ 18.000/ano", hero: false },
+    { clients: "3 Clientes", monthly: "R$ 4.500/mês", yearly: "R$ 54.000/ano", hero: false },
+    { clients: "5 Clientes", monthly: "R$ 7.500/mês", yearly: "R$ 90.000/ano", hero: true },
+  ];
 
-    return (
-      <div className="mx-auto w-full max-w-5xl space-y-5 text-left">
-        <div className="grid gap-5 md:grid-cols-3">
-          {tiers.map((t) => (
-            <div
-              key={t.clients}
-              className={`flex flex-col justify-between rounded-3xl border p-7 ${
-                t.hero
-                  ? "border-[#B9FC01] bg-[#13190E] shadow-[0_0_50px_rgba(185,252,1,0.18)]"
-                  : "border-white/15 bg-[#12151C]"
-              }`}
-            >
-              <div className="font-mono text-sm font-extrabold text-[#B9FC01]">{t.clients}</div>
-              <div className="my-5 font-display text-4xl font-extrabold text-white sm:text-5xl">
-                {t.yearly}
-              </div>
-              <div className="text-base font-bold text-zinc-300">{t.monthly}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2">
-          <div className="rounded-2xl border border-red-500/30 bg-[#161013] px-5 py-4 font-mono text-xs font-bold text-zinc-200 sm:text-sm">
-            <span className="text-red-400">Consultor tradicional:</span> 30% a 45% + R$ 1.500 a
-            4.500/cliente em parceiros
-          </div>
-          <div className="rounded-2xl border border-[#B9FC01]/45 bg-[#12180E] px-5 py-4 font-mono text-xs font-bold text-white sm:text-sm">
-            <span className="text-[#B9FC01]">Com CriativoOS:</span> sem custo de social media,
-            designer e editor por cliente
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // SLIDE 13 (NOVO): SENHA #1 DO 1º ATO - PLAYBOOK CONSULTOR & AGENCIA DE IA
   return (
-    <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
-      <BorderGlow
-        backgroundColor="rgba(16, 22, 14, 0.96)"
-        colors={["#B9FC01", "#31cf76", "#38bdf8"]}
-        borderRadius={28}
-        className="lg:col-span-8"
-        innerClassName="flex flex-col justify-between !p-8 sm:!p-10"
-      >
-        <div>
-          <div className="inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
-            <Unlock className="h-4 w-4" />
-            ENTREGA DO 1º ATO · DOWNLOAD LIBERADO
-          </div>
-
-          <div className="mt-5 rounded-2xl border border-[#B9FC01]/45 bg-black/55 px-6 py-5 text-center sm:text-left">
-            <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
-              SENHA DE DESBLOQUEIO
+    <div className="mx-auto w-full max-w-5xl space-y-5 text-left">
+      <div className="grid gap-5 md:grid-cols-3">
+        {tiers.map((t) => (
+          <div
+            key={t.clients}
+            className={`flex flex-col justify-between rounded-3xl border p-7 ${
+              t.hero
+                ? "border-[#B9FC01] bg-[#13190E] shadow-[0_0_50px_rgba(185,252,1,0.18)]"
+                : "border-white/15 bg-[#12151C]"
+            }`}
+          >
+            <div className="font-mono text-sm font-extrabold text-[#B9FC01]">{t.clients}</div>
+            <div className="my-5 font-display text-4xl font-extrabold text-white sm:text-5xl">
+              {t.yearly}
             </div>
-            <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
-              CONSULTOR2027
-            </div>
+            <div className="text-base font-bold text-zinc-300">{t.monthly}</div>
           </div>
+        ))}
+      </div>
 
-          <ul className="mt-6 space-y-2.5 text-base font-semibold text-zinc-100">
-            <li className="flex items-center gap-2.5">
-              <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-              <span>Benchmarks Brasil + Margem B2B vs. agências tradicionais</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-              <span>Call Diagnóstica de 30 min + 5 Scripts + 5 Objeções</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-              <span>Pacotes R$ 1.200 a R$ 6.000/mês + Onboarding 14d &amp; SLAs</span>
-            </li>
-          </ul>
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="rounded-2xl border border-red-500/30 bg-[#161013] px-5 py-4 font-mono text-xs font-bold text-zinc-200 sm:text-sm">
+          <span className="text-red-400">Consultor tradicional:</span> 30% a 45% + R$ 1.500 a
+          4.500/cliente em parceiros
         </div>
-      </BorderGlow>
-
-      <div className="flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-[#12151C] p-6 text-center lg:col-span-4">
-        <OfferQrCode
-          url="https://criativoos.com.br/entregaveis-workshop"
-          label="Baixar Playbook"
-          highlighted
-        />
-        <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
-          criativoos.com.br/entregaveis-workshop
+        <div className="rounded-2xl border border-[#B9FC01]/45 bg-[#12180E] px-5 py-4 font-mono text-xs font-bold text-white sm:text-sm">
+          <span className="text-[#B9FC01]">Com CriativoOS:</span> sem custo de social media,
+          designer e editor por cliente
         </div>
       </div>
     </div>

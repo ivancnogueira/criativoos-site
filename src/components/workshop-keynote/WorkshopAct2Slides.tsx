@@ -33,8 +33,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
   const [copiedSpec, setCopiedSpec] = useState(false);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
-  // Timer limpo de 15 minutos do Slide 22
-  const [secondsLeft, setSecondsLeft] = useState(15 * 60);
+  // Timer limpo de 5 minutos (Slide 23)
+  const [secondsLeft, setSecondsLeft] = useState(5 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
 
   useEffect(() => {
@@ -72,8 +72,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
   // SLIDE 14: DIVISOR DO 2º ATO (LIMPO E DIRETO)
   if (slideId === 14) {
     const roadmap = [
-      { num: "01", title: "Agente do Zero" },
-      { num: "02", title: "Equipe Pronta" },
+      { num: "01", title: "Guia & Setup" },
+      { num: "02", title: "Agente do Zero" },
       { num: "03", title: "Plano 7 Dias" },
       { num: "04", title: "Postagem Auto" },
     ];
@@ -98,8 +98,65 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 15: ANATOMIA DE UM AGENTE (4 PILARES CURTOS)
+  // SLIDE 15 (MOVIDO): SENHA #2 NO INICIO DO 2º ATO (ANTES DA INSTALACAO) - GUIA DO ALUNO
   if (slideId === 15) {
+    return (
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
+        <BorderGlow
+          backgroundColor="rgba(16, 22, 14, 0.96)"
+          colors={["#B9FC01", "#31cf76", "#38bdf8"]}
+          borderRadius={28}
+          className="lg:col-span-8"
+          innerClassName="flex flex-col justify-between !p-8 sm:!p-10"
+        >
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
+              <Unlock className="h-4 w-4" />
+              ENTREGA DO 2º ATO · BAIXE ANTES DE INSTALAR
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-[#B9FC01]/45 bg-black/55 px-6 py-5 text-center sm:text-left">
+              <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+                SENHA DE DESBLOQUEIO
+              </div>
+              <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
+                AGENTE7DIAS
+              </div>
+            </div>
+
+            <ul className="mt-6 space-y-2.5 text-base font-semibold text-zinc-100">
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Checklist Pré-Voo + Ativação em 4 Cliques (Passe 7 Dias)</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Blueprint completo do Agente Consultor &amp; Prospecção</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+                <span>Comandos exatos de Plano 7 Dias + Postagem com 1 no Zap</span>
+              </li>
+            </ul>
+          </div>
+        </BorderGlow>
+
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-[#12151C] p-6 text-center lg:col-span-4">
+          <OfferQrCode
+            url="https://criativoos.com.br/entregaveis-workshop"
+            label="Baixar Guia do Aluno"
+            highlighted
+          />
+          <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
+            criativoos.com.br/entregaveis-workshop
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 16: ANATOMIA DE UM AGENTE (4 PILARES CURTOS)
+  if (slideId === 16) {
     const pillars = [
       { num: "01", title: "Cargo & Missão", desc: "O que faz e limites claros" },
       { num: "02", title: "Contexto Fixo", desc: "Ficha + arquivos da pasta" },
@@ -127,8 +184,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 16: PRATICA #1 - AGENTE PROSPECTOR DO ZERO (CLEAN + BOTOES COPIAR)
-  if (slideId === 16) {
+  // SLIDE 17: PRATICA #1 - AGENTE PROSPECTOR DO ZERO (CLEAN + BOTOES COPIAR)
+  if (slideId === 17) {
     return (
       <div className="mx-auto w-full max-w-5xl space-y-6 text-left">
         <div className="grid gap-6 md:grid-cols-2">
@@ -197,8 +254,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 17: CONTRASTE 1 A MÃO VS 15 PRONTOS
-  if (slideId === 17) {
+  // SLIDE 18: CONTRASTE 1 A MÃO VS 15 PRONTOS
+  if (slideId === 18) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left md:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#12151C] p-9">
@@ -233,8 +290,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 18: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
-  if (slideId === 18) {
+  // SLIDE 19: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
+  if (slideId === 19) {
     const baseRoster = CRIATIVOS_15_ROSTER.filter((c) => c.tier === "base");
 
     return (
@@ -263,8 +320,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 19: COORDENAÇÃO EM EQUIPE + QR DA FICHA DO NEGÓCIO
-  if (slideId === 19) {
+  // SLIDE 20: COORDENAÇÃO EM EQUIPE + QR DA FICHA DO NEGÓCIO
+  if (slideId === 20) {
     const teamFlow = [
       { step: "1. Ficha PDF", actor: "Contexto Único" },
       { step: "2. Estrategista", actor: "Pauta & Ângulo" },
@@ -310,8 +367,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 20: PRÁTICA #2 - PLANO DE 7 DIAS EM MINUTOS
-  if (slideId === 20) {
+  // SLIDE 21: PRÁTICA #2 - PLANO DE 7 DIAS EM MINUTOS
+  if (slideId === 21) {
     const week = [
       { day: "DIA 01", focus: "Quebra de Mito", format: "Carrossel" },
       { day: "DIA 02", focus: "Bastidores Reais", format: "Feed Foto" },
@@ -353,8 +410,8 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 21: PRÁTICA #3 - POSTAGEM AUTOMÁTICA DIÁRIA + APROVAÇÃO 1 NO ZAP
-  if (slideId === 21) {
+  // SLIDE 22: PRÁTICA #3 - POSTAGEM AUTOMÁTICA DIÁRIA + APROVAÇÃO 1 NO ZAP
+  if (slideId === 22) {
     return (
       <div className="mx-auto grid w-full max-w-5xl items-stretch gap-6 text-left lg:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#12151C] p-8">
@@ -416,13 +473,13 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 22: PAUSA + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
-  if (slideId === 22) {
+  // SLIDE 23: PAUSA DE 5 MINUTOS + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
+  if (slideId === 23) {
     return (
       <div className="mx-auto grid w-full max-w-5xl items-center gap-6 text-left lg:grid-cols-12">
         <div className="rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 text-center lg:col-span-5">
           <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
-            INTERVALO AO VIVO
+            INTERVALO RÁPIDO · 5 MIN
           </div>
           <div className="my-5 font-mono text-6xl font-extrabold text-white sm:text-7xl">
             {mins}:{secs}
@@ -440,9 +497,9 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
               type="button"
               onClick={() => {
                 setTimerRunning(false);
-                setSecondsLeft(15 * 60);
+                setSecondsLeft(5 * 60);
               }}
-              title="Resetar 15:00"
+              title="Resetar 05:00"
               className="rounded-full border border-white/15 bg-white/[0.06] p-2.5 text-zinc-200 hover:bg-white/10"
             >
               <RotateCcw className="h-4 w-4" />
@@ -471,64 +528,7 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 23 (NOVO): SENHA #2 DO 2º ATO - GUIA OFICIAL DO ALUNO
-  if (slideId === 23) {
-    return (
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
-        <BorderGlow
-          backgroundColor="rgba(16, 22, 14, 0.96)"
-          colors={["#B9FC01", "#31cf76", "#38bdf8"]}
-          borderRadius={28}
-          className="lg:col-span-8"
-          innerClassName="flex flex-col justify-between !p-8 sm:!p-10"
-        >
-          <div>
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
-              <Unlock className="h-4 w-4" />
-              ENTREGA DO 2º ATO · GUIA PRÁTICO LIBERADO
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-[#B9FC01]/45 bg-black/55 px-6 py-5 text-center sm:text-left">
-              <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
-                SENHA DE DESBLOQUEIO
-              </div>
-              <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
-                AGENTE7DIAS
-              </div>
-            </div>
-
-            <ul className="mt-6 space-y-2.5 text-base font-semibold text-zinc-100">
-              <li className="flex items-center gap-2.5">
-                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-                <span>Checklist Pré-Voo + Ativação em 4 Cliques (Passe 7 Dias)</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-                <span>Blueprint completo do Agente Consultor &amp; Prospecção</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-                <span>Comandos exatos de Plano 7 Dias + Postagem com 1 no Zap</span>
-              </li>
-            </ul>
-          </div>
-        </BorderGlow>
-
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-white/15 bg-[#12151C] p-6 text-center lg:col-span-4">
-          <OfferQrCode
-            url="https://criativoos.com.br/entregaveis-workshop"
-            label="Baixar Guia do Aluno"
-            highlighted
-          />
-          <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
-            criativoos.com.br/entregaveis-workshop
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // SLIDE 24 (NOVO): ENTREGÁVEL SURPRESA PRÉ-PITCH - KIT PROPOSTA COMERCIAL & CONTRATO B2B
+  // SLIDE 24: ENTREGÁVEL SURPRESA PRÉ-PITCH - KIT PROPOSTA COMERCIAL & CONTRATO B2B
   return (
     <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
       <div className="rounded-3xl border-2 border-[#B9FC01] bg-[#13190E] p-8 shadow-[0_0_55px_rgba(185,252,1,0.2)] sm:p-10 lg:col-span-8">
