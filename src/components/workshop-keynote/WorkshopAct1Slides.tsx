@@ -117,9 +117,9 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
         highlight: false,
       },
       {
-        badge: "PRÉ-PITCH · SURPRESA",
-        title: "Material Surpresa Exclusivo",
-        sub: "Revelado ao vivo antes da condição oficial",
+        badge: "ATÉ O FINAL · SURPRESA",
+        title: "3º Bônus Surpresa Exclusivo",
+        sub: "Liberado só no final para quem ficar até a reta decisiva",
         highlight: true,
       },
     ];

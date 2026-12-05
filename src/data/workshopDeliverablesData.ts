@@ -58,13 +58,13 @@ export const WORKSHOP_DELIVERABLES: readonly WorkshopDeliverableItem[] = [
   },
   {
     id: "kit-proposta-b2b",
-    orderLabel: "MATERIAL 03 · SURPRESA PRÉ-PITCH",
-    actBadge: "BÔNUS SURPRESA DE SALA",
+    orderLabel: "MATERIAL 03 · BÔNUS FINAL",
+    actBadge: "PARA QUEM FICAR ATÉ O FIM",
     isSurprise: true,
     title: "Kit Proposta Comercial & Blindagem Contratual B2B",
     subtitle: "Proposta + SLAs + Cláusulas Brasil/LGPD + Prompt Mestre",
     description:
-      "Presente surpresa revelado antes da abertura oficial do Pitch: modelo de Proposta Comercial B2B pronto com ancoragem financeira, termos de escopo e limite de revisões, cláusulas essenciais de contrato e LGPD no Brasil e Prompt Mestre para gerar propostas em 2 minutos.",
+      "Bônus surpresa liberado no encerramento para quem fica até o final: modelo de Proposta Comercial B2B pronto com ancoragem financeira, termos de escopo e limite de revisões, cláusulas essenciais de contrato e LGPD no Brasil e Prompt Mestre para gerar propostas em 2 minutos.",
     highlights: [
       "Carta-Proposta em 1 página com ancoragem CLT (~R$ 4.900/mês) e 3 opções de pacote",
       "Blindagem jurídica prática: LGPD, revisão humana (HITL) e limite de alterações",
@@ -75,6 +75,6 @@ export const WORKSHOP_DELIVERABLES: readonly WorkshopDeliverableItem[] = [
     fileName: "Kit-Proposta-Comercial-B2B-CriativoOS.pdf",
     fileLabel: "PDF Executivo · 5 Páginas A4",
     password: "PROPOSTAB2B",
-    hint: "Senha revelada ao vivo na transição para o 3º Ato (antes da oferta).",
+    hint: "Senha revelada ao vivo no final do 3º Ato (Slide 33), logo antes dos QR Codes.",
   },
 ];

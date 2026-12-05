@@ -28,8 +28,8 @@ interface Props {
 export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
   const workshopPlans = getCampaignOfferPlans("workshop");
 
-  // SLIDE 25: DIVISOR DO 3º ATO
-  if (slideId === 25) {
+  // SLIDE 24: DIVISOR DO 3º ATO
+  if (slideId === 24) {
     const questions = [
       { num: "01", label: "O que acontece na sexta?" },
       { num: "02", label: "O que você recebe hoje?" },
@@ -53,8 +53,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 26: PASSE TRIAL 7 DIAS VS. LICENÇA COMPLETA
-  if (slideId === 26) {
+  // SLIDE 25: PASSE TRIAL 7 DIAS VS. LICENÇA COMPLETA
+  if (slideId === 25) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left lg:grid-cols-2">
         <div className="rounded-3xl border border-zinc-700/70 bg-[#12141B] p-8 sm:p-10">
@@ -111,8 +111,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 27: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
-  if (slideId === 27) {
+  // SLIDE 26: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
+  if (slideId === 26) {
     const proSix = [
       {
         avatar: "/images/avatars/consistencia_visual.png",
@@ -168,8 +168,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 28: VALUE STACK - TUDO O QUE VOCE RECEBE
-  if (slideId === 28) {
+  // SLIDE 27: VALUE STACK - TUDO O QUE VOCE RECEBE
+  if (slideId === 27) {
     const stack = [
       "App nativo Windows, Mac & Linux",
       "10 IAs gratuitas já inclusas",
@@ -200,8 +200,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 29: ANCORAGEM FORA VS TABELA OFICIAL
-  if (slideId === 29) {
+  // SLIDE 28: ANCORAGEM FORA VS TABELA OFICIAL
+  if (slideId === 28) {
     return (
       <div className="mx-auto grid w-full max-w-5xl gap-6 text-left md:grid-cols-2">
         <div className="flex flex-col justify-between rounded-3xl border border-red-500/30 bg-[#161013] p-8 sm:p-10">
@@ -243,8 +243,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 30: DIFERENCA ENTRE OS 3 PLANOS (TABELA VISUAL LIMPA)
-  if (slideId === 30) {
+  // SLIDE 29: DIFERENCA ENTRE OS 3 PLANOS (TABELA VISUAL LIMPA)
+  if (slideId === 29) {
     const rows = [
       { label: "Marcas / Clientes", ind: "Até 2", ag10: "Até 10", ilim: "ILIMITADOS" },
       { label: "Computadores", ind: "2 PCs", ag10: "3 PCs", ilim: "5 PCs + VPS 24h" },
@@ -301,8 +301,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 31: CONDICAO FECHADA DE ALUNO (3 CARDS DE PRECO + DECOY)
-  if (slideId === 31) {
+  // SLIDE 30: CONDICAO FECHADA DE ALUNO (3 CARDS DE PRECO + DECOY)
+  if (slideId === 30) {
     return (
       <div className="mx-auto w-full max-w-6xl space-y-5 text-left">
         <div className="grid gap-5 md:grid-cols-3">
@@ -370,8 +370,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 32: BONUS DE ACAO RAPIDA + GARANTIA + MESMO E-MAIL
-  if (slideId === 32) {
+  // SLIDE 31: BONUS DE ACAO RAPIDA + GARANTIA + MESMO E-MAIL
+  if (slideId === 31) {
     const pillars = [
       {
         icon: CalendarClock,
@@ -424,8 +424,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 33 (NOVO): PROGRAMA OFICIAL DE AFILIADOS CRIATIVOOS (ATÉ 30%)
-  if (slideId === 33) {
+  // SLIDE 32: PROGRAMA OFICIAL DE AFILIADOS CRIATIVOOS (ATÉ 30%)
+  if (slideId === 32) {
     const benefits = [
       {
         icon: Share2,
@@ -494,6 +494,55 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
 
         <div className="rounded-2xl border border-[#B9FC01]/40 bg-[#12180E] px-6 py-4 text-center font-display text-lg font-bold text-white">
           Além de economizar ou faturar com clientes, sua própria indicação pode zerar 100% do seu investimento.
+        </div>
+      </div>
+    );
+  }
+
+  // SLIDE 33 (MOVIDO): 3º BÔNUS SURPRESA LIBERADO NO FINAL (ANTES DOS QR CODES)
+  if (slideId === 33) {
+    return (
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
+        <div className="rounded-3xl border-2 border-[#B9FC01] bg-[#13190E] p-8 shadow-[0_0_55px_rgba(185,252,1,0.2)] sm:p-10 lg:col-span-8">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#B9FC01] px-3.5 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-[#050608]">
+            <Sparkles className="h-4 w-4" />
+            3º BÔNUS SURPRESA · PARA QUEM FICOU ATÉ O FINAL
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-[#B9FC01]/50 bg-black/60 px-6 py-5 text-center sm:text-left">
+            <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
+              SENHA DE DESBLOQUEIO DO 3º MATERIAL
+            </div>
+            <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
+              PROPOSTAB2B
+            </div>
+          </div>
+
+          <ul className="mt-6 space-y-2.5 text-base font-semibold text-white">
+            <li className="flex items-center gap-2.5">
+              <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+              <span>Carta-Proposta B2B pronta (1 página com ancoragem CLT x Agência)</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+              <span>Cláusulas Brasil: LGPD, limite de alterações e posse dos ativos</span>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
+              <span>Prompt Mestre para gerar propostas sob medida em 2 minutos</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-[#B9FC01]/45 bg-[#12151C] p-6 text-center lg:col-span-4">
+          <OfferQrCode
+            url="https://criativoos.com.br/entregaveis-workshop"
+            label="Baixar Kit Surpresa"
+            highlighted
+          />
+          <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
+            criativoos.com.br/entregaveis-workshop
+          </div>
         </div>
       </div>
     );

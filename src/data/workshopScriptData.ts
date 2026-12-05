@@ -92,7 +92,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     stageDirection: "[AVISO INICIAL: Mostre o QR Code de /entregaveis-workshop e explique a dinâmica das 3 senhas sem revelar ainda.]",
     chatAction: "Enviar https://criativoos.com.br/entregaveis-workshop no chat para deixarem aberto",
     spokenText:
-      "Antes de entrar no conteúdo, prestem atenção nisso: eu preparei três materiais executivos densos para vocês saírem com tudo pronto depois da aula. Os links ficam dentro desse Cofre em criativoos.com.br/entregaveis-workshop, mas cada arquivo abre com uma senha revelada ao vivo. No 1º Ato entrego a senha do Playbook de Consultor & Agência B2B; no 2º Ato entrego a senha do Guia Prático do Aluno; e antes do nosso 3º Ato vou liberar um material surpresa para quem ficar ao vivo. Deixem o link aberto!",
+      "Antes de entrar no conteúdo, prestem atenção nisso: eu preparei três materiais executivos densos para vocês saírem com tudo pronto depois da aula. Os links ficam dentro desse Cofre em criativoos.com.br/entregaveis-workshop, mas cada arquivo abre com uma senha revelada ao vivo. No 1º Ato entrego o Playbook de Consultor & Agência B2B; no início do 2º Ato entrego o Guia Prático do Aluno; e o terceiro bônus surpresa eu só vou liberar no finalzinho da aula, logo antes da abertura dos QR Codes, para premiar quem ficar comigo até o final! Deixem o link aberto!",
   },
   {
     slideId: 3,
@@ -292,56 +292,46 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     spokenText:
       "Vamos fazer uma pausa rápida de 5 minutos para tomar uma água e quero todo mundo postando o print do CriativoOS rodando lá no Grupo VIP agora! Em 5 minutinhos eu volto elogiando os prints ao vivo e abrindo a demonstração do Operador de PC, do Navegador Seguro e das rotinas rodando 24h na nuvem antes do nosso último ato.",
   },
+
+  // 3º ATO (24-34)
   {
     slideId: 24,
-    act: 2,
-    timeSlot: "11h59 - 12h04",
-    slideTitle: "PRESENTE SURPRESA PRÉ-PITCH: Kit Proposta Comercial B2B",
-    stageDirection: "[MOMENTO SURPRESA ANTES DO PITCH: Revele a 3ª senha PROPOSTAB2B como presente extra para a turma.]",
-    chatAction: "Mandar no chat: SENHA SURPRESA #3: PROPOSTAB2B em https://criativoos.com.br/entregaveis-workshop",
+    act: 3,
+    timeSlot: "11h59 - 12h05",
+    slideTitle: "Transição 3º Ato: O Próximo Passo do Setup",
+    stageDirection: "[MUDE A ENERGIA PARA DECISÃO MADURA E TRANSPARENTE. Lembre que no final desse bloco sairá a 3ª senha surpresa.]",
     spokenText:
-      "Antes de abrirmos o 3º Ato, eu disse no início que havia um terceiro entregável surpresa no cofre. Esse aqui nem estava no cronograma público: é o Kit Proposta Comercial & Blindagem Contratual B2B! Lá dentro vocês vão ter a carta-proposta em 1 página usando exatamente aqueles custos do Brasil para fechar clientes de R$ 1.500 a R$ 3.500, as cláusulas essenciais de contrato e LGPD e um Prompt Mestre para o CriativoOS gerar propostas sob medida em 2 minutos. A senha surpresa é PROPOSTAB2B!",
+      "Agora entramos no terceiro e último ato. Até aqui você já criou um agente do zero, entendeu os 15 especialistas, gerou seu planejamento de 7 dias e viu a postagem automática com os dois primeiros guias já baixados. Agora vamos resolver o que acontece na próxima sexta-feira e, no finalzinho antes de abrir os QR Codes, eu libero o nosso 3º bônus surpresa prometido!",
   },
-
-  // 3º ATO (25-34)
   {
     slideId: 25,
     act: 3,
-    timeSlot: "12h04 - 12h08",
-    slideTitle: "Transição 3º Ato: O Próximo Passo do Setup",
-    stageDirection: "[MUDE A ENERGIA PARA DECISÃO MADURA E TRANSPARENTE.]",
-    spokenText:
-      "Agora entramos no terceiro e último ato. Até aqui você já criou um agente do zero, entendeu os 15 especialistas, gerou seu planejamento de 7 dias, viu a postagem automática e levou os 3 manuais executivos completos. Agora precisamos resolver uma questão prática sobre o que acontece na próxima sexta-feira.",
-  },
-  {
-    slideId: 26,
-    act: 3,
-    timeSlot: "12h08 - 12h13",
+    timeSlot: "12h05 - 12h11",
     slideTitle: "Passe Trial 7 Dias vs. Licença Definitiva",
     stageDirection: "[APONTAR O CONTRASTE ENTRE OS DOIS CARDS.]",
     spokenText:
       "Hoje vocês estão com o Passe Trial de 7 dias ativo: ele expira semana que vem, limita o uso a 2 marcas em modo base e mantém trancados os 6 especialistas mais avançados. Ao ativar a licença definitiva com o mesmo e-mail, tudo o que você construiu hoje continua salvo e destrava os recursos Pro.",
   },
   {
-    slideId: 27,
+    slideId: 26,
     act: 3,
-    timeSlot: "12h13 - 12h20",
+    timeSlot: "12h11 - 12h19",
     slideTitle: "Os 6 Especialistas Pro Liberados no Definitivo",
     stageDirection: "[MOSTRE EXEMPLOS REAIS NO APP ENQUANTO CITA OS 6: ROSTO REAL, CONCORRENTES, PDF E 3 REELS.]",
     spokenText:
       "Vejam o que estava com cadeado no Trial e faz toda diferença tanto para o seu negócio quanto para cobrar R$ 1.500+ de clientes: Consistência de Rosto Real preservado em qualquer cenário, Engenharia Reversa de Concorrentes, Diretor de Entregáveis PDF e os 3 Diretores completos para Vídeos Reels com legenda dinâmica.",
   },
   {
-    slideId: 28,
+    slideId: 27,
     act: 3,
-    timeSlot: "12h20 - 12h25",
+    timeSlot: "12h19 - 12h25",
     slideTitle: "Tudo O Que Você Recebe (Value Stack)",
     stageDirection: "[PASSE RÁPIDO PELOS 8 ITENS SEM LER DE FORMA ROBÓTICA.]",
     spokenText:
       "Esse é o pacote completo que fica na sua máquina: instalador nativo para Windows, Mac e Linux, 10 IAs gratuitas inclusas, Operador de PC e Navegador Seguro, mais de 253 apps sem custo por execução, equipe até 15 criativos, Área de Membros passo a passo, Comunidade Oficial e atualizador em 1 clique.",
   },
   {
-    slideId: 29,
+    slideId: 28,
     act: 3,
     timeSlot: "12h25 - 12h31",
     slideTitle: "Ancoragem: Mercado Tradicional vs. Tabela Pública",
@@ -350,7 +340,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
       "Como acabamos de ver nos dados de mercado do Brasil, montar essa equipe e o stack de ferramentas fora custa facilmente R$ 59.400 ou muito mais por ano. E mesmo entrando direto no site criativoos.com.br depois do evento, os planos anuais públicos custam R$ 297, R$ 897 e R$ 997 por ano com renovação todo ano.",
   },
   {
-    slideId: 30,
+    slideId: 29,
     act: 3,
     timeSlot: "12h31 - 12h37",
     slideTitle: "Diferença Clara Entre os 3 Planos",
@@ -359,7 +349,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
       "Antes de mostrar os preços de aluno, olha exatamente a diferença técnica dos três planos para você escolher sem erro: o Individual atende 2 marcas em 2 PCs com os 9 Base; o Agência 10 vai a 10 marcas em 3 PCs com 12 Criativos, ainda anual; e o Agência Ilimitada libera clientes ilimitados, 5 PCs, nuvem 24h, todos os 15 criativos com Vídeos Reels e é VITALÍCIO.",
   },
   {
-    slideId: 31,
+    slideId: 30,
     act: 3,
     timeSlot: "12h37 - 12h44",
     slideTitle: "Condição Fechada de Aluno + Decoy (+R$ 2,05/mês)",
@@ -368,7 +358,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
       "Como vocês investiram para estar aqui ao vivo hoje, liberei o lote fechado válido até amanhã, domingo, às 23h59: Individual a 12x de R$ 9,97 (com opção no checkout de +R$ 37 para Vitalício em 2 marcas), Agência 10 anual a 12x de R$ 18,20 e Agência Ilimitada VITALÍCIA a 12x de R$ 20,25 ou R$ 197 à vista. Olhem a conta: R$ 2,05 por mês separa um plano anual de 10 clientes do plano VITALÍCIO Ilimitado com Reels.",
   },
   {
-    slideId: 32,
+    slideId: 31,
     act: 3,
     timeSlot: "12h44 - 12h49",
     slideTitle: "Bônus de Sábado + Garantia 7 Dias + Mesmo E-mail",
@@ -377,18 +367,28 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
       "Quem fechar o Agência Ilimitada Vitalício ainda hoje até as 23h59 ganha também acesso à Sessão Coletiva Ao Vivo nesta quarta-feira, 09/12 às 20h, onde vou mostrar o setup de Nuvem 24h na VPS e multi-clientes. Você tem 7 dias de garantia incondicional e uma regra de ouro: compre com o mesmo e-mail do seu ingresso para sua chave Trial virar Vitalícia sem perder nada de hoje.",
   },
   {
-    slideId: 33,
+    slideId: 32,
     act: 3,
     timeSlot: "12h49 - 12h54",
     slideTitle: "Programa Oficial de Afiliados (Até 30% de Comissão)",
-    stageDirection: "[DESTAQUE ANTES DOS QR CODES: Mostre que até sem atender clientes B2B, o aluno pode recuperar 100% do valor indicando.]",
+    stageDirection: "[DESTAQUE: Mostre que até sem atender clientes B2B, o aluno pode recuperar 100% do valor indicando.]",
     spokenText:
-      "E tem um último detalhe muito importante antes de abrir os QR Codes: além de usar no seu negócio ou fechar clientes de R$ 1.500 a R$ 3.500 por mês, quem garante sua licença definitiva do CriativoOS pode se cadastrar como Afiliado Oficial com até 30% de comissão por indicação! Ou seja, recomendando para amigos, empresários ou outros profissionais que precisam disso, poucas indicações já recuperam 100% do seu investimento e ainda geram uma nova fonte de renda paralela para você.",
+      "E tem um detalhe poderoso antes dos links: além de usar no seu negócio ou fechar clientes de R$ 1.500 a R$ 3.500 por mês, quem garante sua licença definitiva do CriativoOS pode se cadastrar como Afiliado Oficial com até 30% de comissão por indicação! Poucas recomendações já recuperam 100% do seu investimento e geram uma nova renda paralela.",
+  },
+  {
+    slideId: 33,
+    act: 3,
+    timeSlot: "12h54 - 12h59",
+    slideTitle: "3º BÔNUS SURPRESA LIBERADO NO FINAL: Kit Proposta Comercial B2B",
+    stageDirection: "[CLÍMAX DE RETENÇÃO ANTES DO QR CODE: Premie quem ficou até o final revelando PROPOSTAB2B e imediatamente passe para os QR Codes.]",
+    chatAction: "Mandar no chat: SENHA #3 SURPRESA: PROPOSTAB2B em https://criativoos.com.br/entregaveis-workshop",
+    spokenText:
+      "E agora, como prometido desde as nove horas da manhã para quem ficasse até o final comigo: aqui está a senha do terceiro presente surpresa! Entrem em /entregaveis-workshop e digitem PROPOSTAB2B. Esse é o Kit Proposta Comercial & Blindagem Contratual B2B completo: carta-proposta em 1 página com os números reais do Brasil, limites de alterações, cláusulas LGPD e um Prompt Mestre para o CriativoOS gerar propostas fechadoras em 2 minutos. Aproveitem esse material e agora sim, vamos abrir os links!",
   },
   {
     slideId: 34,
     act: 3,
-    timeSlot: "12h54 - 13h15",
+    timeSlot: "12h59 - 13h15",
     slideTitle: "QR Codes Liberados & Tira-Dúvidas Ao Vivo",
     stageDirection: "[DISPARE G11 FIXADA NO GRUPO VIP! DEIXE OS 3 QR CODES NA TELA ENQUANTO RESPONDE A TABELA DE 10 OBJEÇÕES ABAIXO.]",
     chatAction: "Disparar G11 no Grupo VIP e dar boas-vindas em voz alta aos novos Vitalícios",

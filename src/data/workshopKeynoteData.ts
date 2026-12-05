@@ -204,71 +204,71 @@ export const WORKSHOP_SLIDES: readonly WorkshopSlideSpec[] = [
     badge: "2º ATO · OPERAÇÃO EM SEGUNDO PLANO",
     title: "Pausa rápida (5 min) & Motores em ação",
   },
-  {
-    id: 24,
-    act: 2,
-    badge: "PRESENTE SURPRESA · PRÉ-PITCH",
-    title: "Kit Proposta Comercial & Blindagem B2B",
-    subtitle: "Entregável extra liberado antes de abrir a condição oficial dos planos.",
-  },
 
   // =========================================================================
-  // 3º ATO: PITCH, PLANOS, AFILIADOS 30% & QR CODES (25-34)
+  // 3º ATO: PITCH, PLANOS, AFILIADOS 30%, BÔNUS FINAL & QR CODES (24-34)
   // =========================================================================
   {
-    id: 25,
+    id: 24,
     act: 3,
     badge: "3º ATO · CONTINUIDADE",
     title: "O próximo passo do seu setup",
   },
   {
-    id: 26,
+    id: 25,
     act: 3,
     badge: "3º ATO · TRIAL VS. DEFINITIVO",
     title: "O que muda ao ativar sua licença",
   },
   {
-    id: 27,
+    id: 26,
     act: 3,
     badge: "3º ATO · DESBLOQUEIO PRO",
     title: "Os 6 especialistas liberados no definitivo",
   },
   {
-    id: 28,
+    id: 27,
     act: 3,
     badge: "3º ATO · TUDO O QUE VOCÊ RECEBE",
     title: "Ecossistema completo no seu PC",
   },
   {
-    id: 29,
+    id: 28,
     act: 3,
     badge: "3º ATO · REFERÊNCIA DE MERCADO",
     title: "Custo tradicional vs. Tabela pública",
   },
   {
-    id: 30,
+    id: 29,
     act: 3,
     badge: "3º ATO · DIFERENÇA ENTRE OS PLANOS",
     title: "Compare o que cada licença entrega",
   },
   {
-    id: 31,
+    id: 30,
     act: 3,
     badge: "3º ATO · CONDIÇÃO FECHADA DE ALUNO",
     title: "Lote fechado válido até Domingo 23h59",
   },
   {
-    id: 32,
+    id: 31,
     act: 3,
     badge: "3º ATO · BÔNUS & GARANTIA",
     title: "Ação rápida, risco zero e chave preservada",
   },
   {
-    id: 33,
+    id: 32,
     act: 3,
     badge: "3º ATO · PROGRAMA OFICIAL DE AFILIADOS",
     title: "Recupere até 100% indicando com 30% de comissão",
     subtitle: "Exclusivo para quem garante a licença oficial do CriativoOS.",
+  },
+  {
+    id: 33,
+    act: 3,
+    badge: "3º BÔNUS SURPRESA · PARA QUEM FICOU ATÉ O FINAL",
+    title: "Kit Proposta Comercial & Blindagem B2B",
+    subtitle: "Recompensa liberada ao vivo agora antes de abrir os QR Codes finais.",
   },
   {
     id: 34,

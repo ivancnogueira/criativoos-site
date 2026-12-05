@@ -474,103 +474,54 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
   }
 
   // SLIDE 23: PAUSA DE 5 MINUTOS + MOTORES DE SEGUNDO PLANO (TIMER LIMPO)
-  if (slideId === 23) {
-    return (
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-6 text-left lg:grid-cols-12">
-        <div className="rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 text-center lg:col-span-5">
-          <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
-            INTERVALO RÁPIDO · 5 MIN
-          </div>
-          <div className="my-5 font-mono text-6xl font-extrabold text-white sm:text-7xl">
-            {mins}:{secs}
-          </div>
-          <div className="flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTimerRunning((r) => !r)}
-              className="volt-button inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-extrabold"
-            >
-              {timerRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              {timerRunning ? "Pausar" : "Iniciar"}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTimerRunning(false);
-                setSecondsLeft(5 * 60);
-              }}
-              title="Resetar 05:00"
-              className="rounded-full border border-white/15 bg-white/[0.06] p-2.5 text-zinc-200 hover:bg-white/10"
-            >
-              <RotateCcw className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-          {[
-            { icon: Cpu, title: "Operador de PC", sub: "Pastas e planilhas locais" },
-            { icon: Globe, title: "Navegador Seguro", sub: "Pausa antes de senhas" },
-            { icon: Layers, title: "+253 Aplicativos", sub: "Drive, Gmail, Notion" },
-            { icon: Cloud, title: "Nuvem 24h (VPS)", sub: "Rotinas mesmo PC fechado" },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="rounded-2xl border border-white/15 bg-[#12151C] p-6">
-                <Icon className="h-6 w-6 text-[#B9FC01]" />
-                <div className="mt-4 font-display text-xl font-extrabold text-white">{item.title}</div>
-                <div className="mt-1 text-sm font-medium text-zinc-400">{item.sub}</div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    );
-  }
-
-  // SLIDE 24: ENTREGÁVEL SURPRESA PRÉ-PITCH - KIT PROPOSTA COMERCIAL & CONTRATO B2B
   return (
-    <div className="mx-auto grid w-full max-w-6xl items-center gap-6 text-left lg:grid-cols-12">
-      <div className="rounded-3xl border-2 border-[#B9FC01] bg-[#13190E] p-8 shadow-[0_0_55px_rgba(185,252,1,0.2)] sm:p-10 lg:col-span-8">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#B9FC01] px-3.5 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-[#050608]">
-          <Sparkles className="h-4 w-4" />
-          PRESENTE SURPRESA · ANTES DO PITCH
+    <div className="mx-auto grid w-full max-w-5xl items-center gap-6 text-left lg:grid-cols-12">
+      <div className="rounded-3xl border border-[#B9FC01]/45 bg-[#12180E] p-8 text-center lg:col-span-5">
+        <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#B9FC01]">
+          INTERVALO RÁPIDO · 5 MIN
         </div>
-
-        <div className="mt-5 rounded-2xl border border-[#B9FC01]/50 bg-black/60 px-6 py-5 text-center sm:text-left">
-          <div className="font-mono text-xs font-bold uppercase tracking-widest text-zinc-400">
-            SENHA DE DESBLOQUEIO DO 3º MATERIAL
-          </div>
-          <div className="mt-1 font-mono text-4xl font-extrabold tracking-widest text-[#B9FC01] sm:text-5xl">
-            PROPOSTAB2B
-          </div>
+        <div className="my-5 font-mono text-6xl font-extrabold text-white sm:text-7xl">
+          {mins}:{secs}
         </div>
-
-        <ul className="mt-6 space-y-2.5 text-base font-semibold text-white">
-          <li className="flex items-center gap-2.5">
-            <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-            <span>Carta-Proposta B2B pronta (1 página com ancoragem CLT x Agência)</span>
-          </li>
-          <li className="flex items-center gap-2.5">
-            <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-            <span>Cláusulas Brasil: LGPD, limite de alterações e posse dos ativos</span>
-          </li>
-          <li className="flex items-center gap-2.5">
-            <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-            <span>Prompt Mestre para gerar propostas sob medida em 2 minutos</span>
-          </li>
-        </ul>
+        <div className="flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTimerRunning((r) => !r)}
+            className="volt-button inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-extrabold"
+          >
+            {timerRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            {timerRunning ? "Pausar" : "Iniciar"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setTimerRunning(false);
+              setSecondsLeft(5 * 60);
+            }}
+            title="Resetar 05:00"
+            className="rounded-full border border-white/15 bg-white/[0.06] p-2.5 text-zinc-200 hover:bg-white/10"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
-      <div className="flex flex-col items-center justify-center rounded-3xl border border-[#B9FC01]/45 bg-[#12151C] p-6 text-center lg:col-span-4">
-        <OfferQrCode
-          url="https://criativoos.com.br/entregaveis-workshop"
-          label="Baixar Kit Surpresa"
-          highlighted
-        />
-        <div className="mt-4 font-mono text-xs font-extrabold text-[#B9FC01]">
-          criativoos.com.br/entregaveis-workshop
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        {[
+          { icon: Cpu, title: "Operador de PC", sub: "Pastas e planilhas locais" },
+          { icon: Globe, title: "Navegador Seguro", sub: "Pausa antes de senhas" },
+          { icon: Layers, title: "+253 Aplicativos", sub: "Drive, Gmail, Notion" },
+          { icon: Cloud, title: "Nuvem 24h (VPS)", sub: "Rotinas mesmo PC fechado" },
+        ].map((item) => {
+          const Icon = item.icon;
+          return (
+            <div key={item.title} className="rounded-2xl border border-white/15 bg-[#12151C] p-6">
+              <Icon className="h-6 w-6 text-[#B9FC01]" />
+              <div className="mt-4 font-display text-xl font-extrabold text-white">{item.title}</div>
+              <div className="mt-1 text-sm font-medium text-zinc-400">{item.sub}</div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
