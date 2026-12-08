@@ -118,6 +118,13 @@ const WorkshopDeliverablesPage = !IS_SALES_ONLY_BUILD
       }))
     )
   : null;
+const CharacterSheet8kPage = !IS_SALES_ONLY_BUILD
+  ? lazy(() =>
+      import("./pages/CharacterSheet8kPage").then((m) => ({
+        default: m.CharacterSheet8kPage,
+      }))
+    )
+  : null;
 
 // Rotas centrais que pertencem sempre ao dominio principal (criativoos.com.br)
 const CENTRAL_REDIRECT_ROUTES = new Set([
@@ -126,6 +133,7 @@ const CENTRAL_REDIRECT_ROUTES = new Set([
   "/suporte",
   "/suporte/admin",
   "/ficha-do-negocio",
+  "/folha-de-personagem",
   "/workshop",
   "/obrigado-workshop",
   "/entregaveis-workshop",
@@ -210,6 +218,8 @@ const AppRouter: React.FC = () => {
       page = <SupportAdminPage />;
     } else if (pathname === "/ficha-do-negocio" && FichaDoNegocioPage) {
       page = <FichaDoNegocioPage onNavigate={handleNavigate} />;
+    } else if (pathname === "/folha-de-personagem" && CharacterSheet8kPage) {
+      page = <CharacterSheet8kPage />;
     } else if (pathname === "/workshop" && WorkshopPage) {
       page = <WorkshopPage />;
     } else if (pathname === "/obrigado-workshop" && WorkshopThankYouPage) {

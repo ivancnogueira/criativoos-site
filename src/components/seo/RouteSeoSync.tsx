@@ -85,6 +85,14 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
       "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     canonicalPath: "/ficha-do-negocio",
   },
+  "/folha-de-personagem": {
+    title: "CriativoOS | Compositor de Folha de Personagem 8K Master Sheet",
+    description:
+      "Crie gratis sua Folha de Personagem 8K (7680x4320px) em WebP com 7 enquadramentos, prompts tecnicos, calibre biometrico 1:1 e comparador de nitidez.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/folha-de-personagem",
+  },
   "/workshop": {
     title: "CriativoOS | Workshop Ao Vivo Sua Equipe & Agencia de IA",
     description:

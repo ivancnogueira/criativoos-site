@@ -193,6 +193,7 @@ async function run() {
       "/",
       "/changelog",
       "/ficha-do-negocio",
+      "/folha-de-personagem",
       "/workshop",
       "/obrigado-workshop",
       "/entregaveis-workshop",
@@ -216,6 +217,7 @@ async function run() {
         route === "/" ||
         route === "/changelog" ||
         route === "/ficha-do-negocio" ||
+        route === "/folha-de-personagem" ||
         route === "/workshop"
       ) {
         assert.ok(!xRobots, `Rota pública ${route} não deve possuir X-Robots-Tag bloqueante (${xRobots})`);
@@ -263,6 +265,30 @@ async function run() {
       headers: { "x-admin-key": process.env.SUPPORT_ADMIN_KEY || "criativoos2026" },
     });
     assert.equal(delRes.status, 200, "Limpeza do ticket de teste deve retornar 200");
+
+    // Validar validacao e captura de leads da Folha de Personagem 8K
+    const badLeadRes = await fetch(`${base}/api/leads/folha-personagem`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-test-lead": "1" },
+      body: JSON.stringify({ name: "A", email: "invalido", whatsapp: "123" }),
+    });
+    assert.equal(badLeadRes.status, 400, "POST /api/leads/folha-personagem invalido deve retornar 400");
+
+    const okLeadRes = await fetch(`${base}/api/leads/folha-personagem`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-test-lead": "1" },
+      body: JSON.stringify({
+        name: "Lead Teste Folha",
+        email: "lead.teste@exemplo.invalid",
+        whatsapp: "(11) 90000-0000",
+        asset_label: "PERSONAGEM TESTE 8K",
+        lang: "pt",
+        slots_loaded: 7,
+      }),
+    });
+    assert.equal(okLeadRes.status, 201, "POST /api/leads/folha-personagem valido deve retornar 201");
+    const okLeadJson = await okLeadRes.json();
+    assert.equal(okLeadJson.ok, true);
 
     for (const [seoPath, expectedCt] of [
       ["/robots.txt", "text/plain"],

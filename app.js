@@ -56,6 +56,25 @@ function writeTicketsFile(ticketsFilePath, tickets) {
   fs.writeFileSync(ticketsFilePath, JSON.stringify(tickets, null, 2), "utf8");
 }
 
+function readLeadsFallbackFile(leadsFilePath) {
+  try {
+    if (!fs.existsSync(leadsFilePath)) return [];
+    const raw = fs.readFileSync(leadsFilePath, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLeadsFallbackFile(leadsFilePath, leads) {
+  const dir = path.dirname(leadsFilePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  fs.writeFileSync(leadsFilePath, JSON.stringify(leads, null, 2), "utf8");
+}
+
 async function notifySupportTeam(ticket) {
   const supportEmail = process.env.SUPPORT_EMAIL || "suporte@criativoos.com.br";
   const subject = `[Ticket ${ticket.protocol}] ${ticket.category} - ${ticket.plan} (${ticket.os})`;
@@ -118,6 +137,8 @@ export function createSiteApp(options = {}) {
   const DIST_DIR = options.distDir || path.join(__dirname, "dist");
   const TICKETS_FILE =
     options.ticketsFile || path.join(__dirname, "data", "support-tickets.json");
+  const LEADS_FALLBACK_FILE =
+    options.leadsFallbackFile || path.join(__dirname, "data", "leads-fallback.json");
   const ADMIN_KEY = process.env.SUPPORT_ADMIN_KEY || "criativoos2026";
   const app = express();
 
@@ -247,6 +268,87 @@ export function createSiteApp(options = {}) {
     const next = tickets.filter((t) => t.id !== req.params.id);
     writeTicketsFile(TICKETS_FILE, next);
     return res.status(200).json({ ok: true });
+  });
+
+  // Captura de Leads da Folha de Personagem 8K -> encaminha ao criativoos-painel via webhook
+  app.post("/api/leads/folha-personagem", async (req, res) => {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const name = String(body.name || "").trim().slice(0, 140);
+    const email = String(body.email || "").trim().slice(0, 180);
+    const whatsapp = String(body.whatsapp || "").trim().slice(0, 40);
+    const whatsappDigits = whatsapp.replace(/\D/g, "");
+
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || whatsappDigits.length < 10) {
+      return res.status(400).json({
+        error: "validation_error",
+        message: "Informe nome completo, e-mail válido e WhatsApp com DDD.",
+      });
+    }
+
+    const payload = {
+      name,
+      email,
+      whatsapp,
+      source_tag: "folha-de-personagem-8k",
+      page_path: String(body.page_path || "/folha-de-personagem").trim().slice(0, 200),
+      asset_label: body.asset_label ? String(body.asset_label).trim().slice(0, 200) : null,
+      utm_source: body.utm_source ? String(body.utm_source).trim().slice(0, 120) : null,
+      utm_medium: body.utm_medium ? String(body.utm_medium).trim().slice(0, 120) : null,
+      utm_campaign: body.utm_campaign ? String(body.utm_campaign).trim().slice(0, 120) : null,
+      metadata: {
+        lang: String(body.lang || "pt").slice(0, 16),
+        slots_loaded: Number.isFinite(Number(body.slots_loaded)) ? Number(body.slots_loaded) : 0,
+        captured_at: new Date().toISOString(),
+      },
+    };
+
+    const isTestLead =
+      req.headers["x-test-lead"] === "1" ||
+      process.env.CRIATIVOOS_DISABLE_EXTERNAL_NOTIFY === "1";
+    const webhookUrl = String(process.env.FOLHA_PERSONAGEM_WEBHOOK_URL || "").trim();
+    const webhookToken = String(process.env.FOLHA_PERSONAGEM_WEBHOOK_TOKEN || "").trim();
+
+    let forwarded = false;
+    let backedUp = false;
+
+    if (webhookUrl && !isTestLead) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4000);
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (webhookToken) {
+          headers["x-webhook-token"] = webhookToken;
+        }
+        const whRes = await fetch(webhookUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        forwarded = whRes.ok;
+      } catch {
+        forwarded = false;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    if (!forwarded && !isTestLead) {
+      const existing = readLeadsFallbackFile(LEADS_FALLBACK_FILE);
+      existing.unshift({
+        id: `lead_fb_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        ...payload,
+        createdAt: new Date().toISOString(),
+      });
+      writeLeadsFallbackFile(LEADS_FALLBACK_FILE, existing.slice(0, 2000));
+      backedUp = true;
+    }
+
+    return res.status(201).json({
+      ok: true,
+      forwarded,
+      backedUp,
+    });
   });
 
   if (fs.existsSync(DIST_DIR)) {
