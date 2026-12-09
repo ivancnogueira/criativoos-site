@@ -45,6 +45,31 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.2.11",
+    anchor: "v1-2-11",
+    date: "2026-12-09",
+    summary:
+      "Correcao definitiva da finalizacao do Onboarding e das operacoes proxiadas em novos servidores locais/remotos (eliminando bloqueio HTTP 403 por vazamento do cabecalho Origin), persistencia da chave mestra do Cofre em servidores filhos e feedback visual de erro na etapa final.",
+    groups: [
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Onboarding Mais Resiliente:** a etapa final agora exibe eventuais erros na interface (sem falhar em silencio) e isola as chamadas pos-conclusao para liberar a entrada no Estudio imediatamente.",
+          "**Protecao de Chaves de Servidores no Cofre:** identificadores internos server_token_* e server_vault_key_* agora sao exibidos em modo somente leitura.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Finalizacao de Novos Servidores Locais e Remotos (HTTP 403):** o proxy multi-servidor agora remove os cabecalhos Origin, Referer e Sec-Fetch-* ja validados pelo servidor principal antes de encaminhar chamadas PUT/POST/DELETE ao servidor filho ou VPS.",
+          "**Cofre Estavel em Servidores Filhos:** a chave mestra server_vault_key_<id> dos servidores locais passou a ser persistida no Cofre do servidor principal, evitando que segredos fiquem ilegiveis apos reiniciar.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.10",
     anchor: "v1-2-10",
     date: "2026-12-05",

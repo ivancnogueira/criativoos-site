@@ -25,25 +25,25 @@ export interface PlanOfferSpec {
 
 export const CRIATIVOOS_RELEASE = {
   githubRepo: "ivancnogueira/criativo-studio",
-  version: "v1.2.10",
-  releasePageUrl: "https://github.com/ivancnogueira/criativo-studio/releases/tag/v1.2.10",
-  windowsFilename: "CriativoOS-Setup-1.2.10.exe",
+  version: "v1.2.11",
+  releasePageUrl: "https://github.com/ivancnogueira/criativo-studio/releases/tag/v1.2.11",
+  windowsFilename: "CriativoOS-Setup-1.2.11.exe",
   windowsUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.10/CriativoOS-Setup-1.2.10.exe",
-  macDmgFilename: "CriativoOS-1.2.10-universal.dmg",
+    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-Setup-1.2.11.exe",
+  macDmgFilename: "CriativoOS-1.2.11-universal.dmg",
   macDmgUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.10/CriativoOS-1.2.10-universal.dmg",
-  macZipFilename: "CriativoOS-1.2.10-universal.zip",
+    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-universal.dmg",
+  macZipFilename: "CriativoOS-1.2.11-universal.zip",
   macZipUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.10/CriativoOS-1.2.10-universal.zip",
-  linuxAppImageFilename: "CriativoOS-1.2.10-x86_64.AppImage",
+    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-universal.zip",
+  linuxAppImageFilename: "CriativoOS-1.2.11-x86_64.AppImage",
   linuxAppImageUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.10/CriativoOS-1.2.10-x86_64.AppImage",
-  linuxTarGzFilename: "CriativoOS-1.2.10-x86_64.tar.gz",
+    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-x86_64.AppImage",
+  linuxTarGzFilename: "CriativoOS-1.2.11-x86_64.tar.gz",
   linuxTarGzUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.10/CriativoOS-1.2.10-x86_64.tar.gz",
+    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-x86_64.tar.gz",
   checksumsUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.10/SHA256SUMS.txt",
+    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/SHA256SUMS.txt",
 } as const;
 
 export const SITE_URLS = {
