@@ -49,14 +49,14 @@ export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
     anchor: "v1-3-0",
     date: "2026-12-16",
     summary:
-      "Marco completo v1.3.0: Hospedagem Instantanea Meta (Cloudflare R2 + Cloudinary), Social Selling Pro v2 com motor de follow-ups inteligentes bia-360, busca multi-provedor, CRM Multi-Kanban, Pool multi-numero WhatsApp/Instagram, Inbox 6 abas, retomada de turnos no Chat e distribuicao protegida em Cloudflare R2.",
+      "Marco completo v1.3.0: Hospedagem Instantanea Meta (Cloudflare R2 + Cloudinary), Social Selling Pro v2 com motor de follow-ups inteligentes, busca multi-provedor, CRM Multi-Kanban, Pool multi-numero WhatsApp/Instagram, Inbox 6 abas, retomada de turnos no Chat e distribuicao protegida em Cloudflare R2.",
     groups: [
       {
         type: "added",
         heading: "Novidades",
         items: [
           "**Ponte Meta Instantanea (Cloudflare R2 e Cloudinary):** drivers zero-deps no Cofre AES-256-GCM para publicar carrosseis e feeds em menos de 2 segundos com failover automatico e gestao de ciclo de vida.",
-          "**Social Selling Pro v2 e Motor bia-360:** especialistas SDR e Closer, Playbook com 5 presets, CRM Multi-Kanban, busca multi-provedor com rodizio, Pool multi-conta com Sticky Sender, Inbox 3 colunas / 6 abas com gravacao de audio inline, etiquetas aplicadas por IA e Follow-ups inteligentes.",
+          "**Social Selling Pro v2 e Follow-ups Inteligentes:** especialistas SDR e Closer, Playbook com 5 presets, CRM Multi-Kanban, busca multi-provedor com rodizio, Pool multi-conta com Sticky Sender, Inbox 3 colunas / 6 abas com gravacao de audio inline, etiquetas aplicadas por IA e varredura continua de retomada.",
           "**Chat Resiliente e Acesso Antecipado:** botao Continuar trabalhando com auto-continuacao controlada (1x), colapso de conversas longas com contagem de nao-lidas em sub-threads e canal opt-in Acesso Antecipado (Beta).",
         ],
       },
@@ -72,7 +72,7 @@ export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
         type: "fixed",
         heading: "Correções",
         items: [
-          "**Consistencia Comercial e Anti-Ban:** eliminada dupla inscricao entre Piloto Automatico Outbound e cadencia legada, corrigido outbound_ai no whatsapp_1to1, dedup de imagens no self_chat do WhatsApp e fallback global no motor bia-360.",
+          "**Consistencia Comercial e Anti-Ban:** eliminada dupla inscricao entre Piloto Automatico Outbound e cadencia legada, corrigido outbound_ai no whatsapp_1to1, dedup de imagens no self_chat do WhatsApp e fallback global no motor de follow-ups inteligentes.",
         ],
       },
       {
@@ -421,13 +421,13 @@ export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
     anchor: "v1-2-0",
     date: "2026-11-30",
     summary:
-      "Lançamento oficial dos Fluxos Instagram Pro (fora do BETA): Central 'Minhas Automações' estilo ManyChat com Pastas, Lixeira, 5 Templates em 1 clique e miniaturas reais dos Posts/Reels da Meta API; Construtor Híbrido Split-Screen com Mockup Interativo de iPhone ao vivo e Canvas Visual em Grafo sem perda de dados; novos gatilhos para Stories, Palavra-chave na DM e Resposta Padrão com cooldown; Follow-Gate, coleta CRM, moderação automática de spam, tracking seguro de CTR (Zero-IP), entregáveis PDF A4 via GitHub Pages Whitelist, paginação real de logs e Relay SSE escalável em tempo real.",
+      "Lançamento oficial dos Fluxos Instagram Pro (fora do BETA): Central 'Minhas Automações' com Pastas, Lixeira, 5 Templates em 1 clique e miniaturas reais dos Posts/Reels da Meta API; Construtor Híbrido Split-Screen com Mockup Interativo de iPhone ao vivo e Canvas Visual em Grafo sem perda de dados; novos gatilhos para Stories, Palavra-chave na DM e Resposta Padrão com cooldown; Follow-Gate, coleta CRM, moderação automática de spam, tracking seguro de CTR (Zero-IP), entregáveis PDF A4 via GitHub Pages Whitelist, paginação real de logs e Relay SSE escalável em tempo real.",
     groups: [
       {
         type: "added",
         heading: "Novidades",
         items: [
-          "**Central 'Minhas Automações' estilo ManyChat (fora do BETA):** interface full-width em Dual-Theme Claro e Escuro com busca, filtros por gatilho e estado (`LIVE`/`PAUSADA`/`RASCUNHO`), alternância Lista/Grade, Pastas, Lixeira com restauração/purga, duplicação, métricas reais (Execuções, Abertura 24h e CTR) e 5 templates prontos em 1 clique.",
+          "**Central 'Minhas Automações' completa (fora do BETA):** interface full-width em Dual-Theme Claro e Escuro com busca, filtros por gatilho e estado (`LIVE`/`PAUSADA`/`RASCUNHO`), alternância Lista/Grade, Pastas, Lixeira com restauração/purga, duplicação, métricas reais (Execuções, Abertura 24h e CTR) e 5 templates prontos em 1 clique.",
           "**Catálogo real de Posts e Reels da Meta API:** carregamento direto de publicações, Reels, legendas, miniaturas e avatar do perfil (compatível com Instagram Login e Facebook Page) via proxy seguro anti-CORS/anti-SSRF e painel de Saúde Meta com botão **Sincronizar Comentários Agora**.",
           "**Construtor Guiado Split-Screen + Preview de iPhone ao vivo:** editor dedicado com seletor visual de publicações, chips de palavras-chave, respostas públicas rotativas, Follow-Gate (*Seguir antes de receber o link*), captura de e-mail/WhatsApp no CRM, modal **Adicionar um link** (até 3 botões) e mockup interativo de iPhone alternando `Publicação`, `Comentários` e `DM`.",
           "**Construtor Visual em Grafo (Canvas Híbrido Lossless):** edição em canvas com pan/zoom, arrastar nós, auto-layout **Organizar (Tidy)**, conexões por botão, inspetor completo de 9 blocos (incluindo ramificação `branch_buttons`), validador pré-ativação dos limites da Meta e botão **Simular (Dry-Run)** direto na barra superior.",

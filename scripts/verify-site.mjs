@@ -185,9 +185,24 @@ async function run() {
     assert.equal(releaseRes.status, 200, "GET /api/release/latest deve retornar 200");
     const releaseJson = await releaseRes.json();
     assert.ok(String(releaseJson.version || "").startsWith("v"), "Versão da release inválida");
-    assert.ok(String(releaseJson.windows?.url || "").endsWith(".exe"), "URL Windows .exe inválida");
-    assert.ok(String(releaseJson.macDmg?.url || "").endsWith(".dmg"), "URL macOS .dmg inválida");
-    assert.ok(String(releaseJson.linuxAppImage?.url || "").endsWith(".AppImage"), "URL Linux .AppImage inválida");
+    assert.ok(
+      String(releaseJson.windows?.filename || "").endsWith(".exe") &&
+        (String(releaseJson.windows?.url || "").endsWith(".exe") ||
+          String(releaseJson.windows?.url || "").includes("/api/releases/public/windows")),
+      "URL/arquivo Windows .exe inválido",
+    );
+    assert.ok(
+      String(releaseJson.macDmg?.filename || "").endsWith(".dmg") &&
+        (String(releaseJson.macDmg?.url || "").endsWith(".dmg") ||
+          String(releaseJson.macDmg?.url || "").includes("/api/releases/public/macos")),
+      "URL/arquivo macOS .dmg inválido",
+    );
+    assert.ok(
+      String(releaseJson.linuxAppImage?.filename || "").endsWith(".AppImage") &&
+        (String(releaseJson.linuxAppImage?.url || "").endsWith(".AppImage") ||
+          String(releaseJson.linuxAppImage?.url || "").includes("/api/releases/public/linux")),
+      "URL/arquivo Linux .AppImage inválido",
+    );
 
     for (const route of [
       "/",
