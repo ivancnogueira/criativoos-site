@@ -47,6 +47,11 @@ export const SabadoPraticoSilvanaThankYouPage: React.FC = () => {
   const variant = useSiteVariant();
   const [release, setRelease] = useState<DynamicReleaseState>(INITIAL_RELEASE);
 
+  const isSilvanaBrand = variant.id === "silvana" || variant.id === "official";
+  const partnerLabel = isSilvanaBrand
+    ? "Silvana Rosa"
+    : variant.coBranding.label || "Partner Oficial";
+
   const fichaHref = variant.salesPageOnly
     ? `${variant.officialBaseUrl.replace(/\/+$/, "")}/ficha-do-negocio`
     : SILVANA_EVENT_LINKS.fichaUrl;
@@ -96,7 +101,7 @@ export const SabadoPraticoSilvanaThankYouPage: React.FC = () => {
             />
           </div>
           <span className="rounded-full border border-[#31cf76]/40 bg-[#31cf76]/15 px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-[#31cf76]">
-            Vaga Confirmada · Silvana Rosa + CriativoOS
+            Vaga Confirmada · {partnerLabel} + CriativoOS
           </span>
         </div>
       </header>

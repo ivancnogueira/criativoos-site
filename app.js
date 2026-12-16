@@ -27,6 +27,8 @@ const PRIVATE_NOINDEX_PATHS = new Set([
   "/obrigado-workshop",
   "/obrigado-sabado-pratico",
   "/obrigado-sabado-silvana",
+  "/obrigado-agencia-2k",
+  "/obrigado-minha-agencia-ia",
   "/entregaveis-workshop",
   "/suporte",
   "/suporte/admin",

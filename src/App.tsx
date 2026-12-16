@@ -125,22 +125,26 @@ const CharacterSheet8kPage = !IS_SALES_ONLY_BUILD
       }))
     )
   : null;
-const SabadoPraticoSilvanaPage =
-  BUILD_VARIANT === "official" || BUILD_VARIANT === "silvana" || import.meta.env.DEV
-    ? lazy(() =>
-        import("./pages/SabadoPraticoSilvanaPage").then((m) => ({
-          default: m.SabadoPraticoSilvanaPage,
-        }))
-      )
-    : null;
-const SabadoPraticoSilvanaThankYouPage =
-  BUILD_VARIANT === "official" || BUILD_VARIANT === "silvana" || import.meta.env.DEV
-    ? lazy(() =>
-        import("./pages/SabadoPraticoSilvanaThankYouPage").then((m) => ({
-          default: m.SabadoPraticoSilvanaThankYouPage,
-        }))
-      )
-    : null;
+const SabadoPraticoSilvanaPage = lazy(() =>
+  import("./pages/SabadoPraticoSilvanaPage").then((m) => ({
+    default: m.SabadoPraticoSilvanaPage,
+  }))
+);
+const SabadoPraticoSilvanaThankYouPage = lazy(() =>
+  import("./pages/SabadoPraticoSilvanaThankYouPage").then((m) => ({
+    default: m.SabadoPraticoSilvanaThankYouPage,
+  }))
+);
+const Agencia2kPage = lazy(() =>
+  import("./pages/Agencia2kPage").then((m) => ({
+    default: m.Agencia2kPage,
+  }))
+);
+const Agencia2kThankYouPage = lazy(() =>
+  import("./pages/Agencia2kThankYouPage").then((m) => ({
+    default: m.Agencia2kThankYouPage,
+  }))
+);
 
 // Rotas centrais que pertencem sempre ao dominio principal (criativoos.com.br)
 const CENTRAL_REDIRECT_ROUTES = new Set([
@@ -217,16 +221,29 @@ const AppRouter: React.FC = () => {
   const isSilvanaEventThankYou =
     pathname === "/obrigado-sabado-pratico" ||
     pathname === "/obrigado-sabado-silvana";
+  const isAgencia2kPage =
+    pathname === "/agencia-2k" || pathname === "/minha-agencia-ia";
+  const isAgencia2kThankYou =
+    pathname === "/obrigado-agencia-2k" ||
+    pathname === "/obrigado-minha-agencia-ia";
 
-  if (variant.id === "official" || variant.id === "silvana") {
-    if (isSilvanaEventPage && SabadoPraticoSilvanaPage) {
-      page = <SabadoPraticoSilvanaPage />;
-    } else if (isSilvanaEventThankYou && SabadoPraticoSilvanaThankYouPage) {
-      page = <SabadoPraticoSilvanaThankYouPage />;
-    }
+  if (isSilvanaEventPage) {
+    page = <SabadoPraticoSilvanaPage />;
+  } else if (isSilvanaEventThankYou) {
+    page = <SabadoPraticoSilvanaThankYouPage />;
+  } else if (isAgencia2kPage) {
+    page = <Agencia2kPage />;
+  } else if (isAgencia2kThankYou) {
+    page = <Agencia2kThankYouPage />;
   }
 
-  if (!variant.salesPageOnly && !isSilvanaEventPage && !isSilvanaEventThankYou) {
+  if (
+    !variant.salesPageOnly &&
+    !isSilvanaEventPage &&
+    !isSilvanaEventThankYou &&
+    !isAgencia2kPage &&
+    !isAgencia2kThankYou
+  ) {
     if (pathname === "/apresentacao-migracao" && PresentationMigrationPage) {
       page = <PresentationMigrationPage />;
     } else if (
@@ -264,7 +281,11 @@ const AppRouter: React.FC = () => {
   }
 
   const seoPathname =
-    variant.salesPageOnly && !isSilvanaEventPage && !isSilvanaEventThankYou
+    variant.salesPageOnly &&
+    !isSilvanaEventPage &&
+    !isSilvanaEventThankYou &&
+    !isAgencia2kPage &&
+    !isAgencia2kThankYou
       ? "/"
       : pathname;
 

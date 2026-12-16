@@ -153,6 +153,34 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: "noindex, nofollow",
     canonicalPath: "/obrigado-sabado-silvana",
   },
+  "/agencia-2k": {
+    title: "Minha Agencia de Social Media com IA | Plano 2K - CriativoOS",
+    description:
+      "Monte sua Agencia de Social Media com IA em 1 Sabado com CRM Completo, Equipe de Prospeccao IA, Dossie PDF e 15 Criativos para estruturar seus primeiros 4 clientes de R$ 500/mes.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/agencia-2k",
+  },
+  "/minha-agencia-ia": {
+    title: "Minha Agencia de Social Media com IA | Plano 2K - CriativoOS",
+    description:
+      "Monte sua Agencia de Social Media com IA em 1 Sabado com CRM Completo, Equipe de Prospeccao IA, Dossie PDF e 15 Criativos para estruturar seus primeiros 4 clientes de R$ 500/mes.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/minha-agencia-ia",
+  },
+  "/obrigado-agencia-2k": {
+    title: "Inscricao Confirmada | Minha Agencia de Social Media com IA (Plano 2K)",
+    description: "Acesse o Grupo VIP, conheca a Ficha Estrategica PDF e baixe o CriativoOS para a Pre-Live de Sexta.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/obrigado-agencia-2k",
+  },
+  "/obrigado-minha-agencia-ia": {
+    title: "Inscricao Confirmada | Minha Agencia de Social Media com IA (Plano 2K)",
+    description: "Acesse o Grupo VIP, conheca a Ficha Estrategica PDF e baixe o CriativoOS para a Pre-Live de Sexta.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/obrigado-minha-agencia-ia",
+  },
 };
 
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {
@@ -192,23 +220,45 @@ export const RouteSeoSync: React.FC<{ pathname: string }> = ({ pathname }) => {
   useEffect(() => {
     if (variant.salesPageOnly) {
       const baseDomain = (variant.seo.canonicalDomain || variant.officialBaseUrl).replace(/\/+$/, "");
-      const isSilvanaEventRoute =
+      const isPartnerEventRoute =
         pathname === "/sabado-pratico" ||
         pathname === "/sabado-silvana" ||
         pathname === "/obrigado-sabado-pratico" ||
-        pathname === "/obrigado-sabado-silvana";
-      const eventMeta = isSilvanaEventRoute ? ROUTE_SEO_MAP[pathname] : undefined;
+        pathname === "/obrigado-sabado-silvana" ||
+        pathname === "/agencia-2k" ||
+        pathname === "/minha-agencia-ia" ||
+        pathname === "/obrigado-agencia-2k" ||
+        pathname === "/obrigado-minha-agencia-ia";
+      const eventMeta = isPartnerEventRoute ? ROUTE_SEO_MAP[pathname] : undefined;
 
       const canonicalUrl = eventMeta ? `${baseDomain}${pathname}` : `${baseDomain}/`;
       const ogImageUrl = toAbsoluteUrl(baseDomain, variant.seo.ogImage);
-      const resolvedTitle = eventMeta ? eventMeta.title : variant.seo.title;
+      const partnerName =
+        variant.coBranding.enabled && variant.coBranding.label
+          ? variant.coBranding.label
+          : variant.name;
+
+      let resolvedTitle = eventMeta ? eventMeta.title : variant.seo.title;
+      if (eventMeta && variant.coBranding.enabled && variant.coBranding.label) {
+        if (resolvedTitle.includes("Silvana Rosa") && variant.id !== "silvana") {
+          resolvedTitle = resolvedTitle.replace("Silvana Rosa", partnerName);
+        } else if (
+          pathname === "/agencia-2k" ||
+          pathname === "/minha-agencia-ia" ||
+          pathname === "/obrigado-agencia-2k" ||
+          pathname === "/obrigado-minha-agencia-ia"
+        ) {
+          resolvedTitle = `${eventMeta.title} | ${partnerName}`;
+        }
+      }
+
       const resolvedDescription = eventMeta ? eventMeta.description : variant.seo.description;
-      const resolvedOgTitle = eventMeta ? eventMeta.title : variant.seo.ogTitle;
+      const resolvedOgTitle = eventMeta ? resolvedTitle : variant.seo.ogTitle;
       const resolvedOgDescription = eventMeta
         ? eventMeta.description
         : variant.seo.ogDescription;
       const resolvedRobots =
-        pathname === "/obrigado-sabado-pratico" || pathname === "/obrigado-sabado-silvana"
+        pathname.startsWith("/obrigado-")
           ? "noindex, nofollow"
           : variant.seo.robots;
 

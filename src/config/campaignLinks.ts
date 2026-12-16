@@ -54,6 +54,10 @@ export const SITE_URLS = {
   sabadoSilvana: "/sabado-silvana",
   sabadoPraticoThankYou: "/obrigado-sabado-pratico",
   sabadoSilvanaThankYou: "/obrigado-sabado-silvana",
+  agencia2k: "/agencia-2k",
+  minhaAgenciaIa: "/minha-agencia-ia",
+  agencia2kThankYou: "/obrigado-agencia-2k",
+  minhaAgenciaIaThankYou: "/obrigado-minha-agencia-ia",
   workshop: "/workshop",
   workshopThankYou: "/obrigado-workshop",
   workshopDeliverables: "/entregaveis-workshop",
@@ -86,6 +90,18 @@ export const SILVANA_EVENT_LINKS = {
     WHATSAPP_COMMUNITY_URL,
   whatsappSupportUrl:
     (env.VITE_SILVANA_EVENT_WHATSAPP_URL as string | undefined) || "",
+  fichaUrl: "/ficha-do-negocio",
+} as const;
+
+export const AGENCIA_2K_LINKS = {
+  ticketCheckoutUrl:
+    (env.VITE_AGENCIA2K_CHECKOUT_URL as string | undefined) ||
+    "#inscricao-agencia-2k",
+  groupUrl:
+    (env.VITE_AGENCIA2K_GROUP_URL as string | undefined) ||
+    WHATSAPP_COMMUNITY_URL,
+  whatsappSupportUrl:
+    (env.VITE_AGENCIA2K_WHATSAPP_URL as string | undefined) || "",
   fichaUrl: "/ficha-do-negocio",
 } as const;
 

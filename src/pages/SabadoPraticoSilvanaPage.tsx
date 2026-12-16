@@ -26,6 +26,7 @@ import { CriativoSymbol } from "../components/brand/CriativoSymbol";
 import { BorderGlow } from "../components/fx/BorderGlow";
 import { ElectricBorder } from "../components/fx/ElectricBorder";
 import { SILVANA_EVENT_LINKS, SITE_URLS } from "../config/campaignLinks";
+import { useSiteVariant } from "../context/SiteVariantContext";
 
 interface AgendaStep {
   code: string;
@@ -239,6 +240,30 @@ function formatBrl(value: number): string {
 }
 
 export const SabadoPraticoSilvanaPage: React.FC = () => {
+  const variant = useSiteVariant();
+  const isSilvanaBrand = variant.id === "silvana" || variant.id === "official";
+  const partnerLabel = isSilvanaBrand
+    ? "Silvana Rosa"
+    : variant.coBranding.label || "Partner Oficial";
+
+  const heroPartnerImg = isSilvanaBrand
+    ? "/images/partners/silvana/bio-silvana-rosa.webp"
+    : variant.media.formats.feed || "/images/hero-cyber-operator-v2.png";
+
+  const deliverableCardsResolved = DELIVERABLE_CARDS.map((card, idx) => {
+    if (isSilvanaBrand) return card;
+    const fallbacks = [
+      variant.media.formats.editorial || "/images/criativo-ia-operacao-v2-editorial.webp",
+      variant.media.formats.feed || "/images/criativo-ia-operacao-v1-dark.webp",
+      variant.media.formats.carrossel || "/images/01.webp",
+      variant.media.formats.stories || "/images/criativo-ia-stories.webp",
+    ];
+    return {
+      ...card,
+      image: fallbacks[idx] || "/images/01.webp",
+    };
+  });
+
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeHeroStep, setActiveHeroStep] = useState(0);
   const [openAgendaIdx, setOpenAgendaIdx] = useState<number | null>(0);
@@ -299,7 +324,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
 
       {/* Top Banner de Urgência */}
       <div className="border-b border-[#b9fc01]/25 bg-[#0d0f17] px-4 py-2.5 text-center font-mono text-[11px] font-bold text-[#b9fc01] sm:text-xs">
-        SÁBADO PRÁTICO AO VIVO · SILVANA ROSA + CRIATIVOOS · SEXTA 19H30 (SETUP) + SÁBADO 09H ÀS 13H · INGRESSO SIMBÓLICO R$ 9,90
+        SÁBADO PRÁTICO AO VIVO · {partnerLabel.toUpperCase()} + CRIATIVOOS · SEXTA 19H30 (SETUP) + SÁBADO 09H ÀS 13H · INGRESSO SIMBÓLICO R$ 9,90
       </div>
 
       {/* Header Sticky Enxuto */}
@@ -312,7 +337,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
               className="h-6 w-auto sm:h-7"
             />
             <span className="hidden rounded-full border border-[#b9fc01]/35 bg-[#b9fc01]/10 px-3 py-0.5 font-mono text-[11px] font-bold uppercase text-[#b9fc01] sm:inline-flex">
-              by Silvana Rosa
+              by {partnerLabel}
             </span>
           </a>
 
@@ -345,7 +370,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
                 <CriativoSymbol size={15} color="#B9FC01" />
                 <span className="text-[#b9fc01]">Sábado Prático Ao Vivo</span>
                 <span className="text-zinc-500">·</span>
-                <span>Silvana Rosa + CriativoOS</span>
+                <span>{partnerLabel} + CriativoOS</span>
               </div>
 
               <h1 className="mt-6 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
@@ -398,8 +423,8 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
               >
                 <div className="flex items-center gap-4 border-b border-white/10 pb-4">
                   <img
-                    src="/images/partners/silvana/bio-silvana-rosa.webp"
-                    alt="Silvana Rosa conduzir o Sábado Prático CriativoOS"
+                    src={heroPartnerImg}
+                    alt={`${partnerLabel} conduz o Sábado Prático CriativoOS`}
                     className="h-16 w-16 shrink-0 rounded-2xl border border-[#b9fc01]/40 object-cover object-top"
                   />
                   <div className="min-w-0">
@@ -407,7 +432,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
                       Trial 96h 100% Liberado
                     </div>
                     <h2 className="mt-1.5 truncate font-display text-lg font-extrabold text-white">
-                      Com Silvana Rosa e Ivan
+                      Com {partnerLabel} e Ivan
                     </h2>
                     <p className="font-mono text-[11px] text-zinc-400">
                       Sexta 19h30 (Setup) + Sábado 09h às 13h
@@ -637,7 +662,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {DELIVERABLE_CARDS.map((card) => (
+            {deliverableCardsResolved.map((card) => (
               <div
                 key={card.num}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#07080c] transition hover:border-[#b9fc01]/45"
@@ -1058,7 +1083,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
         </div>
       </section>
 
-      {/* SEÇÃO 06: QUEM CONDUZ (SILVANA ROSA + IVAN / CRIATIVOOS) */}
+      {/* SEÇÃO 06: QUEM CONDUZ (ESPECÍFICA SILVANA OU DINÂMICA POR PARTNER) */}
       <section className="border-b border-white/10 bg-[#0d0f17] px-5 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <BorderGlow
@@ -1067,71 +1092,117 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
             borderRadius={28}
             innerClassName="!p-6 sm:!p-10"
           >
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-5">
-                <div className="relative mx-auto max-w-[380px] overflow-hidden rounded-3xl border border-[#b9fc01]/35 bg-[#07080c] p-2">
-                  <img
-                    src="/images/partners/silvana/bio-silvana-rosa.webp"
-                    alt="Silvana Rosa, Partner Oficial CriativoOS"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
-                  />
-                  <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#07080c]/92 px-3.5 py-2.5 backdrop-blur-md">
-                    <div>
-                      <div className="font-display text-sm font-extrabold text-white">
-                        Silvana Rosa
+            {isSilvanaBrand ? (
+              <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-5">
+                  <div className="relative mx-auto max-w-[380px] overflow-hidden rounded-3xl border border-[#b9fc01]/35 bg-[#07080c] p-2">
+                    <img
+                      src="/images/partners/silvana/bio-silvana-rosa.webp"
+                      alt="Silvana Rosa, Partner Oficial CriativoOS"
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+                    />
+                    <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#07080c]/92 px-3.5 py-2.5 backdrop-blur-md">
+                      <div>
+                        <div className="font-display text-sm font-extrabold text-white">
+                          Silvana Rosa
+                        </div>
+                        <div className="font-mono text-[10px] font-bold uppercase text-[#b9fc01]">
+                          Partner Oficial CriativoOS
+                        </div>
                       </div>
-                      <div className="font-mono text-[10px] font-bold uppercase text-[#b9fc01]">
-                        Partner Oficial CriativoOS
-                      </div>
+                      <BadgeCheck className="h-5 w-5 text-[#b9fc01]" />
                     </div>
-                    <BadgeCheck className="h-5 w-5 text-[#b9fc01]" />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#b9fc01]/35 bg-[#b9fc01]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-[#b9fc01]">
+                    <Award className="h-3.5 w-3.5" />
+                    Quem conduz o Sábado Prático com você
+                  </span>
+
+                  <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">
+                    Sem palco. <span className="text-[#b9fc01]">Só operação prática.</span>
+                  </h2>
+
+                  <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                    <p>
+                      <strong className="text-white">Silvana Rosa</strong> veio da gestão de logística para o mercado digital em 2017 e já estruturou mais de{" "}
+                      <strong className="text-white">25 negócios digitais do zero</strong>, acumulando mais de R$ 10 milhões em lançamentos ao lado de especialistas e mais de 1.000 mentorados formados.
+                    </p>
+                    <p>
+                      Ao lado de <strong className="text-white">Ivan (criador do CriativoOS)</strong>, ela se uniu para tirar mulheres empreendedoras, corretoras, consultoras e mentoras do sufoco operacional: em vez de prometer teoria, os dois sentam com você na Sexta e no Sábado para instalar a máquina no seu computador.
+                    </p>
+                  </div>
+
+                  <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {SILVANA_METRICS.map((m) => {
+                      const Icon = m.icon;
+                      return (
+                        <div
+                          key={m.value}
+                          className="rounded-2xl border border-white/10 bg-[#0d0f17] p-4"
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-display text-2xl font-black text-[#b9fc01]">
+                              {m.value}
+                            </span>
+                            <Icon className="h-4 w-4 text-[#b9fc01]" />
+                          </div>
+                          <div className="mt-1.5 text-xs text-zinc-300">{m.label}</div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
-
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#b9fc01]/35 bg-[#b9fc01]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-[#b9fc01]">
-                  <Award className="h-3.5 w-3.5" />
-                  Quem conduz o Sábado Prático com você
-                </span>
-
-                <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">
-                  Sem palco. <span className="text-[#b9fc01]">Só operação prática.</span>
-                </h2>
-
-                <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
-                  <p>
-                    <strong className="text-white">Silvana Rosa</strong> veio da gestão de logística para o mercado digital em 2017 e já estruturou mais de{" "}
-                    <strong className="text-white">25 negócios digitais do zero</strong>, acumulando mais de R$ 10 milhões em lançamentos ao lado de especialistas e mais de 1.000 mentorados formados.
-                  </p>
-                  <p>
-                    Ao lado de <strong className="text-white">Ivan (criador do CriativoOS)</strong>, ela se uniu para tirar mulheres empreendedoras, corretoras, consultoras e mentoras do sufoco operacional: em vez de prometer teoria, os dois sentam com você na Sexta e no Sábado para instalar a máquina no seu computador.
-                  </p>
+            ) : (
+              <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-5">
+                  <div className="relative mx-auto max-w-[380px] overflow-hidden rounded-3xl border border-[#b9fc01]/35 bg-[#07080c] p-2">
+                    <img
+                      src={heroPartnerImg}
+                      alt={`${partnerLabel}, Partner Oficial CriativoOS`}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+                    />
+                    <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-[#07080c]/92 px-3.5 py-2.5 backdrop-blur-md">
+                      <div>
+                        <div className="font-display text-sm font-extrabold text-white">
+                          {partnerLabel}
+                        </div>
+                        <div className="font-mono text-[10px] font-bold uppercase text-[#b9fc01]">
+                          {variant.coBranding.roleLabel || "Partner Oficial CriativoOS"}
+                        </div>
+                      </div>
+                      <BadgeCheck className="h-5 w-5 text-[#b9fc01]" />
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {SILVANA_METRICS.map((m) => {
-                    const Icon = m.icon;
-                    return (
-                      <div
-                        key={m.value}
-                        className="rounded-2xl border border-white/10 bg-[#0d0f17] p-4"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-display text-2xl font-black text-[#b9fc01]">
-                            {m.value}
-                          </span>
-                          <Icon className="h-4 w-4 text-[#b9fc01]" />
-                        </div>
-                        <div className="mt-1.5 text-xs text-zinc-300">{m.label}</div>
-                      </div>
-                    );
-                  })}
+                <div className="lg:col-span-7">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#b9fc01]/35 bg-[#b9fc01]/10 px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-[#b9fc01]">
+                    <Award className="h-3.5 w-3.5" />
+                    Condução Conjunta Ao Vivo
+                  </span>
+
+                  <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">
+                    {partnerLabel} + <span className="text-[#b9fc01]">Ivan (CriativoOS)</span>
+                  </h2>
+
+                  <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-zinc-300 sm:text-base">
+                    <p>
+                      Em vez de entregar mais um curso gravado para você acumular teoria,{" "}
+                      <strong className="text-white">{partnerLabel}</strong> e{" "}
+                      <strong className="text-white">Ivan (criador do CriativoOS)</strong> conduzem você passo a passo na Sexta e no Sábado para instalar o sistema, criar seu conteúdo com rosto real, editar o 1o Reel e ligar o CRM de captação na prática.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </BorderGlow>
         </div>
       </section>
@@ -1267,7 +1338,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#b9fc01]" />
-                    <span>Manhã Prática Ao Vivo no Sábado (09h às 13h) com Silvana Rosa e Ivan</span>
+                    <span>Manhã Prática Ao Vivo no Sábado (09h às 13h) com {partnerLabel} e Ivan</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#b9fc01]" />
@@ -1365,7 +1436,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
       <section className="bg-[#0d0f17] px-5 py-16 text-center">
         <div className="mx-auto max-w-3xl">
           <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#b9fc01]">
-            Sábado Prático · Silvana Rosa + CriativoOS
+            Sábado Prático · {partnerLabel} + CriativoOS
           </div>
           <h2 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
             Na segunda-feira você quer continuar travada nas mesmas 4 tarefas ou com seu mês pronto e clientes no CRM?
@@ -1395,7 +1466,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
               alt="CriativoOS"
               className="h-5 w-auto"
             />
-            <span>· Partner Oficial Silvana Rosa</span>
+            <span>· Partner Oficial {partnerLabel}</span>
           </div>
           <div className="flex items-center gap-4">
             <a href="/" className="hover:text-[#b9fc01]">
