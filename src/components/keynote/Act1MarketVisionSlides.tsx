@@ -25,13 +25,13 @@ export const Act1MarketVisionSlides: React.FC<Props> = ({ slideId, edition }) =>
               </h3>
               <ul className="mt-2.5 space-y-1.5 text-sm leading-snug text-slate-200 sm:text-base">
                 <li>• Abre pastas e planilhas</li>
-                <li>• Conecta +253 aplicativos</li>
+                <li>• Conecta +266 aplicativos</li>
                 <li>• Roda 24h na nuvem</li>
               </ul>
             </div>
 
             <div className="rounded-3xl border border-[#B9FC01]/35 bg-[#131810]/90 p-5 backdrop-blur-xl">
-              <div className="font-mono text-xs font-bold text-[#B9FC01]">02 · EQUIPE 15 IA</div>
+              <div className="font-mono text-xs font-bold text-[#B9FC01]">02 · EQUIPE 18 IA</div>
               <h3 className="mt-2 font-display text-lg font-extrabold text-white sm:text-xl">
                 Seu Rosto Real
               </h3>
@@ -126,11 +126,11 @@ export const Act1MarketVisionSlides: React.FC<Props> = ({ slideId, edition }) =>
               </li>
               <li className="flex items-start gap-3">
                 <Check className="mt-1 h-5 w-5 shrink-0 text-[#B9FC01]" />
-                <span>Opera pastas, planilhas, navegador e +253 apps do trabalho.</span>
+                <span>Opera pastas, planilhas, navegador e +266 apps do trabalho.</span>
               </li>
               <li className="flex items-start gap-3">
                 <Check className="mt-1 h-5 w-5 shrink-0 text-[#B9FC01]" />
-                <span>15 Criativos usam suas fotos reais e mandam tudo no WhatsApp.</span>
+                <span>18 Criativos usam suas fotos reais e vendem no Direct e WhatsApp.</span>
               </li>
             </ul>
           </div>
@@ -181,11 +181,11 @@ export const Act1MarketVisionSlides: React.FC<Props> = ({ slideId, edition }) =>
               </li>
               <li className="flex items-center gap-2">
                 <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-                Operador de PC + Navegador + 253 Apps
+                Operador de PC + Navegador + 266 Apps
               </li>
               <li className="flex items-center gap-2">
                 <Check className="h-5 w-5 shrink-0 text-[#B9FC01]" />
-                15 Criativos + Estúdio Reels + WhatsApp
+                18 Criativos + Social Selling + Reels + WhatsApp
               </li>
             </ul>
           </div>
@@ -228,16 +228,16 @@ export const Act1MarketVisionSlides: React.FC<Props> = ({ slideId, edition }) =>
           {
             icon: Layers,
             tag: "PRODUÇÃO VISUAL",
-            t: "15 Criativos + Reels",
+            t: "18 Criativos + Reels",
             bullets: [
               "Preserva seu rosto real, logo e cores da marca",
-              "Gera carrosséis, feed, stories, anúncios e vídeos",
+              "Gera posts, carrosséis, cenas IA, Reels e vendas no Direct",
             ],
           },
           {
             icon: Smartphone,
             tag: "AUTOMAÇÃO 24H",
-            t: "+253 Apps & WhatsApp",
+            t: "+266 Apps & WhatsApp",
             bullets: [
               "Conecta Drive, Notion, Gmail e roda na nuvem 24h",
               "Você pede por áudio e aprova respondendo 1",

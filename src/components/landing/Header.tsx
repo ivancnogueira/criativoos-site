@@ -32,7 +32,7 @@ export const Header: React.FC = () => {
             Como Funciona
           </a>
           <a href="#equipe" className="transition hover:text-[#B9FC01]">
-            Os 15 Criativos
+            Os 18 Criativos
           </a>
           <a href="#planos" className="transition hover:text-[#B9FC01]">
             Planos

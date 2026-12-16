@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { LiveCriativoMascot } from "../mascots/LiveCriativoMascot";
-import { CRIATIVOS_15_ROSTER, type MascotShape } from "../../data/criativosRoster";
+import { CRIATIVOS_18_ROSTER, type MascotShape } from "../../data/criativosRoster";
 import { useSiteVariant } from "../../context/SiteVariantContext";
 
 interface OrbitSlot {
@@ -19,12 +19,12 @@ interface OrbitSlot {
   posClass: string;
 }
 
-// 15 Mascotes Criativos com 3 planos de profundidade reais:
-// - Primeiro plano (Grandes: 74px-84px, z-40, brilho forte)
-// - Plano intermediário (Médios: 48px-58px)
+// 18 Mascotes Criativos com 3 planos de profundidade reais:
+// - Primeiro plano (Grandes: 74px-82px, z-40, brilho forte)
+// - Plano intermediário (Médios: 44px-56px)
 // - Plano de fundo (Pequenos: 30px-36px, leve suavização/transparência para parecer mais longe)
-const HERO_15_MASCOT_SLOTS: readonly OrbitSlot[] = [
-  // LADO ESQUERDO (7 mascotes: alternando Grandes, Médios e Pequenos acima da caixa alta da headline)
+const HERO_18_MASCOT_SLOTS: readonly OrbitSlot[] = [
+  // LADO ESQUERDO (9 mascotes: idx 0..8)
   {
     idx: 0,
     size: 78,
@@ -67,55 +67,73 @@ const HERO_15_MASCOT_SLOTS: readonly OrbitSlot[] = [
     depthClass: "opacity-95",
     posClass: "top-[31%] left-[31%] lg:left-[33%] xl:left-[35%] [@media(max-height:760px)]:top-[20%] [@media(max-height:760px)]:left-[35%]",
   },
-
-  // LADO DIREITO (8 mascotes: Grandes, Médios e Pequenos dando profundidade na direita inteira)
   {
     idx: 7,
+    size: 48,
+    depthClass: "opacity-90",
+    posClass: "top-[39%] left-[10%] lg:left-[11%] xl:left-[12%] [@media(max-height:760px)]:top-[25%] [@media(max-height:760px)]:left-[10%]",
+  },
+  {
+    idx: 8,
+    size: 32,
+    depthClass: "opacity-75 blur-[0.4px]",
+    posClass: "top-[8%] left-[36%] lg:left-[37%] xl:left-[38%] [@media(max-height:760px)]:top-[6%]",
+  },
+
+  // LADO DIREITO (9 mascotes: idx 9..17)
+  {
+    idx: 9,
     size: 34,
     depthClass: "opacity-75 blur-[0.4px]",
     posClass: "top-[10%] right-[22%] lg:right-[23%] xl:right-[24%]",
   },
   {
-    idx: 8,
+    idx: 10,
     size: 76,
     depthClass: "opacity-100 drop-shadow-[0_14px_26px_rgba(0,0,0,0.75)]",
     posClass: "top-[10%] right-[4%] lg:right-[6%] xl:right-[7%]",
   },
   {
-    idx: 9,
+    idx: 11,
     size: 56,
     depthClass: "opacity-95",
     posClass: "top-[24%] right-[13%] lg:right-[15%] xl:right-[17%]",
   },
   {
-    idx: 10,
+    idx: 12,
     size: 48,
     depthClass: "opacity-90",
     posClass: "top-[22%] right-[30%] lg:right-[32%] xl:right-[34%]",
   },
   {
-    idx: 11,
+    idx: 13,
     size: 82,
     depthClass: "opacity-100 drop-shadow-[0_16px_30px_rgba(0,0,0,0.8)]",
     posClass: "top-[37%] right-[21%] lg:right-[23%] xl:right-[26%]",
   },
   {
-    idx: 12,
+    idx: 14,
     size: 32,
     depthClass: "opacity-75 blur-[0.4px]",
     posClass: "top-[30%] right-[3%] lg:right-[4%] xl:right-[5%]",
   },
   {
-    idx: 13,
+    idx: 15,
     size: 54,
     depthClass: "opacity-95",
     posClass: "top-[44%] right-[11%] lg:right-[13%] xl:right-[14%]",
   },
   {
-    idx: 14,
+    idx: 16,
     size: 36,
     depthClass: "opacity-80 blur-[0.3px]",
     posClass: "top-[40%] right-[3%] lg:right-[4%] xl:right-[5%]",
+  },
+  {
+    idx: 17,
+    size: 44,
+    depthClass: "opacity-90",
+    posClass: "top-[14%] right-[35%] lg:right-[36%] xl:right-[37%]",
   },
 ];
 
@@ -189,7 +207,7 @@ const MOBILE_ORBIT_SLOTS: readonly OrbitSlot[] = [
  * HERO OFICIAL DE PRODUÇÃO: CRIATIVOOS CYBER FRONTIER
  * - Tipografia CRIATIVOOS com medição automática via getBBox() + viewBox exato (nunca trunca nas bordas)
  * - Caixa da Headline mais alta verticalmente (min-h-[380px..425px], md:col-span-4) mantendo a largura elegante
- * - 15 Mascotes Criativos em 3 planos de profundidade (Grandes 74-82px, Médios 48-56px, Pequenos 30-36px)
+ * - 18 Mascotes Criativos em 3 planos de profundidade (Grandes 74-82px, Médios 44-56px, Pequenos 32-36px)
  * - Operadora Cyberpunk sem orelhas entrando no Header (z-30) atrás dos cards e ancorada atrás do Dock (z-40)
  * - Zero scrollbar vertical em Desktop/Notebook/Tablet (md:h-[100dvh])
  */
@@ -384,7 +402,7 @@ export const HeroConcept1Frontier: React.FC = () => {
             ▸ SISTEMA OPERACIONAL AUTÔNOMO NO SEU COMPUTADOR
           </span>
           <span className="hidden shrink-0 whitespace-nowrap text-zinc-400 md:inline">
-            DESKTOP · NAVEGADOR · 253+ APPS · ESTÚDIO · WHATSAPP
+            DESKTOP · NAVEGADOR · 266+ APPS · ESTÚDIO · WHATSAPP
           </span>
         </div>
 
@@ -430,14 +448,14 @@ export const HeroConcept1Frontier: React.FC = () => {
           </svg>
         </div>
 
-        {/* 15 MASCOTES CRIATIVOS EM 3 PLANOS DE PROFUNDIDADE (GRANDES, MÉDIOS E PEQUENOS) */}
+        {/* 18 MASCOTES CRIATIVOS EM 3 PLANOS DE PROFUNDIDADE (GRANDES, MÉDIOS E PEQUENOS) */}
         <div
           ref={orbitLayerRef}
           data-hero-orbit-layer
           className="pointer-events-none absolute inset-0 z-40 hidden md:block"
         >
-          {HERO_15_MASCOT_SLOTS.map((slot) => {
-            const spec = CRIATIVOS_15_ROSTER[slot.idx];
+          {HERO_18_MASCOT_SLOTS.map((slot) => {
+            const spec = CRIATIVOS_18_ROSTER[slot.idx];
             if (!spec) return null;
             return (
               <div
@@ -468,7 +486,7 @@ export const HeroConcept1Frontier: React.FC = () => {
           <div className="relative flex h-[420px] w-full items-end justify-center">
             {/* Avatares Criativos distribuídos em órbita ao redor da Operadora no Mobile */}
             {MOBILE_ORBIT_SLOTS.map((slot) => {
-              const spec = CRIATIVOS_15_ROSTER[slot.idx];
+              const spec = CRIATIVOS_18_ROSTER[slot.idx];
               if (!spec) return null;
               return (
                 <div
@@ -510,16 +528,16 @@ export const HeroConcept1Frontier: React.FC = () => {
                 <h1 className="font-display text-2xl font-black leading-[1.03] tracking-tight text-white md:text-[1.45rem] lg:text-[2rem] xl:text-[2.35rem] [@media(max-height:760px)]:text-[1.65rem]">
                   Seu Computador Operado Por{" "}
                   <span className="text-[#B9FC01]">
-                    15 Criativos Autônomos.
+                    18 Criativos Autônomos.
                   </span>
                 </h1>
                 <p className="text-xs leading-relaxed text-zinc-200 lg:text-sm xl:text-[15px] [@media(max-height:760px)]:text-xs">
                   O <strong className="text-white">CriativoOS</strong> abre e
                   controla programas no seu PC, navega na internet sozinho,
                   conecta{" "}
-                  <strong className="text-white">253+ aplicativos</strong>, cria
-                  seus posts, carrosséis e vídeos com o seu rosto e obedece
-                  ordens pelo <strong className="text-white">WhatsApp</strong>.
+                  <strong className="text-white">266+ aplicativos</strong>, cria
+                  posts, vídeos e atende clientes pelo{" "}
+                  <strong className="text-white">Direct e WhatsApp</strong>.
                 </p>
               </div>
 
@@ -567,15 +585,15 @@ export const HeroConcept1Frontier: React.FC = () => {
                 <div className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-1.5">
                   <span className="text-zinc-300">Navegador &amp; Fluxos</span>
                   <span className="font-bold text-[#B9FC01]">
-                    253+ CONECTORES
+                    266+ CONECTORES
                   </span>
                 </div>
                 <div className="flex items-center justify-between rounded-lg bg-white/[0.03] px-3 py-1.5">
                   <span className="text-zinc-300">
-                    Estúdio Design &amp; Vídeo
+                    Estúdio, Vídeo &amp; Vendas
                   </span>
                   <span className="font-bold text-[#B9FC01]">
-                    15 CRIATIVOS
+                    18 CRIATIVOS
                   </span>
                 </div>
               </div>
@@ -596,15 +614,15 @@ export const HeroConcept1Frontier: React.FC = () => {
               },
               {
                 icon: Globe,
-                metric: "+253 APPS & WEB",
+                metric: "+266 APPS & WEB",
                 title: "Navegador & Conectores",
                 desc: "Pesquisa sites reais e integra Notion, Drive, CRM e mais",
               },
               {
                 icon: Sparkles,
-                metric: "15 CRIATIVOS",
-                title: "Estúdio Visual & Reels",
-                desc: "Carrosséis, posts com seu rosto, anúncios e vídeos editados",
+                metric: "18 CRIATIVOS",
+                title: "Estúdio, Vídeo & Vendas",
+                desc: "Posts, carrosséis, cenas IA, Reels e Social Selling no Direct",
               },
               {
                 icon: Smartphone,

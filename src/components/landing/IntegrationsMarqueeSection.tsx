@@ -359,7 +359,7 @@ const IntegrationCard: React.FC<{ item: AppItem }> = ({ item }) => (
 );
 
 /**
- * Dobra 3D: +253 Aplicativos Conectados em 3 trilhas infinitas com 45 marcas distintas
+ * Dobra 3D: +266 Aplicativos Conectados em 3 trilhas infinitas com 45 marcas distintas
  * (15 apps únicos por faixa, sem repetição e com logos oficiais locais).
  */
 export const IntegrationsMarqueeSection: React.FC = () => {
@@ -373,7 +373,7 @@ export const IntegrationsMarqueeSection: React.FC = () => {
         <div className="mx-auto max-w-4xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#B9FC01]/35 bg-[#B9FC01]/10 px-4 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#B9FC01]">
             <PlugZap className="h-3.5 w-3.5" />
-            // 03D · +253 APLICATIVOS CONECTADOS
+            // 03D · +266 APLICATIVOS CONECTADOS
           </span>
 
           <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">

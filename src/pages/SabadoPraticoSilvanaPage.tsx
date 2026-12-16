@@ -123,7 +123,7 @@ const AGENDA_STEPS: AgendaStep[] = [
     subtitle: "Para você chegar no Sábado às 09h00 direto na mão na massa, sem travar em tela nenhuma.",
     bullets: [
       "Instalação guiada do CriativoOS em 2 cliques no Windows, Mac ou Linux (zero código e zero tela preta).",
-      "Ativação do seu Passe Livre de 96 horas 100% liberado (todos os 15 Criativos + CRM + Equipe de Prospecção IA abertos).",
+      "Ativação do seu Passe Livre de 96 horas 100% liberado (todos os 18 Criativos + CRM + Equipe de Prospecção IA abertos).",
       "Escolha de uma das 10 IAs gratuitas já inclusas e preenchimento rápido da Ficha Estratégica do seu negócio.",
     ],
     deliverable: "Sistema instalado, Ficha Estratégica em PDF gerada e suas fotos prontas na pasta.",
@@ -219,7 +219,7 @@ const EVENT_FAQS = [
   },
   {
     q: "O que exatamente vem liberado no Passe Livre de 96 horas?",
-    a: "Tudo fica aberto da Sexta às 18h00 até a Terça-feira às 23h59: todos os 15 Criativos (incluindo Rosto Real e os 3 Diretores de Reels), Ficha Estratégica em PDF, CRM Completo, Equipe de Prospecção IA, Automação de Direct e aprovação pelo WhatsApp.",
+    a: "Tudo fica aberto da Sexta às 18h00 até a Terça-feira às 23h59: todos os 18 Criativos (incluindo Social Selling, Rosto Real e Estúdio de Reels + Cenas IA), Ficha Estratégica em PDF, CRM Completo, Equipe de Prospecção IA, Automação de Direct e aprovação pelo WhatsApp.",
   },
   {
     q: "Funciona para quem quer criar um infoproduto ou vender serviços e produtos locais?",
@@ -380,7 +380,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
               <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
                 Sem perder horas pesquisando ideias, travada no Canva, sofrendo para editar vídeos ou pagando R$ 1.500 a R$ 2.000 por mês para agência. Na{" "}
                 <strong className="text-white">Sexta às 19h30</strong> você instala tudo em 2 cliques e leva{" "}
-                <strong className="text-[#b9fc01]">96 horas de acesso 100% liberado</strong> (todos os 15 Criativos, Rosto Real, Reels, CRM Completo e Equipe de Prospecção IA). No{" "}
+                <strong className="text-[#b9fc01]">96 horas de acesso 100% liberado</strong> (todos os 18 Criativos, Rosto Real, Reels, CRM Completo e Equipe de Prospecção IA). No{" "}
                 <strong className="text-white">Sábado das 09h às 13h</strong>, construímos juntas tudo pronto no seu computador.
               </p>
 
@@ -1343,7 +1343,7 @@ export const SabadoPraticoSilvanaPage: React.FC = () => {
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#b9fc01]" />
                     <span>
-                      <strong className="text-white">Trial 96h 100% Liberado</strong> (15 Criativos, Rosto Real, Reels, CRM e Equipe de Prospecção IA abertos até Terça 23h59)
+                      <strong className="text-white">Trial 96h 100% Liberado</strong> (18 Criativos, Rosto Real, Reels, CRM e Equipe de Prospecção IA abertos até Terça 23h59)
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">

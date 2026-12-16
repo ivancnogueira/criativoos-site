@@ -34,9 +34,12 @@ export const OfficialOfferSection: React.FC<OfficialOfferSectionProps> = ({
           </div>
           <div className="lg:col-span-4">
             <p className="text-sm leading-relaxed text-slate-400 sm:text-base">
-              Liberação imediata por e-mail, instalação em 1 minuto no Windows,
-              Mac, Linux ou servidor na nuvem 24h, e 7 dias de garantia
-              incondicional.
+              Todos os planos já liberam os{" "}
+              <strong className="text-white">
+                18 Criativos completos, Social Selling e servidor na Nuvem 24h (VPS)
+              </strong>
+              : escolha apenas quantas marcas/servidores e o tempo de acesso.
+              Garantia de 7 dias.
             </p>
           </div>
         </div>
@@ -106,7 +109,7 @@ export const OfficialOfferSection: React.FC<OfficialOfferSectionProps> = ({
                       <div className="font-bold text-white">
                         {plan.brandsLimit}
                       </div>
-                      <div className="mt-0.5 text-[10px] text-slate-500 sm:text-[11px]">Perfis</div>
+                      <div className="mt-0.5 text-[10px] text-slate-500 sm:text-[11px]">Marcas / VPS</div>
                     </div>
                     <div className="border-x border-white/[0.07] px-1.5">
                       <div className="font-bold text-white">{plan.pcsLimit}</div>

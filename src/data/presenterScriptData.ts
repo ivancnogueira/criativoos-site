@@ -19,7 +19,7 @@ export function getPresenterScriptBlocks(
       act: 1,
       slideTitle: isMig
         ? "Capa: Do Criativo AI Studio para o CriativoOS"
-        : "Capa: Sua Operação Inteira e 15 Criativos no PC",
+        : "Capa: Sua Operação Inteira e 18 Criativos no PC",
       stageDirection: "[TELA: Passe o mouse pelos mascotes mostrando que acompanham o cursor.]",
       spokenText: isMig
         ? "Pessoal, sejam muito bem-vindos! Hoje é um encontro direto com vocês que fazem parte da nossa base desde a 1ª Imersão. Antes de abrir qualquer link, quero mostrar por que evoluímos para um Sistema Operacional completo que vai muito além de conteúdo, fazer uma pausa ao vivo para instalar e mostrar cada ferramenta rodando na minha tela."
@@ -50,7 +50,7 @@ export function getPresenterScriptBlocks(
       slideTitle: "Ato 1: Muito Além de Conteúdo (Os 4 Pilares do OS)",
       stageDirection: "[DESTAQUE IMPORTANTE: Deixe claro que o CriativoOS não é só um gerador de posts.]",
       spokenText:
-        "E prestem atenção num ponto fundamental: o CriativoOS não se resume a criar posts! Ele é um Sistema Operacional completo que opera programas e planilhas do seu computador, pesquisa concorrentes na internet, conecta mais de 253 aplicativos do seu trabalho e ainda coloca 15 especialistas para criar suas campanhas com suas fotos reais pelo WhatsApp.",
+        "E prestem atenção num ponto fundamental: o CriativoOS não se resume a criar posts! Ele é um Sistema Operacional completo que opera programas e planilhas do seu computador, pesquisa concorrentes na internet, conecta mais de 266 aplicativos do seu trabalho e ainda coloca 18 especialistas para criar suas campanhas, gerar cenas IA e vender pelo Direct e WhatsApp.",
     },
     {
       slideId: 5,
@@ -74,7 +74,7 @@ export function getPresenterScriptBlocks(
       slideTitle: "Pausa Ao Vivo (2/3): Ativação da Chave",
       stageDirection: "[MOSTRE NA TELA: Campo de E-mail + Chave CRIA-*]",
       spokenText:
-        "Na primeira vez que abrir, é só digitar o e-mail usado na compra e colar sua chave. No mesmo segundo ele libera todas as ferramentas do computador, os aplicativos conectados e os 9, 12 ou 15 Criativos do seu plano.",
+        "Na primeira vez que abrir, é só digitar o e-mail usado na compra e colar sua chave. No mesmo segundo ele libera os aplicativos conectados, servidor na nuvem e todos os 18 Criativos para o limite de marcas do seu plano.",
     },
     {
       slideId: 8,
@@ -103,18 +103,18 @@ export function getPresenterScriptBlocks(
     {
       slideId: 11,
       act: 3,
-      slideTitle: "Tour (3/7): +253 Apps, Rotinas Automáticas e Nuvem 24h",
+      slideTitle: "Tour (3/7): +266 Apps, Rotinas Automáticas e Nuvem 24h",
       stageDirection: "[DESTAQUE A LOJA DE APPS E O FUNCIONAMENTO 24H NA NUVEM]",
       spokenText:
-        "Você também conecta mais de 253 aplicativos como Google Drive, Planilhas, Notion, Gmail e WordPress sem pagar taxa por execução. Pode programar rotinas semanais com relatórios em PDF e deixar tudo rodando 24 horas na nuvem mesmo quando fechar seu notebook.",
+        "Você também conecta mais de 266 aplicativos como Google Drive, Planilhas, Notion, Gmail e WordPress sem pagar taxa por execução. Pode programar rotinas semanais com relatórios em PDF e deixar tudo rodando 24 horas na nuvem mesmo quando fechar seu notebook.",
     },
     {
       slideId: 12,
       act: 3,
-      slideTitle: "Tour (4/7): A Equipe de 15 Criativos Especialistas",
-      stageDirection: "[MOSTRE OS 15 MASCOTES NAS 3 CAMADAS]",
+      slideTitle: "Tour (4/7): A Equipe de 18 Criativos Especialistas",
+      stageDirection: "[MOSTRE OS 18 MASCOTES NAS 4 FRENTES]",
       spokenText:
-        "E dentro da criação você tem 15 especialistas completos: os 9 da equipe base que cuidam de estratégia, copy, carrosséis, posts de feed, stories, anúncios, identidade visual, postagem e métricas; os 3 bônus de rosto real, concorrentes e PDFs; e os 3 diretores de vídeo para Reels.",
+        "E dentro da operação você recebe todos os 18 especialistas liberados em qualquer plano: os 9 de conteúdo que cuidam de estratégia, copy, carrosséis, feed, stories, anúncios, identidade visual, postagem e métricas; os 2 de Social Selling (SDR & Prospector e Closer Comercial) para atender Direct e WhatsApp; os 3 bônus de rosto real, concorrentes e PDFs; e os 4 do Estúdio de Vídeo incluindo o Produtor de Cenas IA.",
     },
     {
       slideId: 13,
@@ -165,7 +165,7 @@ export function getPresenterScriptBlocks(
       stageDirection: "[MOMENTO DA OFERTA: Destaque a diferença mínima por mês no parcelado]",
       spokenText: isMig
         ? "Mas amanhã, na janela de Pré-Lançamento exclusiva para vocês Membros Fundadores da 1ª Imersão, o Individual sai por apenas 12x de R$ 5,09 (ou R$ 47 à vista no ano), o Agência 10 sai por 12x de R$ 9,42 (ou R$ 87 à vista no ano), e olha isso: por apenas R$ 1,08 a mais por mês - 12x de R$ 10,50 (ou R$ 97 à vista) - você garante o Agência Ilimitada VITALÍCIO para clientes e servidores ilimitados!"
-        : "Mas nesta quinta-feira de Lançamento Oficial Black, em vez de 12x de R$ 107,91 no site oficial, liberamos o Individual por 12x de R$ 9,97 (ou R$ 97,00 à vista), o Agência 10 por 12x de R$ 18,20 (ou R$ 177,00 à vista), e por apenas R$ 2,05 a mais por mês - 12x de R$ 20,25 (ou R$ 197,00 à vista) - você garante o Agência Ilimitada VITALÍCIO com clientes ilimitados, todos os 15 Criativos e Vídeos para Reels!",
+        : "Mas nesta quinta-feira de Lançamento Oficial Black, em vez de 12x de R$ 107,91 no site oficial, liberamos o Individual por 12x de R$ 9,97 (ou R$ 97,00 à vista), o Agência 10 por 12x de R$ 18,20 (ou R$ 177,00 à vista), e por apenas R$ 2,05 a mais por mês - 12x de R$ 20,25 (ou R$ 197,00 à vista) - você garante o Agência Ilimitada VITALÍCIO com clientes e servidores VPS ilimitados e todos os 18 Criativos!",
     },
     {
       slideId: 19,
@@ -173,7 +173,7 @@ export function getPresenterScriptBlocks(
       slideTitle: "Ato 4: Comparativo Completo + Order Bump do Individual",
       stageDirection: "[EXPLIQUE O ADICIONAL DE +R$ 37 NO INDIVIDUAL E POR QUE O ILIMITADO VENCE]",
       spokenText:
-        "E atenção: se você quiser começar apenas com até 2 marcas no plano Individual, lá no checkout você ainda pode marcar o adicional de +R$ 37 para transformar seu Individual em Acesso Vitalício e liberar também os 6 Criativos extras. Mas pela diferença de centavos ou cerca de R$ 2 por mês sobre o plano do meio, ir direto no Agência Ilimitada Vitalício é a decisão mais inteligente.",
+        "E atenção: todos os planos já trazem os 18 Criativos completos e suporte a Nuvem 24h (VPS), mudando só a quantidade de marcas e servidores. Se você quiser começar com até 2 marcas/VPS no plano Individual, no checkout pode marcar +R$ 37 para transformar em Acesso Vitalício. Mas pela diferença de centavos ou cerca de R$ 2 por mês sobre o plano do meio, ir direto no Agência Ilimitada Vitalício é a decisão mais inteligente.",
     },
     {
       slideId: 20,
@@ -181,8 +181,8 @@ export function getPresenterScriptBlocks(
       slideTitle: "Ato 4: Reforço de Oferta - Tudo Que Você Leva no Ilimitado Vitalício",
       stageDirection: "[REFORÇO DE PITCH: Leia os 8 entregáveis antes da garantia para consolidar a decisão]",
       spokenText: isMig
-        ? "Olha só tudo o que você leva hoje no Agência Ilimitada Vitalício por apenas 12x de R$ 10,50 (ou R$ 97 à vista): Passaporte Vitalício sem nunca pagar anuidade, marcas e clientes ilimitados, até 5 computadores ou servidores na nuvem, todos os 15 Criativos com Vídeos para Reels, Operador de Computador, Navegador Inteligente, +253 aplicativos, 10 IAs gratuitas, Área de Membros e Comunidade Oficial."
-        : "Olha só tudo o que você desbloqueia hoje no Agência Ilimitada Vitalício por apenas 12x de R$ 20,25 (ou R$ 197,00 à vista): Passaporte Vitalício sem nunca pagar anuidade, marcas e clientes ilimitados, até 5 computadores ou servidores na nuvem, todos os 15 Criativos incluindo Vídeos para Reels, Operador de Computador, Navegador Inteligente, +253 aplicativos, 10 IAs gratuitas, Área de Membros e Comunidade Oficial.",
+        ? "Olha só tudo o que você leva hoje no Agência Ilimitada Vitalício por apenas 12x de R$ 10,50 (ou R$ 97 à vista): Passaporte Vitalício sem nunca pagar anuidade, marcas e clientes ilimitados, até 5 computadores ou servidores na nuvem, todos os 18 Criativos com Social Selling e Vídeos Reels, Operador de Computador, Navegador Inteligente, +266 aplicativos, 10 IAs gratuitas, Área de Membros e Comunidade Oficial."
+        : "Olha só tudo o que você desbloqueia hoje no Agência Ilimitada Vitalício por apenas 12x de R$ 20,25 (ou R$ 197,00 à vista): Passaporte Vitalício sem nunca pagar anuidade, marcas e clientes ilimitados, até 5 computadores ou servidores na nuvem, todos os 18 Criativos incluindo Social Selling e Vídeos Reels, Operador de Computador, Navegador Inteligente, +266 aplicativos, 10 IAs gratuitas, Área de Membros e Comunidade Oficial.",
     },
     {
       slideId: 21,

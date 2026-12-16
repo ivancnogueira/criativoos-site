@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CRIATIVOS_15_ROSTER } from "../../data/criativosRoster";
+import { CRIATIVOS_18_ROSTER } from "../../data/criativosRoster";
 import { LiveCriativoMascot } from "./LiveCriativoMascot";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,9 +40,9 @@ export const CriativosChorusStage: React.FC<CriativosChorusStageProps> = ({
     return () => ctx.revert();
   }, [compact]);
 
-  const list = compact ? CRIATIVOS_15_ROSTER.slice(0, 9) : CRIATIVOS_15_ROSTER;
+  const list = compact ? CRIATIVOS_18_ROSTER.slice(0, 9) : CRIATIVOS_18_ROSTER;
   const activeSpec =
-    CRIATIVOS_15_ROSTER.find((c) => c.id === selectedId) ?? CRIATIVOS_15_ROSTER[0];
+    CRIATIVOS_18_ROSTER.find((c) => c.id === selectedId) ?? CRIATIVOS_18_ROSTER[0];
 
   return (
     <div ref={stageRef} className="w-full">

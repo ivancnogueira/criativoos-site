@@ -33,10 +33,10 @@ interface StudioViewSpec {
 const VIEWS: readonly StudioViewSpec[] = [
   {
     id: "conversa",
-    shortLabel: "1. 15 Criativos & Chat",
+    shortLabel: "1. 18 Criativos & Chat",
     icon: MessageCircle,
     statusText: "Mestre de Carrosséis e Rosto Real gerando lâminas com suas fotos",
-    headline: "Peça em português claro para seus 15 Criativos especializados",
+    headline: "Peça em português claro para seus 18 Criativos especializados",
     description:
       "Você digita ou manda áudio dizendo o que precisa. A equipe planeja as ideias, puxa suas fotos reais no seu computador e entrega carrosséis, posts, stories e anúncios com a identidade visual da sua marca.",
     previewMode: "image",
@@ -65,16 +65,16 @@ const VIEWS: readonly StudioViewSpec[] = [
   },
   {
     id: "apps-browser",
-    shortLabel: "3. Navegador & 253+ Apps",
+    shortLabel: "3. Navegador & 266+ Apps",
     icon: Workflow,
     statusText: "Navegador Inteligente pesquisando concorrentes e sincronizando seus apps",
-    headline: "Navegador Inteligente + 253+ aplicativos em rotinas visuais",
+    headline: "Navegador Inteligente + 266+ aplicativos em rotinas visuais",
     description:
       "Conecte Google Drive, Notion, Gmail, planilhas, atendimento e mais em rotinas visuais automáticas. O Navegador Inteligente pesquisa sites reais, coleta ideias da concorrência e alimenta seus fluxos sem trabalho manual.",
     previewMode: "graph",
     previewImage: "/images/01.webp",
     highlights: [
-      "Mais de 253 aplicativos conectados prontos para acionar por chat ou agenda",
+      "Mais de 266 aplicativos conectados prontos para acionar por chat ou agenda",
       "Editor de rotinas visuais automáticas com pausas e histórico claro",
       "Radar automático que lê formatos em alta do seu mercado em segundos",
     ],
@@ -292,7 +292,7 @@ export const InsideCockpitSimulator: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 pt-3">
                 {[
                   { shape: "hex" as const, color: "#31cf76", label: "Operador PC" },
-                  { shape: "blob" as const, color: "#38bdf8", label: "Navegador 253+" },
+                  { shape: "blob" as const, color: "#38bdf8", label: "Navegador 266+" },
                   { shape: "rounded_square" as const, color: "#2dd4bf", label: "Carrossel" },
                   { shape: "blob" as const, color: "#a855f7", label: "Rosto Real" },
                 ].map((m, idx) => (
@@ -405,7 +405,7 @@ export const InsideCockpitSimulator: React.FC = () => {
                       // ROTINA AUTOMÁTICA
                     </span>
                     <span className="rounded bg-sky-500/15 px-2 py-0.5 text-[10px] font-bold text-sky-400">
-                      253+ APPS
+                      266+ APPS
                     </span>
                   </div>
                   <div className="mt-4 space-y-2.5">
@@ -421,9 +421,9 @@ export const InsideCockpitSimulator: React.FC = () => {
                         badge: "Integração Nativa",
                       },
                       {
-                        node: "3. 15 Criativos Studio",
-                        detail: "Gerar Carrossel 1080x1350 + Roteiro Reels",
-                        badge: "Equipe 15 Criativos",
+                        node: "3. 18 Criativos Studio",
+                        detail: "Gerar Carrossel 1080x1350 + Roteiro & Cenas IA",
+                        badge: "Equipe 18 Criativos",
                       },
                       {
                         node: "4. WhatsApp + Conexão oficial do Instagram",

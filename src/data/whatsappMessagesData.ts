@@ -35,8 +35,8 @@ Reescrevemos tudo do zero e criamos o *CriativoOS* - um *Sistema Operacional Aut
 E preste atenção: *ele NÃO se resume apenas a criar conteúdo!* Olha o que o *CriativoOS* faz hoje:
 • *Operador Real de Computador:* abre pastas, atualiza planilhas e opera programas no seu PC com sua autorização
 • *Navegador Inteligente com Pausa Segura:* pesquisa concorrentes na internet e pausa chamando você antes de qualquer senha ou código no celular
-• *+253 Aplicativos Conectados & Rotinas Semanais:* conecta Google Drive, Planilhas, Notion, Gmail, WordPress e gera relatórios em PDF sozinho
-• *15 Criativos Especialistas em Equipe:* carrosséis, posts com o seu rosto real, anúncios, stories com espaço livre e vídeos para Reels
+• *+266 Aplicativos Conectados & Rotinas Semanais:* conecta Google Drive, Planilhas, Notion, Gmail, WordPress e gera relatórios em PDF sozinho
+• *18 Criativos Especialistas em Equipe:* carrosséis, posts com o seu rosto real, anúncios, Social Selling (SDR + Closer), cenas IA e vídeos para Reels
 • *No seu bolso pelo WhatsApp:* peça tarefas ou criações por áudio e aprove respondendo \`1\`
 • *Zero gasto obrigatório com IA:* já vem com *10 inteligências artificiais gratuitas inclusas* ou conecte sua conta do ChatGPT, Claude, Gemini ou Grok.
 
@@ -59,7 +59,7 @@ Hoje preparamos uma apresentação direta ao ponto (sem linguagem técnica compl
 
 1️⃣ *A dor real que acabou:* como sair das 10 abas abertas e ferramentas em dólar que travam seus créditos
 2️⃣ *Pausa Ao Vivo para Instalar em 1 Minuto:* baixando o instalador para Windows, Mac ou Linux e configurando em 4 cliques
-3️⃣ *Tour Completo pelas Ferramentas:* Operador de Computador, Navegador Inteligente, +253 Apps conectados, Rotinas na Nuvem 24h, os 15 Criativos com seu rosto real e comando pelo WhatsApp.
+3️⃣ *Tour Completo pelas Ferramentas:* Operador de Computador, Navegador Inteligente, +266 Apps conectados, Rotinas na Nuvem 24h, os 18 Criativos com Social Selling e comando pelo WhatsApp.
 
 👉 *Link da apresentação interativa:*
 [LINK_APRESENTACAO_MIGRACAO]
@@ -82,17 +82,17 @@ Está oficialmente aberta a janela exclusiva de *Pré-Lançamento* para quem com
 Escolha o tamanho da sua operação e já garanta seu instalador v1.0.3:
 
 🟢 *LICENÇA INDIVIDUAL · 12x de R$ 5,09* *(ou R$ 47 à vista anual)* _(Oficial: ~12x R$ 32,15~)_
-• Até 2 marcas / servidores · 2 PCs · 9 Criativos Base + Operador de PC + Navegador + +253 Apps
-• _Bônus no checkout:_ por apenas *+R$ 37* você transforma em *VITALÍCIO + libera os 6 Criativos extras* (15 no total para até 2 marcas)!
+• Até 2 marcas / servidores VPS · 2 PCs · Todos os 18 Criativos + Operador de PC + +266 Apps + Nuvem 24h
+• _Bônus no checkout:_ por apenas *+R$ 37* você transforma em *VITALÍCIO* (sem taxa anual para até 2 marcas/VPS)!
 👉 Link direto: [LINK_MIGRACAO_INDIVIDUAL]
 
 🟡 *LICENÇA AGÊNCIA 10 · 12x de R$ 9,42* *(ou R$ 87 à vista anual)* _(Oficial: ~12x R$ 97,09~)_
-• Até 10 clientes ou servidores · 3 PCs · 12 Criativos (Base + Bônus de Rosto Real, Concorrentes e PDFs)
+• Até 10 clientes ou servidores VPS 24h · 3 PCs · Todos os 18 Criativos + Pastas Isoladas + +266 Apps
 👉 Link direto: [LINK_MIGRACAO_AG10]
 
 🔥 *LICENÇA ILIMITADA · 12x de R$ 10,50!* *(ou R$ 97 à vista · VITALÍCIO!)* _(Oficial: ~12x R$ 107,91~)_
-• *Clientes e servidores ILIMITADOS* · até 5 PCs
-• *Todos os 15 Criativos Completos* (incluindo os 3 Diretores de Vídeos para Reels) + Nuvem 24h
+• *Clientes e servidores VPS ILIMITADOS* · até 5 PCs
+• *Todos os 18 Criativos Completos* (Conteúdo + Social Selling + Rosto Real + Vídeo Reels & Cenas IA) + Nuvem 24h
 • *EXCLUSIVO:* Apenas *+R$ 1,08 por mês* de diferença para o Agência 10 e você leva o *ACESSO VITALÍCIO FUNDADOR* (sem nunca pagar renovação anual)!
 👉 Link direto: [LINK_MIGRACAO_ILIMITADO]
 
@@ -160,7 +160,7 @@ Ou seja: garantindo agora você trava *Acesso Vitalício na Licença Ilimitada p
 
 Passando rapidinho no seu privado porque você participou com a gente da 1ª Imersão do *Criativo AI Studio*.
 
-Quis te avisar antes do Lançamento Oficial de quinta-feira: o projeto antigo encerrou o ciclo e reescrevemos tudo do zero como *CriativoOS* · agora um aplicativo completo que instala em 2 cliques no Windows/Mac/Linux, opera programas e planilhas do computador, conecta +253 aplicativos, pesquisa na internet e ainda entrega tudo com 15 Criativos pelo WhatsApp.
+Quis te avisar antes do Lançamento Oficial de quinta-feira: o projeto antigo encerrou o ciclo e reescrevemos tudo do zero como *CriativoOS* · agora um aplicativo completo que instala em 2 cliques no Windows/Mac/Linux, opera programas e planilhas do computador, conecta +266 aplicativos, pesquisa na internet e ainda entrega tudo com 18 Criativos pelo Direct e WhatsApp.
 
 Por você já ser da base fundadora, abrimos antes para vocês por valor simbólico (*12x de R$ 5,09* no Individual ou *12x de R$ 10,50 / R$ 97 à vista no Plano Ilimitado já VITALÍCIO* · contra 12x de R$ 107,91 na tabela oficial).
 
@@ -177,12 +177,12 @@ Quer que eu te mande o link da apresentação mostrando tudo por dentro antes de
 
 Aqui estão os links da janela exclusiva de *Pré-Lançamento para Membros Fundadores* antes de abrir a Quinta Black e antes do valor perpétuo do site \`criativoos.com.br\` (que vai de 12x R$ 32,15 a 12x R$ 107,91):
 
-• *Licença Individual (2 marcas · 9 Criativos + Operador PC):* *12x de R$ 5,09* (ou R$ 47 à vista anual) → [LINK_MIGRACAO_INDIVIDUAL]
-_(No checkout tem a opção de +R$ 37 para tornar Vitalício + liberar todos os 15 Criativos para até 2 marcas)_
+• *Licença Individual (2 marcas/VPS · Todos os 18 Criativos + Nuvem 24h):* *12x de R$ 5,09* (ou R$ 47 à vista anual) → [LINK_MIGRACAO_INDIVIDUAL]
+_(No checkout tem a opção de +R$ 37 para tornar Vitalício sem pagar anuidade)_
 
-• *Licença Agência 10 (até 10 clientes/servidores):* *12x de R$ 9,42* (ou R$ 87 à vista anual) → [LINK_MIGRACAO_AG10]
+• *Licença Agência 10 (até 10 clientes/servidores VPS):* *12x de R$ 9,42* (ou R$ 87 à vista anual) → [LINK_MIGRACAO_AG10]
 
-• *Licença Ilimitada (Clientes Ilimitados · 15 Criativos incl. Vídeos Reels · VITALÍCIO):* *12x de R$ 10,50* (ou R$ 97 à vista) → [LINK_MIGRACAO_ILIMITADO]
+• *Licença Ilimitada (Clientes & VPS Ilimitados · 18 Criativos · VITALÍCIO):* *12x de R$ 10,50* (ou R$ 97 à vista) → [LINK_MIGRACAO_ILIMITADO]
 
 Se quiser assistir ao tour completo do sistema rodando ao vivo antes de escolher, está aqui: [LINK_APRESENTACAO_MIGRACAO]`,
   },
@@ -240,7 +240,7 @@ Pedir texto solto no ChatGPT, copiar pro Canva, gerar foto artificial sem o seu 
 
 Foi exatamente por isso que construímos o *CriativoOS*: um sistema instalado direto no seu computador (ou nuvem 24h) que *NÃO se resume só a conteúdo!*
 
-Ele opera programas e pastas do seu computador, pesquisa concorrentes na internet, conecta *+253 aplicativos* (Drive, Planilhas, Notion, Gmail) e ainda coloca *15 Criativos Especialistas* trabalhando com suas fotos reais, aprovando tudo direto pelo seu *WhatsApp*!
+Ele opera programas e pastas do seu computador, pesquisa concorrentes na internet, conecta *+266 aplicativos* (Drive, Planilhas, Notion, Gmail) e ainda coloca *18 Criativos Especialistas* trabalhando com suas fotos reais, vendendo no Direct e aprovando tudo direto pelo seu *WhatsApp*!
 
 No site oficial \`criativoos.com.br\`, a tabela oficial fica entre *12x de R$ 32,15 e 12x de R$ 107,91*. Mas nesta *[HORARIO_LIVE]* vamos abrir o sistema na tela ao vivo e liberar o *Lote Especial de Lançamento Quinta Black*. 🔔🔥`,
   },
@@ -261,8 +261,8 @@ Instalando em 2 cliques e ativando com *10 inteligências artificiais gratuitas 
 2️⃣ *Tour Completo pelas Ferramentas do CriativoOS:*
 • *Operador de Computador:* abre suas pastas, preenche planilhas e opera seu PC com segurança
 • *Navegador Inteligente com Pausa Segura:* pesquisa concorrentes e chama você antes de qualquer senha ou código
-• *+253 Aplicativos & Rotinas 24h:* Google Drive, Notion, Gmail, WordPress e relatórios em PDF semanais no automático
-• *Estúdio dos 15 Criativos & Instagram:* carrosséis, posts com o seu rosto real, calendário visual, Stories com espaço livre e Vídeos para Reels.
+• *+266 Aplicativos & Rotinas 24h:* Google Drive, Notion, Gmail, WordPress e relatórios em PDF semanais no automático
+• *Estúdio dos 18 Criativos, Social Selling & Instagram:* carrosséis, posts com o seu rosto real, prospecção, Stories, cenas IA e Vídeos Reels.
 
 3️⃣ *Tudo no WhatsApp:*
 Como pedir tarefas e aprovar criações respondendo \`1\` direto do celular.
@@ -300,17 +300,17 @@ Entra agora que já estamos na tela! 🚀`,
 Chegou a hora! Enquanto a tabela oficial perpétua no site público (\`criativoos.com.br\`) custa *12x R$ 32,15, 12x R$ 97,09 e 12x R$ 107,91*, quem entra nesta janela especial de *Lançamento Quinta Black* garante:
 
 🟢 *LICENÇA INDIVIDUAL · 12x de R$ 9,97* *(ou R$ 97,00 à vista anual)* _(Oficial: ~12x R$ 32,15~)_
-• Até 2 marcas / servidores · 2 PCs · 9 Criativos Base + Operador PC + Navegador + +253 Apps
-• _Opcional no checkout:_ por apenas *+R$ 37* você transforma em *VITALÍCIO + libera os 6 Criativos extras* (15 no total para até 2 marcas)!
+• Até 2 marcas / servidores VPS · 2 PCs · Todos os 18 Criativos + Operador PC + +266 Apps + Nuvem 24h
+• _Opcional no checkout:_ por apenas *+R$ 37* você transforma em *VITALÍCIO* (sem taxa anual para até 2 marcas/VPS)!
 👉 Link direto: [LINK_BF_INDIVIDUAL]
 
 🟡 *LICENÇA AGÊNCIA 10 · 12x de R$ 18,20* *(ou R$ 177,00 à vista anual)* _(Oficial: ~12x R$ 97,09~)_
-• Até 10 clientes ou servidores · 3 PCs · 12 Criativos (Base + Bônus de Rosto Real, Concorrentes e PDFs)
+• Até 10 clientes ou servidores VPS 24h · 3 PCs · Todos os 18 Criativos + Pastas Isoladas + +266 Apps
 👉 Link direto: [LINK_BF_AG10]
 
 🔥 *LICENÇA ILIMITADA · 12x de R$ 20,25!* *(ou R$ 197,00 à vista · VITALÍCIO!)* _(Oficial: ~12x R$ 107,91~)_
-• *Clientes e servidores ILIMITADOS* · até 5 PCs
-• *Todos os 15 Criativos Completos* (incluindo os 3 Diretores de Vídeos para Reels) + Nuvem 24h
+• *Clientes e servidores VPS ILIMITADOS* · até 5 PCs
+• *Todos os 18 Criativos Completos* (Conteúdo + Social Selling + Rosto Real + Vídeo Reels & Cenas IA) + Nuvem 24h
 • *🎁 BÔNUS QUINTA BLACK:* Por apenas *R$ 2,05 por mês de diferença* para o Agência 10, você ganha o *PASSAPORTE VITALÍCIO INCLUSO* (sem nunca mais pagar anuidade)!
 👉 Link direto: [LINK_BF_ILIMITADO]
 
@@ -377,7 +377,7 @@ Com *7 dias de garantia incondicional*, aulas gravadas na Área de Membros e Com
 
 Hoje às *[HORARIO_LIVE]* vamos abrir oficialmente o *CriativoOS v1.0.3* na nossa live de *Quinta Black*.
 
-Vou fazer uma pausa para mostrar instalando em 1 minuto no computador e fazer um tour completo por dentro · mostrando que ele não faz apenas posts, mas também opera programas e planilhas do PC, pesquisa na internet, conecta +253 aplicativos e envia criações com seu rosto real pelo WhatsApp (inclusive com 10 IAs gratuitas já inclusas).
+Vou fazer uma pausa para mostrar instalando em 1 minuto no computador e fazer um tour completo por dentro · mostrando que ele não faz apenas posts, mas também opera programas e planilhas do PC, pesquisa na internet, conecta +266 aplicativos e envia criações com seu rosto real pelo WhatsApp (inclusive com 10 IAs gratuitas já inclusas).
 
 E no final revelamos o lote fechado de lançamento com *Acesso Vitalício*!
 
@@ -394,14 +394,14 @@ Quer o link da apresentação para acompanhar? 👉 [LINK_APRESENTACAO_BLACK]`,
 
 Enquanto a tabela oficial perpétua do site \`criativoos.com.br\` fica entre *12x de R$ 32,15 e 12x de R$ 107,91*, nessa janela especial ficou assim:
 
-• *Individual (Anual · 2 marcas · 9 Criativos + Operador PC):* *12x de R$ 9,97* (ou R$ 97,00 à vista)
-_(Com opção no checkout de +R$ 37 para ficar Vitalício + 6 Criativos extras)_
+• *Individual (Anual · 2 marcas/VPS · Todos os 18 Criativos + Nuvem 24h):* *12x de R$ 9,97* (ou R$ 97,00 à vista)
+_(Com opção no checkout de +R$ 37 para ficar Vitalício sem pagar anuidade)_
 👉 [LINK_BF_INDIVIDUAL]
 
-• *Agência 10 (Anual · até 10 clientes/servidores):* *12x de R$ 18,20* (ou R$ 177,00 à vista)
+• *Agência 10 (Anual · até 10 clientes/servidores VPS):* *12x de R$ 18,20* (ou R$ 177,00 à vista)
 👉 [LINK_BF_AG10]
 
-• *Licença Ilimitada (Clientes Ilimitados · 15 Criativos incl. Vídeos Reels · VITALÍCIO INCLUSO):* *12x de R$ 20,25* (ou R$ 197,00 à vista)
+• *Licença Ilimitada (Clientes & VPS Ilimitados · 18 Criativos · VITALÍCIO INCLUSO):* *12x de R$ 20,25* (ou R$ 197,00 à vista)
 👉 [LINK_BF_ILIMITADO]
 
 Dica sincera: pela diferença de apenas *R$ 2,05/mês* do Agência 10 pro Ilimitado, você leva clientes ilimitados e nunca mais paga anuidade. Qualquer dúvida me chama aqui!`,

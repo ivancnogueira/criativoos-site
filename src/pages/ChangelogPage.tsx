@@ -186,7 +186,7 @@ export const ChangelogPage: React.FC = () => {
               Início
             </a>
             <a href="/#equipe" className="transition hover:text-[#B9FC01]">
-              Os 15 Criativos
+              Os 18 Criativos
             </a>
             <a href="/#planos" className="transition hover:text-[#B9FC01]">
               Planos
@@ -467,7 +467,7 @@ export const ChangelogPage: React.FC = () => {
                   Pronto para operar o CriativoOS no seu computador e na Nuvem 24h?
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Garanta sua licença oficial com os 15 Criativos especializados, navegador inteligente, +253 aplicativos conectados e atualizações automáticas dentro do seu ciclo.
+                  Garanta sua licença oficial com os 18 Criativos especializados, navegador inteligente, +266 aplicativos conectados e atualizações automáticas dentro do seu ciclo.
                 </p>
               </div>
 

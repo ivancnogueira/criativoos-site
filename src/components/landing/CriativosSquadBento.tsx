@@ -7,7 +7,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  CRIATIVOS_15_ROSTER,
+  CRIATIVOS_18_ROSTER,
   type CriativoTier,
 } from "../../data/criativosRoster";
 import { LiveCriativoMascot } from "../mascots/LiveCriativoMascot";
@@ -17,10 +17,11 @@ type FilterValue = "all" | CriativoTier;
 type AvatarGalleryMode = "intercalado" | "cyberpunk" | "mascotes";
 
 const FILTERS: ReadonlyArray<{ id: FilterValue; label: string; count: string }> = [
-  { id: "all", label: "Equipe Completa", count: "15" },
-  { id: "base", label: "Criativos Base (Individual+)", count: "9" },
-  { id: "bonus", label: "Especialistas Bônus (Agência 10+)", count: "3" },
-  { id: "video", label: "Estúdio de Vídeo Reels (Ilimitado)", count: "3" },
+  { id: "all", label: "Equipe Completa", count: "18" },
+  { id: "base", label: "Conteúdo & Marca", count: "9" },
+  { id: "selling", label: "Social Selling & CRM", count: "2" },
+  { id: "bonus", label: "Inteligência & Rosto Real", count: "3" },
+  { id: "video", label: "Estúdio de Vídeo & IA", count: "4" },
 ];
 
 export const CriativosSquadBento: React.FC = () => {
@@ -30,8 +31,8 @@ export const CriativosSquadBento: React.FC = () => {
 
   const filtered =
     filter === "all"
-      ? CRIATIVOS_15_ROSTER
-      : CRIATIVOS_15_ROSTER.filter((c) => c.tier === filter);
+      ? CRIATIVOS_18_ROSTER
+      : CRIATIVOS_18_ROSTER.filter((c) => c.tier === filter);
 
   const handleGlobalModeChange = (nextMode: AvatarGalleryMode) => {
     setVisualMode(nextMode);
@@ -54,15 +55,18 @@ export const CriativosSquadBento: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#B9FC01]/35 bg-[#B9FC01]/10 px-4 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#B9FC01]">
-              // 08 · OS 15 CRIATIVOS AUTÔNOMOS
+              // 08 · OS 18 CRIATIVOS AUTÔNOMOS
             </span>
             <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-              15 Especialistas Únicos Que Passam a{" "}
+              18 Especialistas Únicos Que Passam a{" "}
               <span className="text-[#B9FC01]">Operar Seu Sistema</span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-              Cada especialista cuida de uma parte do seu conteúdo e da sua
-              rotina. Clique no cantinho de qualquer card para trocar o{" "}
+              <strong className="text-white">
+                Todos os 18 especialistas já vêm liberados em qualquer plano
+              </strong>{" "}
+              para cuidar do seu conteúdo, vendas no Direct/WhatsApp e vídeo.
+              Clique no cantinho de qualquer card para trocar o{" "}
               <strong className="text-white">Avatar Cyberpunk</strong> pelo{" "}
               <strong className="text-white">Mascote Vivo oO</strong> ou mude a
               galeria inteira:
@@ -141,8 +145,8 @@ export const CriativosSquadBento: React.FC = () => {
           })}
         </div>
 
-        {/* Grid Full-Width 5 Colunas em XL (altura simétrica h-48 em todos os cards) */}
-        <div className="mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {/* Grid Full-Width 6 Colunas em XL (3 linhas simétricas de 6 cards em todos os 18) */}
+        <div className="mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {filtered.map((spec, idx) => {
             const baseIsCyberpunk =
               visualMode === "intercalado"
@@ -176,9 +180,11 @@ export const CriativosSquadBento: React.FC = () => {
                       className={`absolute top-2.5 right-2.5 z-20 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase ${
                         spec.tier === "video"
                           ? "bg-rose-500/20 text-rose-300"
-                          : spec.tier === "bonus"
-                            ? "bg-purple-500/20 text-purple-300"
-                            : "bg-[#B9FC01]/20 text-[#B9FC01]"
+                          : spec.tier === "selling"
+                            ? "bg-emerald-500/20 text-emerald-300"
+                            : spec.tier === "bonus"
+                              ? "bg-purple-500/20 text-purple-300"
+                              : "bg-[#B9FC01]/20 text-[#B9FC01]"
                       }`}
                     >
                       {spec.tierLabel}
@@ -193,7 +199,7 @@ export const CriativosSquadBento: React.FC = () => {
                       }`}
                     >
                       <img
-                        src={`/images/avatars/${spec.id}.png?v=3`}
+                        src={`/images/avatars/${spec.id}.png?v=4`}
                         alt={`Avatar Cyberpunk ${spec.nome}`}
                         loading="lazy"
                         decoding="async"
@@ -253,7 +259,7 @@ export const CriativosSquadBento: React.FC = () => {
                         />
                       ) : (
                         <img
-                          src={`/images/avatars/${spec.id}.png?v=3`}
+                          src={`/images/avatars/${spec.id}.png?v=4`}
                           alt={`Mini avatar ${spec.nome}`}
                           loading="lazy"
                           decoding="async"

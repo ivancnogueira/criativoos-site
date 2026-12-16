@@ -8,7 +8,7 @@ export type MascotShape =
   | "octo"
   | "diamond";
 
-export type CriativoTier = "base" | "bonus" | "video";
+export type CriativoTier = "base" | "selling" | "bonus" | "video";
 
 export interface CriativoSpecialistSpec {
   id: string;
@@ -37,13 +37,13 @@ export const CLASSIC_SHAPE_PATHS: Record<MascotShape, string> = {
     "M50 8 C54 8 58 10 62 14 L86 38 C92 44 92 56 86 62 L62 86 C56 92 44 92 38 86 L14 62 C8 56 8 44 14 38 L38 14 C42 10 46 8 50 8 Z",
 };
 
-export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
+export const CRIATIVOS_18_ROSTER: readonly CriativoSpecialistSpec[] = [
   {
     id: "estrategista",
     nome: "Estrategista Editorial",
     papel: "Define o calendário do mês, temas e ideias que atraem compradores para o seu perfil.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "hex",
     color: "#31cf76",
     entregaExemplo: "Entrega: Calendário mensal e pautas da semana",
@@ -54,7 +54,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Copywriter Persuasivo",
     papel: "Escreve chamadas magnéticas de capa, textos slide por slide e legendas que geram desejo.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "blob",
     color: "#38bdf8",
     entregaExemplo: "Entrega: Ganchos, textos de slides e legendas prontas",
@@ -65,7 +65,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Diretor de Arte Feed",
     papel: "Cria posts únicos dignos de estúdio fotográfico usando suas fotos reais e suas cores.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "diamond",
     color: "#f27ba5",
     entregaExemplo: "Entrega: Posts de impacto com o seu rosto e logo",
@@ -76,7 +76,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Mestre de Carrosséis",
     papel: "Gera sequências completas de 4 a 10 lâminas conectadas que multiplicam seus salvamentos.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "rounded_square",
     color: "#2dd4bf",
     entregaExemplo: "Entrega: Carrosséis completos prontos para postar",
@@ -87,7 +87,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Especialista em Anúncios",
     papel: "Produz criativos focados em cliques e conversão para suas campanhas de tráfego pago.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "triangle",
     color: "#f97316",
     entregaExemplo: "Entrega: Variações de anúncios prontas para testar",
@@ -98,7 +98,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Designer de Stories",
     papel: "Desenha sequências verticais deixando o espaço livre para suas enquetes, caixinhas e links.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "cloud",
     color: "#eab308",
     entregaExemplo: "Entrega: Sequências de Stories que geram Directs",
@@ -109,7 +109,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Guardião da Sua Marca",
     papel: "Aprende e protege suas cores, fontes e estilo visual para manter seu perfil sempre elegante.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "octo",
     color: "#8b5cf6",
     entregaExemplo: "Entrega: Padronização visual automática da marca",
@@ -120,7 +120,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Publicador do Instagram",
     papel: "Envia a prévia no seu WhatsApp e publica no seu perfil oficial assim que você aprova.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "pill",
     color: "#34479c",
     entregaExemplo: "Entrega: Agendamento e postagem com 1 clique",
@@ -131,18 +131,40 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Analista de Resultados",
     papel: "Acompanha quais posts trouxeram mais alcance e salvamentos para guiar a semana seguinte.",
     tier: "base",
-    tierLabel: "Equipe Base",
+    tierLabel: "Conteúdo & Marca",
     shape: "diamond",
     color: "#6bc7d9",
     entregaExemplo: "Entrega: Resumo fácil do que mais funcionou",
     ferramentas: ["Métricas", "Crescimento"],
   },
   {
+    id: "sdr_prospector",
+    nome: "SDR & Prospector",
+    papel: "Atende leads no Direct e WhatsApp, faz perguntas certas, qualifica no CRM e agenda oportunidades.",
+    tier: "selling",
+    tierLabel: "Social Selling",
+    shape: "pill",
+    color: "#10b981",
+    entregaExemplo: "Entrega: Prospecção ativa, qualificação e CRM atualizado",
+    ferramentas: ["Prospecção", "CRM"],
+  },
+  {
+    id: "closer_comercial",
+    nome: "Closer Comercial",
+    papel: "Assume leads qualificados, apresenta sua oferta com provas reais, contorna objeções e conduz ao fechamento.",
+    tier: "selling",
+    tierLabel: "Social Selling",
+    shape: "hex",
+    color: "#0ea5e9",
+    entregaExemplo: "Entrega: Follow-ups inteligentes e links de fechamento",
+    ferramentas: ["Fechamento", "Follow-up"],
+  },
+  {
     id: "diretor_entregaveis",
     nome: "Gerador de Apresentações",
     papel: "Organiza seus posts e planejamentos em relatórios PDF bonitos para apresentar a clientes.",
     tier: "bonus",
-    tierLabel: "Pacote Bônus",
+    tierLabel: "Inteligência & Rosto",
     shape: "rounded_square",
     color: "#d6b98c",
     entregaExemplo: "Entrega: PDFs e vitrines de aprovação para clientes",
@@ -153,7 +175,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Radar de Concorrentes",
     papel: "Pesquisa o que está viralizando no seu mercado e adapta as melhores ideias para você.",
     tier: "bonus",
-    tierLabel: "Pacote Bônus",
+    tierLabel: "Inteligência & Rosto",
     shape: "octo",
     color: "#6366f1",
     entregaExemplo: "Entrega: Mapa de temas e formatos em alta no nicho",
@@ -164,7 +186,7 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     nome: "Especialista em Rosto Real",
     papel: "Garante que sua fisionomia real apareça nítida e fiel em todas as fotos e artes criadas.",
     tier: "bonus",
-    tierLabel: "Pacote Bônus",
+    tierLabel: "Inteligência & Rosto",
     shape: "blob",
     color: "#a855f7",
     entregaExemplo: "Entrega: Fidelidade total ao seu rosto nas imagens",
@@ -203,4 +225,17 @@ export const CRIATIVOS_15_ROSTER: readonly CriativoSpecialistSpec[] = [
     entregaExemplo: "Entrega: Roteiro fluido com gancho de 3 segundos",
     ferramentas: ["Gravação", "Retenção"],
   },
+  {
+    id: "produtor_cenas_ia",
+    nome: "Produtor de Cenas IA",
+    papel: "Cria takes cinematográficos com 39 técnicas de câmera e continuidade real entre cenas para seus Reels.",
+    tier: "video",
+    tierLabel: "Estúdio de Vídeo",
+    shape: "diamond",
+    color: "#ec4899",
+    entregaExemplo: "Entrega: Takes cinematográficos prontos para edição",
+    ferramentas: ["Cenas IA", "Cinema"],
+  },
 ];
+
+export const CRIATIVOS_15_ROSTER = CRIATIVOS_18_ROSTER;

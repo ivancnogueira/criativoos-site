@@ -68,8 +68,8 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
                 : "Se paga na 1ª campanha ou no 1º cliente atendido"}
             </h4>
             <ul className="mt-4 space-y-2.5 text-base font-medium text-zinc-200 sm:text-lg">
-              <li>• Operador de PC + Navegador + 253 Apps</li>
-              <li>• 15 Criativos com Rosto Real + Raio-X Concorrentes + Reels</li>
+              <li>• Operador de PC + Navegador + 266 Apps</li>
+              <li>• Todos os 18 Criativos (Social Selling, Rosto Real e Reels)</li>
               <li>
                 {isWorkshop
                   ? "• Paga a licença Ilimitada Vitalícia 7,5x logo no 1º mês"
@@ -247,15 +247,15 @@ export const Act4RoiPitchSlides: React.FC<Props> = ({ slideId, edition }) => {
         desc: "Rode no seu notebook, na equipe e em servidor na nuvem 24h com a mesma chave.",
       },
       {
-        title: "Todos os 15 Criativos Liberados",
-        desc: "9 Base + 3 Bônus (Rosto Real, Concorrentes e PDFs) + 3 Diretores de Vídeos Reels.",
+        title: "Todos os 18 Criativos + Nuvem 24h",
+        desc: "9 Conteúdo + 2 Social Selling (SDR e Closer) + 3 Bônus + 4 Vídeo Reels & Cenas IA.",
       },
       {
         title: "Operador de Computador + Navegador Inteligente",
         desc: "Controla pastas, planilhas e pesquisas na web com pausa segura antes de senhas.",
       },
       {
-        title: "+253 Aplicativos Conectados & Rotinas Semanais",
+        title: "+266 Aplicativos Conectados & Rotinas Semanais",
         desc: "Drive, Planilhas, Notion, Gmail, WordPress e relatórios PDF automáticos.",
       },
       {

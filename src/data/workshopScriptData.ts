@@ -138,7 +138,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideTitle: "Como Automatizar o Negócio Além de Posts",
     stageDirection: "[DESTAQUE OS 4 MOTORES: Deixe claro que não é apenas gerador de imagem.]",
     spokenText:
-      "Prestem muita atenção: automatizar o negócio não é só gerar post bonitinho. Aqui temos quatro motores juntos: o Operador de Computador que abre pastas e atualiza planilhas locais, o Navegador Inteligente que pesquisa concorrentes e pausa quando pede login, mais de 253 aplicativos conectados sem taxa por execução e os 15 Criativos entregando no WhatsApp.",
+      "Prestem muita atenção: automatizar o negócio não é só gerar post bonitinho. Aqui temos quatro motores juntos: o Operador de Computador que abre pastas e atualiza planilhas locais, o Navegador Inteligente que pesquisa concorrentes e pausa quando pede login, mais de 266 aplicativos conectados sem taxa por execução e os 18 Criativos entregando e vendendo pelo Direct e WhatsApp.",
   },
   {
     slideId: 8,
@@ -239,10 +239,10 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideId: 18,
     act: 2,
     timeSlot: "10h34 - 10h39",
-    slideTitle: "Contraste: 1 Agente à Mão vs. 15 Prontos de Fábrica",
+    slideTitle: "Contraste: 1 Agente à Mão vs. 18 Prontos de Fábrica",
     stageDirection: "[SEMENTE ESTRATÉGICA: Faça a turma sentir o valor da engenharia já pronta.]",
     spokenText:
-      "Vocês sentiram agora o cuidado necessário para estruturar, dar regras e testar 1 único agente do zero? Pois é. Agora imaginem calibrar 15 especialistas diferentes: estrategista, copywriter, designer de carrossel, stories com zona segura, anúncios, diretor de vídeo e radar de concorrentes. No CriativoOS você já recebe essa equipe calibrada de fábrica.",
+      "Vocês sentiram agora o cuidado necessário para estruturar, dar regras e testar 1 único agente do zero? Pois é. Agora imaginem calibrar 18 especialistas diferentes: estrategista, copywriter, designer de carrossel, stories com zona segura, anúncios, SDR, Closer comercial, produtor de cenas IA, diretor de vídeo e radar de concorrentes. No CriativoOS você já recebe essa equipe calibrada de fábrica.",
   },
   {
     slideId: 19,
@@ -301,7 +301,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideTitle: "Transição 3º Ato: O Próximo Passo do Setup",
     stageDirection: "[MUDE A ENERGIA PARA DECISÃO MADURA E TRANSPARENTE. Lembre que no final desse bloco sairá a 3ª senha surpresa.]",
     spokenText:
-      "Agora entramos no terceiro e último ato. Até aqui você já criou um agente do zero, entendeu os 15 especialistas, gerou seu planejamento de 7 dias e viu a postagem automática com os dois primeiros guias já baixados. Agora vamos resolver o que acontece na próxima sexta-feira e, no finalzinho antes de abrir os QR Codes, eu libero o nosso 3º bônus surpresa prometido!",
+      "Agora entramos no terceiro e último ato. Até aqui você já criou um agente do zero, entendeu os 18 especialistas, gerou seu planejamento de 7 dias e viu a postagem automática com os dois primeiros guias já baixados. Agora vamos resolver o que acontece na próxima sexta-feira e, no finalzinho antes de abrir os QR Codes, eu libero o nosso 3º bônus surpresa prometido!",
   },
   {
     slideId: 25,
@@ -310,16 +310,16 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideTitle: "Passe Trial 7 Dias vs. Licença Definitiva",
     stageDirection: "[APONTAR O CONTRASTE ENTRE OS DOIS CARDS.]",
     spokenText:
-      "Hoje vocês estão com o Passe Trial de 7 dias ativo: ele expira semana que vem, limita o uso a 2 marcas em modo base e mantém trancados os 6 especialistas mais avançados. Ao ativar a licença definitiva com o mesmo e-mail, tudo o que você construiu hoje continua salvo e destrava os recursos Pro.",
+      "Hoje vocês estão com o Passe Trial de 7 dias ativo: ele expira semana que vem, limita o uso a 2 marcas para teste e mantém os recursos de escala bloqueados. Ao ativar a licença definitiva com o mesmo e-mail, tudo o que você construiu hoje continua salvo e destrava os 18 especialistas + VPS 24h.",
   },
   {
     slideId: 26,
     act: 3,
     timeSlot: "12h11 - 12h19",
-    slideTitle: "Os 6 Especialistas Pro Liberados no Definitivo",
-    stageDirection: "[MOSTRE EXEMPLOS REAIS NO APP ENQUANTO CITA OS 6: ROSTO REAL, CONCORRENTES, PDF E 3 REELS.]",
+    slideTitle: "Os 9 Especialistas de Escala, Vídeo & Social Selling Liberados",
+    stageDirection: "[MOSTRE EXEMPLOS REAIS NO APP ENQUANTO CITA OS 9: SDR, CLOSER, ROSTO REAL, CONCORRENTES, PDF, 3 REELS E CENAS IA.]",
     spokenText:
-      "Vejam o que estava com cadeado no Trial e faz toda diferença tanto para o seu negócio quanto para cobrar R$ 1.500+ de clientes: Consistência de Rosto Real preservado em qualquer cenário, Engenharia Reversa de Concorrentes, Diretor de Entregáveis PDF e os 3 Diretores completos para Vídeos Reels com legenda dinâmica.",
+      "Vejam o que faz toda diferença tanto para o seu negócio quanto para cobrar R$ 1.500+ de clientes na licença definitiva: SDR & Prospector + Closer Comercial no Direct e WhatsApp, Consistência de Rosto Real em qualquer cenário, Engenharia Reversa de Concorrentes, Diretor de Entregáveis PDF, os 3 Diretores de Vídeo Reels com legenda dinâmica e o Produtor de Cenas IA.",
   },
   {
     slideId: 27,
@@ -328,7 +328,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideTitle: "Tudo O Que Você Recebe (Value Stack)",
     stageDirection: "[PASSE RÁPIDO PELOS 8 ITENS SEM LER DE FORMA ROBÓTICA.]",
     spokenText:
-      "Esse é o pacote completo que fica na sua máquina: instalador nativo para Windows, Mac e Linux, 10 IAs gratuitas inclusas, Operador de PC e Navegador Seguro, mais de 253 apps sem custo por execução, equipe até 15 criativos, Área de Membros passo a passo, Comunidade Oficial e atualizador em 1 clique.",
+      "Esse é o pacote completo que fica na sua máquina: instalador nativo para Windows, Mac e Linux, 10 IAs gratuitas inclusas, Operador de PC e Navegador Seguro, mais de 266 apps sem custo por execução, todos os 18 criativos + VPS 24h em qualquer plano, Área de Membros passo a passo, Comunidade Oficial e atualizador em 1 clique.",
   },
   {
     slideId: 28,
@@ -346,7 +346,7 @@ export const WORKSHOP_SCRIPT_BLOCKS: readonly WorkshopScriptBlock[] = [
     slideTitle: "Diferença Clara Entre os 3 Planos",
     stageDirection: "[EXPLIQUE A TABELA LINHA POR LINHA PARA NÃO HAVER DÚVIDA DE ESCOLHA.]",
     spokenText:
-      "Antes de mostrar os preços de aluno, olha exatamente a diferença técnica dos três planos para você escolher sem erro: o Individual atende 2 marcas em 2 PCs com os 9 Base; o Agência 10 vai a 10 marcas em 3 PCs com 12 Criativos, ainda anual; e o Agência Ilimitada libera clientes ilimitados, 5 PCs, nuvem 24h, todos os 15 criativos com Vídeos Reels e é VITALÍCIO.",
+      "Antes de mostrar os preços de aluno, olha exatamente a diferença técnica dos três planos para você escolher sem erro: os 18 Criativos e o uso em servidor VPS 24h já vêm liberados em TODOS os planos! O que muda é só a escala e o tempo de acesso: o Individual atende 2 marcas/VPS em 2 PCs; o Agência 10 vai a 10 marcas/VPS em 3 PCs, ainda anual; e o Agência Ilimitada libera clientes e servidores VPS ilimitados, 5 PCs e é VITALÍCIO.",
   },
   {
     slideId: 30,

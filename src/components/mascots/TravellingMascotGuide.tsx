@@ -23,7 +23,7 @@ const STOPS: readonly SectionStop[] = [
     shape: "hex",
     color: "#31cf76",
     side: "right",
-    message: "Role a página! Eu navego com você mostrando da infraestrutura VPS aos 15 Criativos.",
+    message: "Role a página! Eu navego com você mostrando da infraestrutura VPS aos 18 Criativos.",
     nextSectionId: "diferenciais",
   },
   {
@@ -41,7 +41,7 @@ const STOPS: readonly SectionStop[] = [
     shape: "diamond",
     color: "#2dd4bf",
     side: "right",
-    message: "Computer Use, Browser Chromium CDP, 253+ Apps e Cofre AES-256-GCM em ação!",
+    message: "Computer Use, Browser Chromium CDP, 266+ Apps e Cofre AES-256-GCM em ação!",
     nextSectionId: "infra-vps",
   },
   {
@@ -77,7 +77,7 @@ const STOPS: readonly SectionStop[] = [
     shape: "diamond",
     color: "#f27ba5",
     side: "right",
-    message: "Explore por dentro: Chat, Computer Use & VPS, Grafos 253+ Apps e Estúdio Reels.",
+    message: "Explore por dentro: Chat, Computer Use & VPS, Grafos 266+ Apps e Estúdio Reels.",
     nextSectionId: "equipe",
   },
   {
@@ -86,7 +86,7 @@ const STOPS: readonly SectionStop[] = [
     shape: "hex",
     color: "#ef4444",
     side: "left",
-    message: "São 15 Avatares Cyberpunk exclusivos! Alterne também para nossos Mascotes oO.",
+    message: "São 18 Avatares Cyberpunk exclusivos! Alterne também para nossos Mascotes oO.",
     nextSectionId: "whatsapp",
   },
   {

@@ -45,7 +45,7 @@ const WORKFLOW_STEPS: readonly WorkflowStepCard[] = [
     number: "03",
     title: "3. Criar Carrossel e Legenda",
     desc: "Monta as imagens com sua identidade, suas fotos reais e escreve a legenda pronta.",
-    appBadge: "Estúdio dos 15 Criativos",
+    appBadge: "Estúdio dos 18 Criativos",
     icon: Sparkles,
   },
   {

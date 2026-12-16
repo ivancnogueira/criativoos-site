@@ -63,7 +63,7 @@ export const Footer: React.FC = () => {
             Agências &amp; Empresas
           </a>
           <a href="/#equipe" className="hover:text-[#B9FC01]">
-            Os 15 Criativos
+            Os 18 Criativos
           </a>
           <a href="/#planos" className="hover:text-[#B9FC01]">
             Planos Oficiais

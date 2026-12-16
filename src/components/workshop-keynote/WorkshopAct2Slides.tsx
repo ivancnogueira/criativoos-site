@@ -17,7 +17,7 @@ import {
   Unlock,
   Wrench,
 } from "lucide-react";
-import { CRIATIVOS_15_ROSTER } from "../../data/criativosRoster";
+import { CRIATIVOS_18_ROSTER } from "../../data/criativosRoster";
 import {
   WORKSHOP_AGENT_BLUEPRINT_COPY,
   WORKSHOP_AGENT_TEST_PROMPT,
@@ -290,9 +290,9 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 19: OS 9 ESPECIALISTAS QUE JÁ VÊM PRONTOS NA EQUIPE BASE
+  // SLIDE 19: OS 9 ESPECIALISTAS DE CONTEUDO DA EQUIPE
   if (slideId === 19) {
-    const baseRoster = CRIATIVOS_15_ROSTER.filter((c) => c.tier === "base");
+    const baseRoster = CRIATIVOS_18_ROSTER.filter((c) => c.tier === "base");
 
     return (
       <div className="mx-auto grid w-full max-w-6xl gap-3.5 text-left sm:grid-cols-3">
@@ -510,7 +510,7 @@ export const WorkshopAct2Slides: React.FC<Props> = ({ slideId }) => {
         {[
           { icon: Cpu, title: "Operador de PC", sub: "Pastas e planilhas locais" },
           { icon: Globe, title: "Navegador Seguro", sub: "Pausa antes de senhas" },
-          { icon: Layers, title: "+253 Aplicativos", sub: "Drive, Gmail, Notion" },
+          { icon: Layers, title: "+266 Aplicativos", sub: "Drive, Gmail, Notion" },
           { icon: Cloud, title: "Nuvem 24h (VPS)", sub: "Rotinas mesmo PC fechado" },
         ].map((item) => {
           const Icon = item.icon;

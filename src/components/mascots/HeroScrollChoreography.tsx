@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CRIATIVOS_15_ROSTER, type MascotShape } from "../../data/criativosRoster";
+import { CRIATIVOS_18_ROSTER, type MascotShape } from "../../data/criativosRoster";
 import { LiveCriativoMascot } from "./LiveCriativoMascot";
 
 if (typeof window !== "undefined") {
@@ -9,13 +9,13 @@ if (typeof window !== "undefined") {
 }
 
 const HERO_MASCOT_SIZES: readonly number[] = [
-  78, 52, 32, 46, 74, 36, 54,
-  34, 76, 56, 48, 82, 32, 54, 36,
+  78, 52, 32, 46, 74, 36, 54, 48, 32,
+  34, 76, 56, 48, 82, 32, 54, 36, 44,
 ];
 
 const HERO_MASCOT_OPACITIES: readonly number[] = [
-  1, 0.95, 0.75, 0.9, 1, 0.8, 0.95,
-  0.75, 1, 0.95, 0.9, 1, 0.75, 0.95, 0.8,
+  1, 0.95, 0.75, 0.9, 1, 0.8, 0.95, 0.9, 0.75,
+  0.75, 1, 0.95, 0.9, 1, 0.75, 0.95, 0.8, 0.9,
 ];
 
 const LEADER_3A = 0;
@@ -23,15 +23,15 @@ const LEADER_3B = 1;
 const LEADER_3C = 6;
 
 /**
- * Ordem da fila alternando os lados Esquerdo (C-R-I-A-T) e Direito (S-O-O-V)
+ * Ordem da fila alternando os lados Esquerdo (0..8) e Direito (9..17)
  * dos mascotes mais próximos ao funil central até os das extremidades,
  * garantindo escoamento em fila e queda escalonada de no máximo 3 por vez.
  */
 const QUEUE_ORDER: readonly number[] = [
-  6, 10, 4, 11, 2, 7, 5, 9, 1, 13, 0, 8, 3, 12, 14,
+  6, 12, 4, 13, 2, 9, 7, 15, 5, 11, 1, 17, 8, 10, 0, 14, 3, 16,
 ];
 
-const QUEUE_RANK: readonly number[] = CRIATIVOS_15_ROSTER.map((_, idx) => {
+const QUEUE_RANK: readonly number[] = CRIATIVOS_18_ROSTER.map((_, idx) => {
   const pos = QUEUE_ORDER.indexOf(idx);
   return pos >= 0 ? pos : idx;
 });
@@ -130,7 +130,7 @@ function catmullRomPoint(
 }
 
 /**
- * Orquestração GSAP no espaço do documento conduzindo os 15 mascotes da Hero
+ * Orquestração GSAP no espaço do documento conduzindo os 18 mascotes da Hero
  * pelo corredor central (com escala até 1.55x e sombra expandida) até a Dobra 2,
  * deixando 3 líderes escorregarem para as âncoras de 3A, 3B e 3C.
  */
@@ -230,7 +230,7 @@ export const HeroScrollChoreography: React.FC = () => {
             : 0;
 
           const slots: Array<{ x: number; y: number; size: number }> = [];
-          for (let i = 0; i < CRIATIVOS_15_ROSTER.length; i++) {
+          for (let i = 0; i < CRIATIVOS_18_ROSTER.length; i++) {
             const slotContainer = document.querySelector<HTMLElement>(
               `[data-hero-slot="${i}"]`
             );
@@ -331,17 +331,17 @@ export const HeroScrollChoreography: React.FC = () => {
             size: 52,
           };
           const baseOpacity = HERO_MASCOT_OPACITIES[idx] ?? 1;
-          const isLeft = idx <= 6;
-          const laneIdx = isLeft ? idx : idx - 7;
+          const isLeft = idx <= 8;
+          const laneIdx = isLeft ? idx : idx - 9;
 
-          // Pouso distribuído em largura total sobre os 2 cards da Dobra 2
-          const onLeftCard = idx < 6;
+          // Pouso distribuído em largura total sobre os 2 cards da Dobra 2 (9 e 9)
+          const onLeftCard = idx < 9;
           const landX = onLeftCard
-            ? lerp(m.leftCardLeft + 44, m.leftCardRight - 44, idx / 5)
+            ? lerp(m.leftCardLeft + 44, m.leftCardRight - 44, idx / 8)
             : lerp(
                 m.rightCardLeft + 44,
                 m.rightCardRight - 44,
-                (idx - 6) / 8
+                (idx - 9) / 8
               );
           const landY = m.cardsTopY - 26;
           const landScale = clamp(50 / slot.size, 0.75, 1.35);
@@ -369,7 +369,7 @@ export const HeroScrollChoreography: React.FC = () => {
             );
 
             const rank = QUEUE_RANK[idx] ?? idx;
-            const rankNorm = rank / 14;
+            const rankNorm = rank / Math.max(1, CRIATIVOS_18_ROSTER.length - 1);
             const entryDelay = rankNorm * 0.20;
             const tFunnel = lerp(0.06, 0.83, rankNorm);
             const dropSpan = 0.15;
@@ -499,7 +499,7 @@ export const HeroScrollChoreography: React.FC = () => {
             };
           }
 
-          // Os 12 não-líderes descansam e atenuam suavemente sobre a Dobra 2 antes de 3A
+          // Os 15 não-líderes descansam e atenuam suavemente sobre a Dobra 2 antes de 3A
           const isLeader =
             idx === LEADER_3A || idx === LEADER_3B || idx === LEADER_3C;
           if (!isLeader) {
@@ -775,8 +775,8 @@ export const HeroScrollChoreography: React.FC = () => {
         };
 
         let lastActive: boolean | null = null;
-        const lastOpacities = new Float32Array(CRIATIVOS_15_ROSTER.length).fill(-1);
-        const lastShadowOpacities = new Float32Array(CRIATIVOS_15_ROSTER.length).fill(-1);
+        const lastOpacities = new Float32Array(CRIATIVOS_18_ROSTER.length).fill(-1);
+        const lastShadowOpacities = new Float32Array(CRIATIVOS_18_ROSTER.length).fill(-1);
 
         if (orbitLayerEl) {
           orbitLayerEl.style.transition = "opacity 120ms ease-out";
@@ -809,7 +809,7 @@ export const HeroScrollChoreography: React.FC = () => {
             return;
           }
 
-          for (let i = 0; i < CRIATIVOS_15_ROSTER.length; i++) {
+          for (let i = 0; i < CRIATIVOS_18_ROSTER.length; i++) {
             const cloneEl = cloneRefs.current[i];
             if (!cloneEl) continue;
 
@@ -943,7 +943,7 @@ export const HeroScrollChoreography: React.FC = () => {
         className="pointer-events-none absolute inset-0"
         style={{ opacity: 0 }}
       >
-        {CRIATIVOS_15_ROSTER.map((spec, idx) => {
+        {CRIATIVOS_18_ROSTER.map((spec, idx) => {
           const size = HERO_MASCOT_SIZES[idx] ?? 52;
           return (
             <div

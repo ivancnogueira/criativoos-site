@@ -40,7 +40,7 @@ const PROFILES = [
       "Para empresas que querem unir produção criativa de vendas com rotinas automáticas no Google Drive, planilhas, atendimento e programas do computador.",
     gains: [
       "Operador de Computador operando sistemas internos e organizando arquivos",
-      "+253 aplicativos conectados em rotinas visuais sem mensalidade extra",
+      "+266 aplicativos conectados em rotinas visuais sem mensalidade extra",
       "Pode rodar no PC da equipe ou em servidor na nuvem 24h por dia",
     ],
   },

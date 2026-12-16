@@ -35,8 +35,8 @@ export const InfiniteShowcase: React.FC = () => {
 
         <p className="mx-auto mt-4 max-w-2xl text-base text-slate-400 sm:text-lg">
           Enquanto o CriativoOS opera programas no PC, pesquisa concorrentes no
-          navegador e conecta 253+ aplicativos, seus 15 Criativos entregam artes
-          prontas com seu rosto, tipografia e identidade visual:
+          navegador e conecta 266+ aplicativos, seus 18 Criativos entregam artes
+          prontas e conduzem vendas mantendo seu rosto e identidade visual:
         </p>
       </div>
 

@@ -14,7 +14,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Serve para agências e social medias que atendem vários clientes?",
-    a: "Sim. Cada marca ou cliente possui pastas separadas e isoladas (fotos de rosto, logotipo, paleta, histórico e relatórios PDF sem misturar nada). No plano Agência Ilimitada você cadastra contas sem limite em até 5 máquinas com todos os 15 Criativos.",
+    a: "Sim. Todos os planos já liberam os 18 Criativos completos e suporte a servidor VPS na nuvem 24h dentro da sua cota, com pastas separadas e isoladas por marca (fotos de rosto, logotipo, paleta, histórico e relatórios PDF sem misturar nada). No plano Agência Ilimitada você cadastra contas e servidores sem limite em até 5 máquinas.",
   },
   {
     q: "Preciso saber programar ou abrir tela preta de código?",

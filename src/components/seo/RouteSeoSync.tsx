@@ -11,9 +11,9 @@ interface RouteSeoMeta {
 const DOMAIN = "https://criativoos.com.br";
 
 const HOME_SEO: RouteSeoMeta = {
-  title: "CriativoOS | Equipe de 15 Especialistas com IA e Automacao no Seu Computador",
+  title: "CriativoOS | Equipe de 18 Especialistas com IA e Automacao no Seu Computador",
   description:
-    "Centralize operacao de computador, navegador inteligente, +253 aplicativos e 15 Criativos de IA com seu rosto real, nuvem 24h e aprovacao pelo WhatsApp.",
+    "Centralize operacao de computador, navegador inteligente, +266 aplicativos, Social Selling e 18 Criativos de IA com seu rosto real, nuvem 24h e WhatsApp.",
   robots:
     "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   canonicalPath: "/",
@@ -156,7 +156,7 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
   "/agencia-2k": {
     title: "Minha Agencia de Social Media com IA | Plano 2K - CriativoOS",
     description:
-      "Monte sua Agencia de Social Media com IA em 1 Sabado com CRM Completo, Equipe de Prospeccao IA, Dossie PDF e 15 Criativos para estruturar seus primeiros 4 clientes de R$ 500/mes.",
+      "Monte sua Agencia de Social Media com IA em 1 Sabado com CRM Completo, Equipe de Prospeccao IA, Dossie PDF e 18 Criativos para estruturar seus primeiros 4 clientes de R$ 500/mes.",
     robots:
       "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     canonicalPath: "/agencia-2k",
@@ -164,7 +164,7 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
   "/minha-agencia-ia": {
     title: "Minha Agencia de Social Media com IA | Plano 2K - CriativoOS",
     description:
-      "Monte sua Agencia de Social Media com IA em 1 Sabado com CRM Completo, Equipe de Prospeccao IA, Dossie PDF e 15 Criativos para estruturar seus primeiros 4 clientes de R$ 500/mes.",
+      "Monte sua Agencia de Social Media com IA em 1 Sabado com CRM Completo, Equipe de Prospeccao IA, Dossie PDF e 18 Criativos para estruturar seus primeiros 4 clientes de R$ 500/mes.",
     robots:
       "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     canonicalPath: "/minha-agencia-ia",

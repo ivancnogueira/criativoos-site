@@ -47,12 +47,12 @@ const NEW_WAY_PILLARS = [
     text: "O CriativoOS vê a tela com segurança, abre seus programas locais, organiza pastas de clientes, pesquisa concorrentes ao vivo e preenche rotinas automáticas.",
   },
   {
-    bold: "+253 Aplicativos Conectados + Servidor na Nuvem 24h:",
+    bold: "+266 Aplicativos Conectados + Servidor na Nuvem 24h:",
     text: "Conecte Google Drive, Notion, Gmail, planilhas e seus sistemas em rotinas visuais automáticas no seu computador ou rodando 24h na nuvem mesmo com o notebook desligado.",
   },
   {
-    bold: "15 Criativos Autônomos Com Seu Rosto Real + Estúdio de Reels:",
-    text: "Do gancho ao carrossel de 10 lâminas, posts, stories, anúncios e vídeos verticais editados, preservando suas fotos, logotipo e cores em pastas separadas por cliente.",
+    bold: "18 Criativos Autônomos (Conteúdo, Social Selling e Reels):",
+    text: "Do gancho ao carrossel de 10 lâminas, posts, stories, anúncios, atendimento comercial no Direct/WhatsApp e vídeos com cenas IA, preservando suas fotos, logotipo e cores em pastas separadas por cliente.",
   },
   {
     bold: "10 Inteligências Artificiais Gratuitas + Controle Pelo WhatsApp:",
@@ -160,7 +160,7 @@ export const OldVsNewOSComparison: React.FC = () => {
             <p className="text-sm leading-relaxed text-slate-400 sm:text-base">
               Em vez de remendar agências lentas, profissionais avulsos e 10
               assinaturas em dólar todo mês, você centraliza tarefas no seu
-              computador, rotinas automáticas e 15 especialistas em um só lugar.
+              computador, rotinas automáticas e 18 especialistas em um só lugar.
             </p>
           </div>
         </div>
@@ -264,7 +264,7 @@ export const OldVsNewOSComparison: React.FC = () => {
                         Com o CriativoOS
                       </h3>
                       <p className="text-xs font-semibold text-[#B9FC01]">
-                        Operador de Computador + Nuvem 24h + 253+ Apps + 15 Criativos
+                        Operador de Computador + Nuvem 24h + 266+ Apps + 18 Criativos
                       </p>
                     </div>
                   </div>
@@ -352,7 +352,7 @@ export const OldVsNewOSComparison: React.FC = () => {
                       Integrações Nativas
                     </div>
                     <div className="mt-1 font-display text-lg font-bold text-white">
-                      +253 Aplicativos
+                      +266 Aplicativos
                     </div>
                   </div>
                   <div className="rounded-2xl border border-[#B9FC01]/25 bg-black/40 p-3.5">

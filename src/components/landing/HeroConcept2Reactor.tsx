@@ -123,10 +123,10 @@ export const HeroConcept2Reactor: React.FC<{
               data-r2-reveal
               className="max-w-xl text-xs leading-relaxed text-zinc-400 sm:text-sm lg:text-base"
             >
-              O <strong className="text-white">CriativoOS</strong> instala 15
+              O <strong className="text-white">CriativoOS</strong> instala 18
               agentes especialistas na sua máquina para controlar programas do
-              seu computador, navegar na web, conectar 253+ aplicativos, criar
-              seus posts e vídeos com o seu rosto e operar 24 horas pelo seu
+              seu computador, navegar na web, conectar 266+ aplicativos, criar
+              seus posts, cenas IA e vídeos e operar 24 horas pelo Direct e
               WhatsApp.
             </p>
 
@@ -235,7 +235,7 @@ export const HeroConcept2Reactor: React.FC<{
                 </div>
               </div>
 
-              {/* 3. Card Superior Direito: Grafo de 253+ Apps Conectados */}
+              {/* 3. Card Superior Direito: Grafo de 266+ Apps Conectados */}
               <div
                 data-r2-reveal
                 className="absolute top-1 right-0 w-36 rounded-2xl border border-white/10 bg-[#0D1017]/88 p-2.5 shadow-2xl backdrop-blur-xl lg:top-3 lg:w-48 lg:p-4 xl:w-56"
@@ -245,7 +245,7 @@ export const HeroConcept2Reactor: React.FC<{
                   <GitBranch className="h-3.5 w-3.5 text-[#B9FC01]" />
                 </div>
                 <div className="mt-1 font-display text-lg font-extrabold text-white lg:text-2xl">
-                  253+ Apps
+                  266+ Apps
                 </div>
                 <div className="mt-2 flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-2 py-1 font-mono text-[9px] text-[#B9FC01] lg:px-2.5 lg:py-1.5 lg:text-[10px]">
                   <span>PC</span>
@@ -256,7 +256,7 @@ export const HeroConcept2Reactor: React.FC<{
                 </div>
               </div>
 
-              {/* 4. Card Inferior Direito: 15 Agentes Especialistas (Anel Radial) */}
+              {/* 4. Card Inferior Direito: 18 Agentes Especialistas (Anel Radial) */}
               <div
                 data-r2-reveal
                 className="absolute bottom-2 right-0 w-36 rounded-2xl border border-white/10 bg-[#0D1017]/88 p-2.5 shadow-2xl backdrop-blur-xl lg:bottom-4 lg:w-48 lg:p-4 xl:w-56"
@@ -267,7 +267,7 @@ export const HeroConcept2Reactor: React.FC<{
                 <div className="mt-1.5 flex items-center justify-between">
                   <div>
                     <div className="font-display text-lg font-extrabold text-[#B9FC01] lg:text-2xl">
-                      15 / 15
+                      18 / 18
                     </div>
                     <div className="text-[10px] text-zinc-400 lg:text-[11px]">
                       Criativos Prontos
@@ -299,13 +299,13 @@ export const HeroConcept2Reactor: React.FC<{
           <div className="rounded-xl border border-white/10 bg-[#0D1017]/90 p-3">
             <div className="text-[11px] text-zinc-400">Integrações</div>
             <div className="font-display text-lg font-extrabold text-white">
-              253+ Apps
+              266+ Apps
             </div>
           </div>
           <div className="rounded-xl border border-white/10 bg-[#0D1017]/90 p-3">
             <div className="text-[11px] text-zinc-400">Equipe Autônoma</div>
             <div className="font-display text-lg font-extrabold text-[#B9FC01]">
-              15 / 15 Prontos
+              18 / 18 Prontos
             </div>
           </div>
         </div>

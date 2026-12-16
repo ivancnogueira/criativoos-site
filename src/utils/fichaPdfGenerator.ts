@@ -373,7 +373,7 @@ function drawFooter(pdf: jsPDF, pageNum: number, totalPages: number) {
   pdf.setFontSize(7);
   pdf.setTextColor(C_MUTED[0], C_MUTED[1], C_MUTED[2]);
   pdf.text(
-    "CriativoOS | Sistema Operacional Autonomo com 15 Criativos de IA",
+    "CriativoOS | Sistema Operacional Autonomo com 18 Criativos de IA",
     MARGIN_X,
     y
   );

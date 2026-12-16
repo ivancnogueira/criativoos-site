@@ -96,7 +96,7 @@ const AGENDA_STEPS: AgendaStep[] = [
     subtitle: "Para você entrar no Sábado às 09h00 direto na prospecção e entrega comercial.",
     bullets: [
       "Instalação guiada do CriativoOS em 2 cliques no Windows, Mac ou Linux (sem programação nem tela preta).",
-      "Ativação do Trial de 96 horas 100% liberado (CRM, Equipe de Prospecção IA, Pastas Isoladas e todos os 15 Criativos abertos).",
+      "Ativação do Trial de 96 horas 100% liberado (CRM, Equipe de Prospecção IA, Pastas Isoladas e todos os 18 Criativos abertos).",
       "Seleção de uma das 10 IAs gratuitas inclusas e criação da primeira pasta isolada de demonstração.",
     ],
     deliverable: "Sistema rodando no seu computador e primeira pasta de cliente-alvo criada.",
@@ -139,7 +139,7 @@ const AGENDA_STEPS: AgendaStep[] = [
       "Ativação da automação Comentário para Direct (economizando ferramenta externa para o cliente) e aprovação respondendo 1 no WhatsApp.",
     ],
     deliverable: "Pacote demonstrativo completo pronto para encantar o empresário no WhatsApp.",
-    motors: ["15 Criativos", "Automação Direct", "Aprovação WhatsApp 1"],
+    motors: ["18 Criativos", "Automação Direct", "Aprovação WhatsApp 1"],
   },
   {
     code: "SÁBADO · BLOCO 4",
@@ -184,7 +184,7 @@ const COMPARISON_ROWS = [
   {
     item: "Produção de posts, carrosséis, Rosto Real e Reels",
     fragmented: "Assinaturas em dólar de IA + editor + banco de imagens",
-    criativo: "15 Criativos inclusos + 10 IAs gratuitas sem taxa extra",
+    criativo: "18 Criativos inclusos + 10 IAs gratuitas sem taxa extra",
   },
   {
     item: "Automação de Comentário para Direct dos clientes",
@@ -213,7 +213,7 @@ const FAQS = [
   },
   {
     q: "Vou pagar assinatura de ChatGPT, API em dólar ou ManyChat por fora?",
-    a: "Não. O CriativoOS já traz 10 inteligências artificiais gratuitas inclusas para começar imediatamente, além de CRM nativo, Equipe de Prospecção, 15 Criativos e automação de Comentário para Direct integrados no mesmo aplicativo.",
+    a: "Não. O CriativoOS já traz 10 inteligências artificiais gratuitas inclusas para começar imediatamente, além de CRM nativo, Equipe de Prospecção, 18 Criativos e automação de Comentário para Direct integrados no mesmo aplicativo.",
   },
   {
     q: "O que precisa para participar? Funciona no celular ou precisa de computador?",
@@ -377,7 +377,7 @@ export const Agencia2kPage: React.FC = () => {
 
               <p className="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg">
                 Sem experiência prévia, sem virar refém do Canva e sem gastar R$ 1 em anúncios. No Sábado de manhã (com Pré-Live de instalação na Sexta às 19h30), você ativa o único sistema com{" "}
-                <strong className="text-white">Equipe de Prospecção IA + CRM Completo + Pastas Isoladas + 15 Criativos</strong>, prospecta empresas locais reais no seu CRM e sai com o diagnóstico e o pacote demonstrativo prontos para fechar contratos de R$ 500/mês.
+                <strong className="text-white">Equipe de Prospecção IA + CRM Completo + Pastas Isoladas + 18 Criativos</strong>, prospecta empresas locais reais no seu CRM e sai com o diagnóstico e o pacote demonstrativo prontos para fechar contratos de R$ 500/mês.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -620,7 +620,7 @@ export const Agencia2kPage: React.FC = () => {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-200 sm:text-base">
                   O CriativoOS é o único ecossistema que junta na mesma tela{" "}
-                  <strong className="text-[#b9fc01]">Equipe de Prospecção com IA + CRM Completo + Pastas Isoladas por Cliente + 15 Criativos + Automação Comentário para Direct</strong>. Você encontra o cliente, fecha, entrega e aprova tudo no WhatsApp com 1.
+                  <strong className="text-[#b9fc01]">Equipe de Prospecção com IA + CRM Completo + Pastas Isoladas por Cliente + 18 Criativos + Automação Comentário para Direct</strong>. Você encontra o cliente, fecha, entrega e aprova tudo no WhatsApp com 1.
                 </p>
               </div>
               <a
@@ -1290,7 +1290,7 @@ export const Agencia2kPage: React.FC = () => {
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#b9fc01]" />
                     <span>
-                      <strong className="text-white">Trial 96h 100% Liberado</strong> (Equipe de Prospecção IA + CRM + 15 Criativos + Rosto Real + Reels abertos até Terça 23h59)
+                      <strong className="text-white">Trial 96h 100% Liberado</strong> (Equipe de Prospecção IA + CRM + 18 Criativos + Rosto Real + Reels abertos até Terça 23h59)
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">

@@ -36,7 +36,7 @@ export const HomePage: React.FC = () => {
       <MotorBrowserSection />
       {/* 03C. Rotinas Automaticas Montadas ao Vivo no Scroll */}
       <MotorWorkflowsSection />
-      {/* 03D. +253 Aplicativos Conectados em 3 Trilhas Infinitas */}
+      {/* 03D. +266 Aplicativos Conectados em 3 Trilhas Infinitas */}
       <IntegrationsMarqueeSection />
       {/* 03E. Cofre Blindado e Controle Total */}
       <VaultSecuritySection />
@@ -48,7 +48,7 @@ export const HomePage: React.FC = () => {
       <UnifiedStudioOutputsSection />
       {/* 07. Cockpit Por Dentro (Modo Escuro Volt / Modo Claro Cobalt) */}
       <InsideCockpitSimulator />
-      {/* 08. Os 15 Especialistas Intercalados (Avatares Cyberpunk + Mascotes oO) */}
+      {/* 08. Os 18 Especialistas Intercalados (Avatares Cyberpunk + Mascotes oO) */}
       <CriativosSquadBento />
       {/* 09. Comando 24h no Bolso via WhatsApp */}
       <WhatsAppApprovalSimulator />

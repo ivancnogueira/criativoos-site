@@ -99,7 +99,7 @@ export const TechnicalManualSection: React.FC<TechnicalManualSectionProps> = ({ 
                     CriativoOS
                   </p>
                   <p className="text-xs text-slate-300">
-                    Use essa folha 8K como ancora fixa dos 15 Criativos de IA no seu computador.
+                    Use essa folha 8K como ancora fixa dos 18 Criativos de IA no seu computador.
                   </p>
                 </div>
                 <a

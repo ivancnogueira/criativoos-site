@@ -158,7 +158,7 @@ export const OsEnginesBentoSection: React.FC = () => {
             </BorderGlow>
           </div>
 
-          {/* Card 3: 253+ Apps & Workflows em Grafo (5 cols) */}
+          {/* Card 3: 266+ Apps & Workflows em Grafo (5 cols) */}
           <div className="lg:col-span-5">
             <BorderGlow
               backgroundColor="rgba(13, 12, 22, 0.88)"
@@ -174,7 +174,7 @@ export const OsEnginesBentoSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-purple-300">
-                      Motor 03 · 253+ Apps &amp; Grafos
+                      Motor 03 · 266+ Apps &amp; Grafos
                     </span>
                     <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
                       Workflows Visuais &amp; Rotinas

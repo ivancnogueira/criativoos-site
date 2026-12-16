@@ -427,12 +427,12 @@ export const WorkshopAct1Slides: React.FC<Props> = ({ slideId }) => {
       },
       {
         icon: Layers,
-        title: "+253 Aplicativos",
+        title: "+266 Aplicativos",
         bullets: ["Drive, Gmail, Notion", "Zero taxa por execução"],
       },
       {
         icon: Bot,
-        title: "15 Criativos + Zap",
+        title: "18 Criativos + Zap",
         bullets: ["Conteúdo com rosto real", "Publica respondendo 1"],
       },
     ];

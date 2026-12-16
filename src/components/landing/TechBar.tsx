@@ -10,7 +10,7 @@ const TECH_ECOSYSTEM = [
   { label: "Remotion", detail: "Reels 1080p MP4" },
   { label: "WhatsApp QR", detail: "Aprovação + Self-Chat" },
   { label: "Chromium CDP", detail: "Navegador + Takeover" },
-  { label: "253+ Apps MCP", detail: "Loja Unificada" },
+  { label: "266+ Apps MCP", detail: "Loja Unificada" },
 ];
 
 export const TechBar: React.FC = () => {

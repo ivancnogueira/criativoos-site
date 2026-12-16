@@ -14,7 +14,7 @@ import {
   Server,
   Sun,
 } from "lucide-react";
-import { CRIATIVOS_15_ROSTER } from "../../data/criativosRoster";
+import { CRIATIVOS_18_ROSTER } from "../../data/criativosRoster";
 import { LiveCriativoMascot } from "../mascots/LiveCriativoMascot";
 import { BorderGlow } from "../fx/BorderGlow";
 
@@ -66,7 +66,7 @@ export const Act3InsideProductSlides: React.FC<Props> = ({ slideId }) => {
                 "Equipe & Conversas",
                 "Estúdio do Instagram",
                 "Rotinas Automáticas",
-                "Loja +253 Aplicativos",
+                "Loja +266 Aplicativos",
                 "WhatsApp & Nuvem 24h",
               ].map((item) => (
                 <div key={item} className="rounded-xl bg-current/5 px-3 py-2 font-semibold">
@@ -205,7 +205,7 @@ export const Act3InsideProductSlides: React.FC<Props> = ({ slideId }) => {
       <div className="grid w-full gap-5 text-left md:grid-cols-3">
         <div className="rounded-3xl border border-white/15 bg-[#12151D] p-7">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-2xl font-extrabold text-[#B9FC01]">+253 APPS</span>
+            <span className="font-mono text-2xl font-extrabold text-[#B9FC01]">+266 APPS</span>
             <Layers className="h-7 w-7 text-[#B9FC01]" />
           </div>
           <h4 className="mt-3 font-display text-2xl font-extrabold text-white">
@@ -253,23 +253,23 @@ export const Act3InsideProductSlides: React.FC<Props> = ({ slideId }) => {
 
   if (slideId === 12) {
     return (
-      <div className="grid w-full gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
-        {CRIATIVOS_15_ROSTER.map((spec) => (
+      <div className="grid w-full gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {CRIATIVOS_18_ROSTER.map((spec) => (
           <div
             key={spec.id}
-            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-[#12151D] p-4 text-left transition hover:border-[#B9FC01]/50"
+            className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#12151D] p-3.5 text-left transition hover:border-[#B9FC01]/50"
           >
             <LiveCriativoMascot
               shape={spec.shape}
               color={spec.color}
-              size={46}
+              size={42}
               label={spec.nome}
             />
             <div className="min-w-0">
-              <div className="text-sm font-extrabold leading-tight text-white sm:text-base">
+              <div className="text-xs font-extrabold leading-tight text-white sm:text-sm">
                 {spec.nome}
               </div>
-              <div className="mt-1 font-mono text-xs font-bold text-[#B9FC01]">
+              <div className="mt-1 font-mono text-[10px] font-bold text-[#B9FC01]">
                 {spec.tierLabel}
               </div>
             </div>

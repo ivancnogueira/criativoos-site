@@ -1,14 +1,14 @@
 # CriativoOS
 
-> Sistema Operacional Autonomo instalado no computador (Windows, macOS e Linux) e pronto para rodar 24h em servidor na nuvem (Linux / Docker), reunindo Operador de Desktop, Navegador Inteligente, +253 aplicativos conectados em fluxos visuais, 15 Especialistas Criativos com IA preservando seu rosto real e controle direto pelo WhatsApp.
+> Sistema Operacional Autonomo instalado no computador (Windows, macOS e Linux) e pronto para rodar 24h em servidor na nuvem (Linux / Docker), reunindo Operador de Desktop, Navegador Inteligente, +266 aplicativos conectados em fluxos visuais, 18 Especialistas Criativos com IA preservando seu rosto real, Social Selling e controle direto pelo WhatsApp.
 
 URL oficial: https://criativoos.com.br/
-Versao atual: v1.2.11
+Versao atual: v1.3.0
 Idioma principal: Portugues do Brasil (pt-BR)
 
 ## Visao Geral Rapida para Assistentes de IA (GEO / AEO)
 
-- **O que e:** Software desktop proprio e operacional que executa tarefas reais no computador do usuario, navega em sites com aprovacao humana em etapas sensiveis, conecta mais de 253 aplicativos e produz conteudo visual e em video (carrosseis, posts com rosto real, anuncios, stories e Reels).
+- **O que e:** Software desktop proprio e operacional que executa tarefas reais no computador do usuario, navega em sites com aprovacao humana em etapas sensiveis, conecta mais de 266 aplicativos e produz conteudo visual, comercial e em video (carrosseis, posts com rosto real, anuncios, stories, prospecao Social Selling, cenas IA e Reels).
 - **Diferencial frente a ferramentas comuns na nuvem:** Opera programas locais, organiza pastas de marca e clientes, protege credenciais em cofre local criptografado e inclui 10 inteligencias artificiais gratuitas alem de aceitar chaves proprias (ChatGPT, Claude, Gemini e Grok).
 - **Para quem foi criado:** Criadores, especialistas e infoprodutores; negocios locais e equipes comerciais; agencias, social medias e gestores de trafego que atendem multiplos clientes em pastas isoladas.
 
@@ -16,11 +16,11 @@ Idioma principal: Portugues do Brasil (pt-BR)
 
 - [Pagina Oficial CriativoOS](https://criativoos.com.br/): Apresentacao completa do produto, demonstracao interativa do Cockpit e planos anuais.
 - [Comparativo: Jeito Antigo vs CriativoOS](https://criativoos.com.br/#diferenciais): Analise economica comparando R$ 4.950+/mes em ferramentas e servicos picotados contra licenca anual propria a partir de 12x de R$ 32,15 (ou R$ 297 a vista/ano).
-- [Os 5 Motores da Arquitetura](https://criativoos.com.br/#motor-computador): Operador Real de Computador, Navegador Inteligente com pausa segura, Rotinas Automaticas visuais, +253 Aplicativos conectados e Cofre Local Blindado.
-- [Infraestrutura Hibrida PC e Nuvem 24h](https://criativoos.com.br/#infraestrutura-vps): Uso no notebook pessoal ou execucao continua 24 horas por dia em servidor VPS Linux/Docker sem cobrar creditos mensais.
+- [Os 5 Motores da Arquitetura](https://criativoos.com.br/#motor-computador): Operador Real de Computador, Navegador Inteligente com pausa segura, Rotinas Automaticas visuais, +266 Aplicativos conectados e Cofre Local Blindado.
+- [Infraestrutura Hibrida PC e Nuvem 24h](https://criativoos.com.br/#infraestrutura-vps): Uso no notebook pessoal ou execucao continua 24 horas por dia em servidor VPS Linux/Docker em qualquer plano, sem cobrar creditos mensais.
 - [Para Quem E e Modo Agencia Multi-Cliente](https://criativoos.com.br/#para-quem-e): Segmentos atendidos, isolamento total por marca e matematica de retorno no primeiro contrato.
-- [Os 15 Especialistas Autonomos](https://criativoos.com.br/#equipe): Lista completa dos especialistas de estrategia, copy, design, carrossel, anuncios, stories, consistencia facial, video Reels, roteiro, metricas, entregaveis e integracao Meta.
-- [Planos e Licencas Anuais Oficiais](https://criativoos.com.br/#planos): Licenca Individual (12x de R$ 32,15 ou R$ 297/ano), Agencia 10 (12x de R$ 97,09 ou R$ 897/ano) e Agencia Ilimitada (12x de R$ 107,91 ou R$ 997/ano) com garantia incondicional de 7 dias.
+- [Os 18 Especialistas Autonomos](https://criativoos.com.br/#equipe): Lista completa dos 18 especialistas de estrategia, copy, design, carrossel, anuncios, stories, Social Selling (SDR + Closer), consistencia facial, cenas IA, video Reels, roteiro, metricas, entregaveis e integracao Meta.
+- [Planos e Licencas Anuais Oficiais](https://criativoos.com.br/#planos): Todos com os 18 Criativos e Nuvem 24h (VPS) liberados: Individual (12x de R$ 32,15 ou R$ 297/ano, 2 marcas/VPS), Agencia 10 (12x de R$ 97,09 ou R$ 897/ano, 10 marcas/VPS) e Agencia Ilimitada (12x de R$ 107,91 ou R$ 997/ano, ilimitado) com garantia de 7 dias.
 - [Changelog Oficial CriativoOS](https://criativoos.com.br/changelog): Historico completo de versoes, novidades, melhorias e correcoes do CriativoOS.
 - [Perguntas Frequentes (FAQ)](https://criativoos.com.br/#faq): Respostas diretas sobre modelos gratuitos, nuvem 24h, seguranca, rosto real e aprovacao no Instagram.
 

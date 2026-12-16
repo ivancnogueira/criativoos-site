@@ -68,8 +68,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
             {[
               "Validade de 7 dias",
               "Até 2 marcas / 2 PCs",
-              "Apenas 9 Agentes Base",
-              "6 Criativos Pro bloqueados",
+              "Escopo reduzido para testes",
+              "Recursos de escala bloqueados",
             ].map((item) => (
               <li key={item} className="flex items-center gap-3">
                 <Lock className="h-5 w-5 shrink-0 text-amber-300" />
@@ -95,8 +95,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
             <ul className="mt-7 space-y-4 text-lg font-semibold text-white">
               {[
                 "Converte chave sem perder nada",
-                "Clientes ilimitados + 5 PCs + VPS",
-                "Todos os 15 Agentes + Reels",
+                "Marcas e VPS ilimitados (no Ilimitado)",
+                "Todos os 18 Agentes + VPS 24h",
                 "Pagamento único (no Vitalício)",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3">
@@ -111,9 +111,19 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
     );
   }
 
-  // SLIDE 26: OS 6 ESPECIALISTAS LIBERADOS NO DEFINITIVO
+  // SLIDE 26: OS 9 ESPECIALISTAS QUE COMPLETAM OS 18 NO DEFINITIVO
   if (slideId === 26) {
-    const proSix = [
+    const proNine = [
+      {
+        avatar: "/images/avatars/sdr_prospector.png",
+        title: "SDR & Prospector",
+        tag: "Qualificação no Direct e WhatsApp",
+      },
+      {
+        avatar: "/images/avatars/closer_comercial.png",
+        title: "Closer Comercial",
+        tag: "Follow-ups e fechamento no CRM",
+      },
       {
         avatar: "/images/avatars/consistencia_visual.png",
         title: "Consistência Rosto Real",
@@ -144,23 +154,28 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
         title: "Roteirista Talking Head",
         tag: "Teleprompter e ganchos de câmera",
       },
+      {
+        avatar: "/images/avatars/produtor_cenas_ia.png",
+        title: "Produtor de Cenas IA",
+        tag: "39 técnicas cinematográficas + fluxo contínuo",
+      },
     ];
 
     return (
-      <div className="mx-auto grid w-full max-w-6xl gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
-        {proSix.map((item) => (
+      <div className="mx-auto grid w-full max-w-6xl gap-3.5 text-left sm:grid-cols-2 lg:grid-cols-3">
+        {proNine.map((item) => (
           <div
             key={item.title}
-            className="flex items-center gap-4 rounded-3xl border border-[#B9FC01]/30 bg-[#12151C] p-5"
+            className="flex items-center gap-3.5 rounded-3xl border border-[#B9FC01]/30 bg-[#12151C] p-4"
           >
             <img
               src={item.avatar}
               alt={item.title}
-              className="h-20 w-20 shrink-0 rounded-2xl bg-black/50 object-contain p-1"
+              className="h-16 w-16 shrink-0 rounded-2xl bg-black/50 object-contain p-1"
             />
             <div>
-              <div className="font-display text-lg font-extrabold text-white">{item.title}</div>
-              <div className="mt-1 text-sm font-medium text-zinc-300">{item.tag}</div>
+              <div className="font-display text-base font-extrabold text-white">{item.title}</div>
+              <div className="mt-1 text-xs font-medium text-zinc-300 sm:text-sm">{item.tag}</div>
             </div>
           </div>
         ))}
@@ -174,8 +189,8 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
       "App nativo Windows, Mac & Linux",
       "10 IAs gratuitas já inclusas",
       "Operador de PC + Navegador Seguro",
-      "+253 Apps sem taxa por execução",
-      "Até 15 Especialistas + Reels",
+      "+266 Apps sem taxa por execução",
+      "Todos os 18 Especialistas + VPS 24h",
       "Área de Membros passo a passo",
       "Comunidade Oficial WhatsApp",
       "Atualizações v1.x em 1 clique",
@@ -247,9 +262,9 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
   if (slideId === 29) {
     const rows = [
       { label: "Marcas / Clientes", ind: "Até 2", ag10: "Até 10", ilim: "ILIMITADOS" },
-      { label: "Computadores", ind: "2 PCs", ag10: "3 PCs", ilim: "5 PCs + VPS 24h" },
-      { label: "Agentes de IA", ind: "9 Base", ag10: "12 (Base + Bônus)", ilim: "Todos os 15" },
-      { label: "3 Diretores Reels", ind: false, ag10: false, ilim: true },
+      { label: "Computadores & VPS", ind: "2 PCs + VPS 24h", ag10: "3 PCs + VPS 24h", ilim: "5 PCs + VPS Ilimitada" },
+      { label: "Criativos de IA", ind: "Todos os 18", ag10: "Todos os 18", ilim: "Todos os 18" },
+      { label: "Social Selling & Reels", ind: true, ag10: true, ilim: true },
       { label: "Acesso Vitalício", ind: "Bump +R$ 37*", ag10: false, ilim: "INCLUSO" },
     ];
 
@@ -295,7 +310,7 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
         </div>
 
         <div className="text-center font-mono text-xs font-semibold text-zinc-400">
-          *No checkout do Individual há opção de +R$ 37 para virar Vitalício + 15 agentes (2 marcas).
+          *No checkout do Individual há opção de +R$ 37 para virar Vitalício (todos os 18 Criativos + VPS já vêm liberados).
         </div>
       </div>
     );
@@ -364,7 +379,7 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
 
         <div className="rounded-2xl border border-[#B9FC01]/40 bg-[#12180E] px-6 py-4 text-center font-display text-lg font-extrabold text-white">
           <Sparkles className="mr-2 inline h-5 w-5 text-[#B9FC01]" />
-          Apenas <span className="text-[#B9FC01]">+R$ 2,16/mês (ou R$ 20 à vista)</span> separa o Anual 10 do <span className="text-[#B9FC01]">VITALÍCIO ILIMITADO + REELS</span>.
+          Apenas <span className="text-[#B9FC01]">+R$ 2,16/mês (ou R$ 20 à vista)</span> separa o Anual 10 do <span className="text-[#B9FC01]">VITALÍCIO ILIMITADO (CLIENTES &amp; VPS SEM LIMITE)</span>.
         </div>
       </div>
     );
@@ -384,7 +399,7 @@ export const WorkshopAct3Slides: React.FC<Props> = ({ slideId }) => {
         icon: ShieldCheck,
         tag: "RISCO ZERO",
         title: "7 Dias de Garantia Total",
-        desc: "Teste os 15 agentes na rotina. Não curtiu, devolvemos 100%.",
+        desc: "Teste os 18 agentes na rotina. Não curtiu, devolvemos 100%.",
         accent: false,
       },
       {

@@ -41,7 +41,7 @@ export const SilvanaHomePage: React.FC = () => {
       <MotorBrowserSection />
       {/* 03C. Rotinas Automaticas */}
       <MotorWorkflowsSection />
-      {/* 03D. +253 Aplicativos Conectados */}
+      {/* 03D. +266 Aplicativos Conectados */}
       <IntegrationsMarqueeSection />
       {/* 03E. Cofre Blindado */}
       <VaultSecuritySection />
@@ -53,7 +53,7 @@ export const SilvanaHomePage: React.FC = () => {
       <UnifiedStudioOutputsSection />
       {/* 07. Cockpit Por Dentro (usa as artes da Silvana) */}
       <InsideCockpitSimulator />
-      {/* 08. Os 15 Especialistas */}
+      {/* 08. Os 18 Especialistas */}
       <CriativosSquadBento />
       {/* 09. Comando 24h via WhatsApp (usa as artes da Silvana) */}
       <WhatsAppApprovalSimulator />

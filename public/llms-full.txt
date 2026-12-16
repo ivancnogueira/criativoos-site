@@ -2,7 +2,7 @@
 
 Dominio oficial: https://criativoos.com.br/
 Nome oficial do software: CriativoOS
-Versao publica: v1.2.11
+Versao publica: v1.3.0
 Categoria: Software de Automacao de Desktop, Orquestracao de Workflows e Estudio Criativo com Inteligencia Artificial
 Sistemas suportados: Windows, macOS, Linux e Servidor VPS Linux / Docker 24h
 Idioma e mercado: Portugues do Brasil (pt-BR), Brasil
@@ -25,8 +25,8 @@ O CriativoOS substitui essa pilha fragmentada por um unico sistema instalado dir
    - Abre abas reais no navegador para monitorar concorrentes, ler referencias em alta, baixar anexos e preencher portais da internet, com pausa automatica e aviso ao usuario caso exista verificacao em duas etapas (2FA), captcha ou checkout.
 3. **Rotinas Automaticas Visuais (`#motor-rotinas`)**:
    - Encadeia gatilhos, filtros de horario, coleta de ideias, producao e envio por WhatsApp em fluxos visuais auditaveis no computador ou 24h em servidor VPS.
-4. **+253 Aplicativos Conectados Sem Taxa Extra por Tarefa (`#integracoes-apps`)**:
-   - Conecta ferramentas como WhatsApp, Instagram, Meta Ads, Facebook, YouTube, TikTok, LinkedIn, Pinterest, Telegram, Discord, Slack, Microsoft Teams, Gmail, Mailchimp, Intercom, Google Drive, Google Planilhas, Google Agenda, Google Meet, Dropbox, OneDrive, Notion, Trello, ClickUp, Asana, Monday.com, Airtable, Loom, Zoom, Calendly, Mercado Pago, Stripe, PayPal, Shopify, WooCommerce, WordPress, Webflow, HubSpot, Google Ads, Google Analytics, Make, n8n, Zapier, Figma e Typeform, totalizando +253 conectores disponiveis no painel sem cobranca extra por execucao.
+4. **+266 Aplicativos Conectados Sem Taxa Extra por Tarefa (`#integracoes-apps`)**:
+   - Conecta ferramentas como WhatsApp, Instagram, Meta Ads, Facebook, YouTube, TikTok, LinkedIn, Pinterest, Telegram, Discord, Slack, Microsoft Teams, Gmail, Mailchimp, Intercom, Google Drive, Google Planilhas, Google Agenda, Google Meet, Dropbox, OneDrive, Notion, Trello, ClickUp, Asana, Monday.com, Airtable, Loom, Zoom, Calendly, Mercado Pago, Stripe, PayPal, Shopify, WooCommerce, WordPress, Webflow, HubSpot, Google Ads, Google Analytics, Make, n8n, Zapier, Figma e Typeform, totalizando +266 conectores disponiveis no painel sem cobranca extra por execucao.
 5. **Cofre Blindado e Controle Total (`#seguranca-cofre`)**:
    - Fotos reais de rosto, ativos de clientes, chaves de IA e conexoes do Instagram ficam criptografados localmente na infraestrutura do usuario (fora de bancos compartilhados na nuvem) com trava de aprovacao obrigatoria para publicacoes e acoes criticas.
 
@@ -39,10 +39,10 @@ O CriativoOS substitui essa pilha fragmentada por um unico sistema instalado dir
 
 ---
 
-## 4. Os 15 Especialistas Criativos Autonomos (`#equipe`)
+## 4. Os 18 Especialistas Criativos Autonomos (`#equipe`)
 
-Cada conta conta com um squad especializado (dividido por perfil de licenca):
-- **Criativos Base (9 especialistas - inclusos a partir do plano Individual):**
+Todos os 18 especialistas vêm liberados em qualquer plano (sem trava por recurso), divididos em 4 frentes de operacao:
+- **Conteudo & Marca (9 especialistas):**
   1. Estrategista de Pautas
   2. Copywriter de Alta Conversao
   3. Diretor de Arte Feed (posts estaticos mantendo rosto real e logo)
@@ -52,14 +52,18 @@ Cada conta conta com um squad especializado (dividido por perfil de licenca):
   7. Diretor de Identidade Visual (padronizacao automatica de cores, fontes e brandbook)
   8. Especialista em Publicacao Instagram (conexao oficial com aprovacao humana obrigatoria)
   9. Analista de Metricas (leitura de resultados e recomendacao de proximas pautas)
-- **Especialistas Bonus (3 especialistas - planos Agencia 10 e Agencia Ilimitada):**
-  10. Diretor de Entregaveis & Apresentacoes (relatorios PDF executivos, vitrines web e planilhas por cliente)
-  11. Pesquisador de Concorrencia (mapeamento de formatos e ganchos em alta no mercado)
-  12. Guardiao de Consistencia Facial (preservacao estrita de fisionomia real em varias poses e cenarios)
-- **Estudio de Video Reels (3 especialistas - plano Agencia Ilimitada):**
-  13. Editor de Video Reels & Shorts (montagem vertical 9:16 com legendas sincronizadas e animacoes)
-  14. Roteirista de Videos Sem Rosto (narrao + cenas automatizadas para canais e marcas)
-  15. Roteirista & Diretor para Gravacao em Camera (roteiros com marcacoes de corte para gravar falando na camera)
+- **Social Selling & CRM (2 especialistas):**
+  10. SDR & Prospector (atendimento Direct/WhatsApp, qualificacao e registro em CRM)
+  11. Closer Comercial (apresentacao de oferta, contorno de objecoes, follow-up e fechamento)
+- **Inteligencia & Rosto Real (3 especialistas):**
+  12. Diretor de Entregaveis & Apresentacoes (relatorios PDF executivos, vitrines web e planilhas por cliente)
+  13. Pesquisador de Concorrencia (mapeamento de formatos e ganchos em alta no mercado)
+  14. Guardiao de Consistencia Facial (preservacao estrita de fisionomia real em varias poses e cenarios)
+- **Estudio de Video & Cenas IA (4 especialistas):**
+  15. Editor de Video Reels & Shorts (montagem vertical 9:16 com legendas sincronizadas e animacoes)
+  16. Roteirista de Videos Sem Rosto (narracao + cenas automatizadas para canais e marcas)
+  17. Roteirista & Diretor para Gravacao em Camera (roteiros com marcacoes de corte para gravar falando na camera)
+  18. Produtor de Cenas IA (takes cinematograficos com 39 tecnicas de camera e continuidade real entre cenas)
 
 ---
 
@@ -73,17 +77,17 @@ Cada conta conta com um squad especializado (dividido por perfil de licenca):
 
 ## 6. Planos Publicos Oficiais e Garantia (`#planos`)
 
-Todos os planos possuem garantia incondicional de 7 dias para testar na propria maquina com reembolso de 100% em caso de cancelamento dentro do prazo:
+Todos os planos incluem os 18 Criativos completos, Nuvem 24h (VPS) e garantia incondicional de 7 dias para testar na propria maquina com reembolso de 100% em caso de cancelamento dentro do prazo:
 
 - **Plano Individual (`CRIA-IND`): 12x de R$ 32,15** (ou R$ 297 a vista/ano)
   - Ideal para criadores, especialistas, medicos, advogados, consultores e negocios proprios.
-  - Ate 2 marcas isoladas, instalacao em 2 computadores, 9 Criativos Base, 10 IAs gratuitas + chaves proprias, +253 conectores e controle via WhatsApp. Opcional de Acesso Vitalicio + 6 Criativos extras no checkout por +R$ 97.
+  - Ate 2 marcas/servidores VPS isolados, instalacao em 2 computadores, todos os 18 Criativos liberados, 10 IAs gratuitas + chaves proprias, +266 conectores e controle via WhatsApp. Opcional de Acesso Vitalicio no checkout por +R$ 97.
 - **Plano Agencia 10 (`CRIA-AG10`): 12x de R$ 97,09** (ou R$ 897 a vista/ano)
   - Para social medias e operacoes com carteira de clientes.
-  - Ate 10 marcas em pastas 100% isoladas, instalacao em 3 computadores, 12 Criativos (Base + Bonus de Entregaveis, Concorrencia e Consistencia Facial) e suporte para Nuvem 24h.
+  - Ate 10 marcas ou servidores VPS 24h em pastas 100% isoladas, instalacao em 3 computadores, todos os 18 Criativos e +266 conectores.
 - **Plano Agencia Ilimitada (`CRIA-AGIL`): 12x de R$ 107,91** (ou R$ 997 a vista/ano)
   - Para agencias, gestores de trafego e equipes de alta escala.
-  - Marcas e clientes ilimitados sem taxa extra por conta, ate 5 computadores na equipe, todos os 15 Criativos incluindo o Estudio completo de Videos Reels & Shorts e Nuvem 24h multi-empresa.
+  - Marcas, clientes e servidores VPS 24h ilimitados sem taxa extra por conta, ate 5 computadores na equipe, todos os 18 Criativos e Nuvem 24h multi-empresa.
 
 ---
 
@@ -96,7 +100,7 @@ Todos os planos possuem garantia incondicional de 7 dias para testar na propria 
   Nos dois. Voce instala no seu computador Windows, Mac ou Linux em 1 minuto com dois cliques e, quando quiser escala 24 horas por dia com o notebook desligado, tambem pode rodar em servidor na nuvem 24h conectado em 1 clique ao mesmo painel.
 
 - **Serve para agencias e social medias que atendem varios clientes?**
-  Sim. Cada marca ou cliente possui pastas separadas e isoladas (fotos de rosto, logotipo, paleta, historico e relatorios PDF sem misturar nada). No plano Agencia Ilimitada voce cadastra contas sem limite em ate 5 maquinas com todos os 15 Criativos.
+  Sim. Todos os planos ja liberam os 18 Criativos completos e suporte a servidor VPS 24h com pastas separadas e isoladas (fotos de rosto, logotipo, paleta, historico e relatorios PDF sem misturar nada). No plano Agencia Ilimitada voce cadastra contas e servidores sem limite em ate 5 maquinas.
 
 - **Preciso saber programar ou abrir tela preta de codigo?**
   De jeito nenhum. O CriativoOS vem com instalador grafico padrao e painel visual por cliques e chat em portugues claro, alem de comando direto no WhatsApp.

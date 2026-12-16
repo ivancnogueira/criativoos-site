@@ -40,10 +40,10 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       title: isMig
         ? "Do Criativo AI Studio para o Novo CriativoOS"
         : isWorkshop
-          ? "De Babá da IA para Uma Equipe de 15 Criativos e Agência de IA no Seu PC"
-          : "Sua Operação Inteira e 15 Criativos de IA no Seu Computador",
+          ? "De Babá da IA para Uma Equipe de 18 Criativos e Agência de IA no Seu PC"
+          : "Sua Operação Inteira e 18 Criativos de IA no Seu Computador",
       subtitle:
-        "Muito além de conteúdo: opere seu computador, conecte +253 apps, atenda clientes em pastas isoladas, rode 24h na nuvem e aprove campanhas no WhatsApp.",
+        "Muito além de conteúdo: opere seu computador, conecte +266 apps, atenda clientes em pastas isoladas, rode 24h na nuvem e aprove campanhas no WhatsApp.",
       presenterCue: "Cumprimente a sala mostrando a capa com os personagens cyberpunk e os mascotes.",
     },
     {
@@ -77,7 +77,7 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       badge: "ATO 1 · NÃO SE RESUME A CONTEÚDO",
       title: "Um Sistema Operacional completo: trabalho pesado + criação juntos",
       subtitle:
-        "Opera programas e planilhas do PC, pesquisa concorrentes na web, conecta +253 apps e entrega tudo no WhatsApp.",
+        "Opera programas e planilhas do PC, pesquisa concorrentes na web, conecta +266 apps e entrega tudo no WhatsApp.",
       presenterCue: "Aponte os 4 blocos e reforce que o CriativoOS automatiza operação além de criar posts.",
     },
     {
@@ -137,8 +137,8 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
     {
       id: 11,
       act: 3,
-      badge: "TOUR COMPLETO · +253 APPS, ROTINAS & NUVEM 24H",
-      title: "+253 Aplicativos Conectados, Rotinas Semanais e Nuvem 24h",
+      badge: "TOUR COMPLETO · +266 APPS, ROTINAS & NUVEM 24H",
+      title: "+266 Aplicativos Conectados, Rotinas Semanais e Nuvem 24h",
       subtitle:
         "Conecte Drive, Planilhas, Notion e CRM para gerar relatórios PDF e entregas até com o PC desligado.",
       presenterCue: "Destaque a automação semanal recorrente e o funcionamento 24h na nuvem.",
@@ -146,11 +146,11 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
     {
       id: 12,
       act: 3,
-      badge: "TOUR COMPLETO · EQUIPE DE 15 ESPECIALISTAS",
-      title: "15 Criativos que planejam, escrevem, criam e editam Reels",
+      badge: "TOUR COMPLETO · EQUIPE DE 18 ESPECIALISTAS",
+      title: "18 Criativos que planejam, criam, editam Reels e vendem no Direct",
       subtitle:
-        "9 Especialistas Base + 3 Bônus (Rosto Real, Concorrentes e PDFs) + 3 Diretores de Vídeos para Reels.",
-      presenterCue: "Mostre as 3 camadas da equipe trabalhando em conjunto.",
+        "9 Conteúdo + 2 Social Selling (SDR e Closer) + 3 Bônus (Rosto Real, Concorrentes e PDFs) + 4 Vídeo Reels & Cenas IA.",
+      presenterCue: "Mostre as 4 frentes da equipe liberadas em todos os planos.",
     },
     {
       id: 13,
@@ -228,7 +228,7 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
       badge: "ATO 4 · ESCOLHA SEU PLANO",
       title: "Compare os 3 planos e veja por que o Ilimitado é a escolha óbvia",
       subtitle:
-        "Clientes infinitos, 5 PCs, todos os 15 Criativos com Reels e Acesso Vitalício por centavos ou R$ 2 a mais por mês.",
+        "Clientes e VPS infinitos, 5 PCs, todos os 18 Criativos liberados e Acesso Vitalício por centavos ou R$ 2 a mais por mês.",
       presenterCue: "Explique os 3 planos e cite o adicional de +R$ 37 caso alguém escolha o Individual.",
     },
     {
@@ -243,7 +243,7 @@ export function getKeynoteSlides(edition: KeynoteEdition): readonly KeynoteSlide
         ? "Tudo o Que Você Desbloqueia Hoje + Bônus Ao Vivo de Quarta-Feira"
         : "Tudo o Que Você Desbloqueia Hoje no Agência Ilimitada Vitalício",
       subtitle:
-        "Uma decisão única hoje para nunca mais pagar anuidade e operar marcas, PCs e 15 Criativos sem limite.",
+        "Uma decisão única hoje para nunca mais pagar anuidade e operar marcas, servidores VPS e os 18 Criativos sem limite.",
       presenterCue: "REFORÇO DO PITCH: Leia cada um dos 8 entregáveis e mostre o valor absurdamente baixo da parcela.",
     },
     {

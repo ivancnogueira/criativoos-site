@@ -117,18 +117,18 @@ export const Act2InstallOnboardingSlides: React.FC<Props> = ({ slideId }) => {
         <div className="grid gap-4 lg:col-span-6">
           {[
             {
-              title: "Individual · 2 Marcas / 2 PCs",
-              desc: "9 Criativos Base + Operador de PC + Navegador + 253 Apps",
+              title: "Individual · 2 Marcas/VPS / 2 PCs",
+              desc: "Todos os 18 Criativos + Operador de PC + Navegador + 266 Apps + VPS 24h",
               hero: false,
             },
             {
-              title: "Agência 10 · 10 Clientes / 3 PCs",
-              desc: "12 Criativos (Base + Rosto Real, Concorrentes e PDFs)",
+              title: "Agência 10 · 10 Clientes/VPS / 3 PCs",
+              desc: "Todos os 18 Criativos + Pastas Isoladas + Nuvem 24h (VPS) + 266 Apps",
               hero: false,
             },
             {
-              title: "Agência Ilimitada · Clientes Sem Fim / 5 PCs",
-              desc: "Todos os 15 Criativos completos incluindo Diretores de Vídeo Reels",
+              title: "Agência Ilimitada · Marcas & VPS Sem Fim / 5 PCs",
+              desc: "Todos os 18 Criativos + Clientes e Servidores VPS 24h Ilimitados",
               hero: true,
             },
           ].map((p) => (

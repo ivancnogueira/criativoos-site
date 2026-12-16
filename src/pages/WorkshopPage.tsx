@@ -209,7 +209,7 @@ export const WorkshopPage: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#b9fc01]" />
-                    <span>Opera pastas locais, planilhas e +253 apps com segurança</span>
+                    <span>Opera pastas locais, planilhas e +266 apps com segurança</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#b9fc01]" />
@@ -328,7 +328,7 @@ export const WorkshopPage: React.FC = () => {
               {
                 icon: Layers,
                 title: "5. Visão Agência & Operação Completa",
-                desc: "Veja ao vivo o Operador de PC, +253 apps, Nuvem 24h, Rosto Real, Raio-X Concorrentes, PDFs e Diretores de Reels.",
+                desc: "Veja ao vivo o Operador de PC, +266 apps, Nuvem 24h, Rosto Real, Raio-X Concorrentes, PDFs e Diretores de Reels.",
               },
               {
                 icon: Video,
