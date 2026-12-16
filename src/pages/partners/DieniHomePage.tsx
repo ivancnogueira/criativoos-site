@@ -20,17 +20,17 @@ import { GuaranteeSection } from "../../components/landing/GuaranteeSection";
 import { FaqSection } from "../../components/landing/FaqSection";
 
 /**
- * Pagina de Vendas exclusiva da coprodutora Dieni.
+ * Pagina de Vendas exclusiva da Partner Oficial Dienifer Rauber (@dienirauberoficial).
  * Voce pode acrescentar blocos exclusivos dela, remover ou reordenar qualquer secao
  * abaixo sem impactar a pagina oficial (criativoos.com.br) nem a pagina da Silvana.
  *
- * Artes: basta colocar os arquivos em public/images/partners/dieni/
+ * Artes: public/images/partners/dieni/
  * Configuracao (checkout, pixel, OG, selo): src/config/variants/dieni.json
  */
 export const DieniHomePage: React.FC = () => {
   return (
     <SalesPageShell>
-      {/* 01. Hero Oficial (exibe automaticamente o selo discreto by: Dieni) */}
+      {/* 01. Hero Oficial (exibe automaticamente o selo discreto by: Dienifer Rauber) */}
       <HeroSection />
       {/* 02. Quebra de Paradigma */}
       <OldVsNewOSComparison />

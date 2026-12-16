@@ -1,24 +1,24 @@
 {
   "id": "dieni",
-  "name": "CriativoOS by Dieni",
+  "name": "CriativoOS by Dienifer Rauber",
   "salesPageOnly": true,
   "officialBaseUrl": "https://criativoos.com.br",
   "domains": [],
   "coBranding": {
     "enabled": true,
     "prefix": "by",
-    "label": "Dieni",
-    "roleLabel": "Coprodutora Oficial",
-    "profileUrl": ""
+    "label": "Dienifer Rauber",
+    "roleLabel": "Partner Oficial CriativoOS",
+    "profileUrl": "https://instagram.com/dienirauberoficial"
   },
   "seo": {
-    "siteName": "CriativoOS by Dieni",
-    "title": "CriativoOS by Dieni | Equipe de 15 Especialistas com IA no Seu Computador",
-    "description": "Conheca o CriativoOS com Dieni: 15 Criativos de IA com seu rosto real, operador de computador, +253 aplicativos conectados e aprovacao pelo WhatsApp.",
-    "ogTitle": "CriativoOS by Dieni | Seu Computador Operado Por 15 Criativos Autonomos",
+    "siteName": "CriativoOS by Dienifer Rauber",
+    "title": "CriativoOS by Dienifer Rauber | Equipe de 15 Especialistas com IA no Seu Computador",
+    "description": "Conheca o CriativoOS com Dienifer Rauber: 15 Criativos de IA com seu rosto real, operador de computador, +253 aplicativos conectados e aprovacao pelo WhatsApp.",
+    "ogTitle": "CriativoOS by Dienifer Rauber | Seu Computador Operado Por 15 Criativos Autonomos",
     "ogDescription": "Veja exemplos reais e ative o CriativoOS: 15 especialistas de IA, navegador inteligente, +253 apps conectados e aprovacao em 1 clique pelo WhatsApp.",
     "ogImage": "/og-criativoos.jpg",
-    "ogImageAlt": "CriativoOS by Dieni: Sistema Operacional Autonomo com 15 Criativos de IA",
+    "ogImageAlt": "CriativoOS by Dienifer Rauber: Sistema Operacional Autonomo com 15 Criativos de IA",
     "robots": "noindex, follow",
     "canonicalDomain": ""
   },
