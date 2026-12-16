@@ -209,6 +209,10 @@ async function run() {
       "/changelog",
       "/ficha-do-negocio",
       "/folha-de-personagem",
+      "/sabado-pratico",
+      "/sabado-silvana",
+      "/obrigado-sabado-pratico",
+      "/obrigado-sabado-silvana",
       "/workshop",
       "/obrigado-workshop",
       "/entregaveis-workshop",
@@ -233,6 +237,8 @@ async function run() {
         route === "/changelog" ||
         route === "/ficha-do-negocio" ||
         route === "/folha-de-personagem" ||
+        route === "/sabado-pratico" ||
+        route === "/sabado-silvana" ||
         route === "/workshop"
       ) {
         assert.ok(!xRobots, `Rota pública ${route} não deve possuir X-Robots-Tag bloqueante (${xRobots})`);

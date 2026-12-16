@@ -50,6 +50,10 @@ export const SITE_URLS = {
   domain: "https://criativoos.com.br",
   home: "/",
   fichaDoNegocio: "/ficha-do-negocio",
+  sabadoPratico: "/sabado-pratico",
+  sabadoSilvana: "/sabado-silvana",
+  sabadoPraticoThankYou: "/obrigado-sabado-pratico",
+  sabadoSilvanaThankYou: "/obrigado-sabado-silvana",
   workshop: "/workshop",
   workshopThankYou: "/obrigado-workshop",
   workshopDeliverables: "/entregaveis-workshop",
@@ -72,6 +76,18 @@ export const WHATSAPP_COMMUNITY_URL =
 export const SUPPORT_EMAIL = "suporte@criativoos.com.br";
 
 const env = import.meta.env ?? {};
+
+export const SILVANA_EVENT_LINKS = {
+  ticketCheckoutUrl:
+    (env.VITE_SILVANA_EVENT_CHECKOUT_URL as string | undefined) ||
+    "#inscricao-sabado-silvana",
+  groupUrl:
+    (env.VITE_SILVANA_EVENT_GROUP_URL as string | undefined) ||
+    WHATSAPP_COMMUNITY_URL,
+  whatsappSupportUrl:
+    (env.VITE_SILVANA_EVENT_WHATSAPP_URL as string | undefined) || "",
+  fichaUrl: "/ficha-do-negocio",
+} as const;
 
 export const WORKSHOP_LINKS = {
   ticketCheckoutUrl:

@@ -125,6 +125,22 @@ const CharacterSheet8kPage = !IS_SALES_ONLY_BUILD
       }))
     )
   : null;
+const SabadoPraticoSilvanaPage =
+  BUILD_VARIANT === "official" || BUILD_VARIANT === "silvana" || import.meta.env.DEV
+    ? lazy(() =>
+        import("./pages/SabadoPraticoSilvanaPage").then((m) => ({
+          default: m.SabadoPraticoSilvanaPage,
+        }))
+      )
+    : null;
+const SabadoPraticoSilvanaThankYouPage =
+  BUILD_VARIANT === "official" || BUILD_VARIANT === "silvana" || import.meta.env.DEV
+    ? lazy(() =>
+        import("./pages/SabadoPraticoSilvanaThankYouPage").then((m) => ({
+          default: m.SabadoPraticoSilvanaThankYouPage,
+        }))
+      )
+    : null;
 
 // Rotas centrais que pertencem sempre ao dominio principal (criativoos.com.br)
 const CENTRAL_REDIRECT_ROUTES = new Set([
@@ -196,7 +212,21 @@ const AppRouter: React.FC = () => {
 
   let page: React.ReactNode = renderVariantHome();
 
-  if (!variant.salesPageOnly) {
+  const isSilvanaEventPage =
+    pathname === "/sabado-pratico" || pathname === "/sabado-silvana";
+  const isSilvanaEventThankYou =
+    pathname === "/obrigado-sabado-pratico" ||
+    pathname === "/obrigado-sabado-silvana";
+
+  if (variant.id === "official" || variant.id === "silvana") {
+    if (isSilvanaEventPage && SabadoPraticoSilvanaPage) {
+      page = <SabadoPraticoSilvanaPage />;
+    } else if (isSilvanaEventThankYou && SabadoPraticoSilvanaThankYouPage) {
+      page = <SabadoPraticoSilvanaThankYouPage />;
+    }
+  }
+
+  if (!variant.salesPageOnly && !isSilvanaEventPage && !isSilvanaEventThankYou) {
     if (pathname === "/apresentacao-migracao" && PresentationMigrationPage) {
       page = <PresentationMigrationPage />;
     } else if (
@@ -233,9 +263,14 @@ const AppRouter: React.FC = () => {
     }
   }
 
+  const seoPathname =
+    variant.salesPageOnly && !isSilvanaEventPage && !isSilvanaEventThankYou
+      ? "/"
+      : pathname;
+
   return (
     <>
-      <RouteSeoSync pathname={variant.salesPageOnly ? "/" : pathname} />
+      <RouteSeoSync pathname={seoPathname} />
       <Suspense fallback={<PageLoaderFallback />}>{page}</Suspense>
     </>
   );

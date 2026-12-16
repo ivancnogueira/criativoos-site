@@ -125,6 +125,34 @@ const ROUTE_SEO_MAP: Record<string, RouteSeoMeta> = {
     robots: "noindex, nofollow",
     canonicalPath: "/roteiro-workshop",
   },
+  "/sabado-pratico": {
+    title: "Sabado Pratico Ao Vivo | Silvana Rosa + CriativoOS",
+    description:
+      "Resolva 30 dias do seu Instagram, artes com rosto real, 1o Reel editado e CRM com Equipe de Prospeccao IA em 1 manha de Sabado. Sexta 19h30 + Sabado 09h.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/sabado-pratico",
+  },
+  "/sabado-silvana": {
+    title: "Sabado Pratico Ao Vivo | Silvana Rosa + CriativoOS",
+    description:
+      "Resolva 30 dias do seu Instagram, artes com rosto real, 1o Reel editado e CRM com Equipe de Prospeccao IA em 1 manha de Sabado. Sexta 19h30 + Sabado 09h.",
+    robots:
+      "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    canonicalPath: "/sabado-silvana",
+  },
+  "/obrigado-sabado-pratico": {
+    title: "Inscricao Confirmada | Sabado Pratico Silvana Rosa + CriativoOS",
+    description: "Acesse o Grupo VIP, preencha sua Ficha Estrategica e baixe o CriativoOS para a Pre-Live de Sexta.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/obrigado-sabado-pratico",
+  },
+  "/obrigado-sabado-silvana": {
+    title: "Inscricao Confirmada | Sabado Pratico Silvana Rosa + CriativoOS",
+    description: "Acesse o Grupo VIP, preencha sua Ficha Estrategica e baixe o CriativoOS para a Pre-Live de Sexta.",
+    robots: "noindex, nofollow",
+    canonicalPath: "/obrigado-sabado-silvana",
+  },
 };
 
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {
@@ -163,23 +191,40 @@ export const RouteSeoSync: React.FC<{ pathname: string }> = ({ pathname }) => {
 
   useEffect(() => {
     if (variant.salesPageOnly) {
-      const baseDomain = variant.seo.canonicalDomain || variant.officialBaseUrl;
-      const canonicalUrl = `${baseDomain.replace(/\/+$/, "")}/`;
-      const ogImageUrl = toAbsoluteUrl(baseDomain, variant.seo.ogImage);
+      const baseDomain = (variant.seo.canonicalDomain || variant.officialBaseUrl).replace(/\/+$/, "");
+      const isSilvanaEventRoute =
+        pathname === "/sabado-pratico" ||
+        pathname === "/sabado-silvana" ||
+        pathname === "/obrigado-sabado-pratico" ||
+        pathname === "/obrigado-sabado-silvana";
+      const eventMeta = isSilvanaEventRoute ? ROUTE_SEO_MAP[pathname] : undefined;
 
-      document.title = variant.seo.title;
-      upsertMeta("name", "description", variant.seo.description);
-      upsertMeta("name", "robots", variant.seo.robots);
-      upsertMeta("name", "googlebot", variant.seo.robots);
+      const canonicalUrl = eventMeta ? `${baseDomain}${pathname}` : `${baseDomain}/`;
+      const ogImageUrl = toAbsoluteUrl(baseDomain, variant.seo.ogImage);
+      const resolvedTitle = eventMeta ? eventMeta.title : variant.seo.title;
+      const resolvedDescription = eventMeta ? eventMeta.description : variant.seo.description;
+      const resolvedOgTitle = eventMeta ? eventMeta.title : variant.seo.ogTitle;
+      const resolvedOgDescription = eventMeta
+        ? eventMeta.description
+        : variant.seo.ogDescription;
+      const resolvedRobots =
+        pathname === "/obrigado-sabado-pratico" || pathname === "/obrigado-sabado-silvana"
+          ? "noindex, nofollow"
+          : variant.seo.robots;
+
+      document.title = resolvedTitle;
+      upsertMeta("name", "description", resolvedDescription);
+      upsertMeta("name", "robots", resolvedRobots);
+      upsertMeta("name", "googlebot", resolvedRobots);
       upsertMeta("property", "og:site_name", variant.seo.siteName);
       upsertMeta("property", "og:url", canonicalUrl);
-      upsertMeta("property", "og:title", variant.seo.ogTitle);
-      upsertMeta("property", "og:description", variant.seo.ogDescription);
+      upsertMeta("property", "og:title", resolvedOgTitle);
+      upsertMeta("property", "og:description", resolvedOgDescription);
       upsertMeta("property", "og:image", ogImageUrl);
       upsertMeta("property", "og:image:secure_url", ogImageUrl);
       upsertMeta("property", "og:image:alt", variant.seo.ogImageAlt);
-      upsertMeta("name", "twitter:title", variant.seo.ogTitle);
-      upsertMeta("name", "twitter:description", variant.seo.ogDescription);
+      upsertMeta("name", "twitter:title", resolvedOgTitle);
+      upsertMeta("name", "twitter:description", resolvedOgDescription);
       upsertMeta("name", "twitter:image", ogImageUrl);
       upsertCanonical(canonicalUrl);
       return;

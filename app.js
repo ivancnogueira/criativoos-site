@@ -25,6 +25,8 @@ const __dirname = path.dirname(__filename);
 const PRIVATE_NOINDEX_PATHS = new Set([
   "/obrigado",
   "/obrigado-workshop",
+  "/obrigado-sabado-pratico",
+  "/obrigado-sabado-silvana",
   "/entregaveis-workshop",
   "/suporte",
   "/suporte/admin",
