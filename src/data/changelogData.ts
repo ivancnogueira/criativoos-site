@@ -45,6 +45,46 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.3.0",
+    anchor: "v1-3-0",
+    date: "2026-12-16",
+    summary:
+      "Marco completo v1.3.0: Hospedagem Instantanea Meta (Cloudflare R2 + Cloudinary), Social Selling Pro v2 com motor de follow-ups inteligentes bia-360, busca multi-provedor, CRM Multi-Kanban, Pool multi-numero WhatsApp/Instagram, Inbox 6 abas, retomada de turnos no Chat e distribuicao protegida em Cloudflare R2.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "**Ponte Meta Instantanea (Cloudflare R2 e Cloudinary):** drivers zero-deps no Cofre AES-256-GCM para publicar carrosseis e feeds em menos de 2 segundos com failover automatico e gestao de ciclo de vida.",
+          "**Social Selling Pro v2 e Motor bia-360:** especialistas SDR e Closer, Playbook com 5 presets, CRM Multi-Kanban, busca multi-provedor com rodizio, Pool multi-conta com Sticky Sender, Inbox 3 colunas / 6 abas com gravacao de audio inline, etiquetas aplicadas por IA e Follow-ups inteligentes.",
+          "**Chat Resiliente e Acesso Antecipado:** botao Continuar trabalhando com auto-continuacao controlada (1x), colapso de conversas longas com contagem de nao-lidas em sub-threads e canal opt-in Acesso Antecipado (Beta).",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "**Composer Mais Rapido:** Tab e Shift+Tab para listas markdown sem atrapalhar comandos / e @, colagem inteligente de texto rico Word/Docs/Excel e retry curto para anexos no Windows.",
+          "**Distribuicao Oficial em Cloudflare R2:** instaladores Desktop e pacote VPS agora sao servidos diretamente pelo Painel com URLs pre-assinadas e instalador VPS autenticado por chave de licenca.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correções",
+        items: [
+          "**Consistencia Comercial e Anti-Ban:** eliminada dupla inscricao entre Piloto Automatico Outbound e cadencia legada, corrigido outbound_ai no whatsapp_1to1, dedup de imagens no self_chat do WhatsApp e fallback global no motor bia-360.",
+        ],
+      },
+      {
+        type: "security",
+        heading: "Segurança",
+        items: [
+          "**Blindagem de Licenca nos Binarios:** trava de producao compilada no bundle Desktop neutraliza variaveis de teste/bypass e reforca a validacao Ed25519 nos instaladores.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.2.11",
     anchor: "v1-2-11",
     date: "2026-12-09",
