@@ -24,26 +24,26 @@ export interface PlanOfferSpec {
 }
 
 export const CRIATIVOOS_RELEASE = {
-  githubRepo: "ivancnogueira/criativo-studio",
-  version: "v1.2.11",
-  releasePageUrl: "https://github.com/ivancnogueira/criativo-studio/releases/tag/v1.2.11",
-  windowsFilename: "CriativoOS-Setup-1.2.11.exe",
+  painelUrl: "https://painel.criativoaistudio.com.br",
+  version: "v1.3.0",
+  releasePageUrl: "https://criativoos.com.br/changelog",
+  windowsFilename: "CriativoOS-Setup-1.3.0.exe",
   windowsUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-Setup-1.2.11.exe",
-  macDmgFilename: "CriativoOS-1.2.11-universal.dmg",
+    "https://painel.criativoaistudio.com.br/api/releases/public/windows",
+  macDmgFilename: "CriativoOS-1.3.0-universal.dmg",
   macDmgUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-universal.dmg",
-  macZipFilename: "CriativoOS-1.2.11-universal.zip",
+    "https://painel.criativoaistudio.com.br/api/releases/public/macos",
+  macZipFilename: "CriativoOS-1.3.0-universal.zip",
   macZipUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-universal.zip",
-  linuxAppImageFilename: "CriativoOS-1.2.11-x86_64.AppImage",
+    "https://painel.criativoaistudio.com.br/api/releases/public/macos-zip",
+  linuxAppImageFilename: "CriativoOS-1.3.0-x86_64.AppImage",
   linuxAppImageUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-x86_64.AppImage",
-  linuxTarGzFilename: "CriativoOS-1.2.11-x86_64.tar.gz",
+    "https://painel.criativoaistudio.com.br/api/releases/public/linux",
+  linuxTarGzFilename: "CriativoOS-1.3.0-x86_64.tar.gz",
   linuxTarGzUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/CriativoOS-1.2.11-x86_64.tar.gz",
+    "https://painel.criativoaistudio.com.br/api/releases/public/linux-targz",
   checksumsUrl:
-    "https://github.com/ivancnogueira/criativo-studio/releases/download/v1.2.11/SHA256SUMS.txt",
+    "https://painel.criativoaistudio.com.br/api/releases/public/checksums",
 } as const;
 
 export const SITE_URLS = {

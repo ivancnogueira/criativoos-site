@@ -13,86 +13,15 @@ import {
   Users,
 } from "lucide-react";
 import {
-  CRIATIVOOS_RELEASE,
+  SITE_URLS,
   SUPPORT_CENTER_URL,
   WHATSAPP_COMMUNITY_URL,
 } from "../config/campaignLinks";
-
-interface ReleaseAssetLink {
-  filename: string;
-  url: string;
-}
-
-interface DynamicReleaseState {
-  version: string;
-  releasePageUrl: string;
-  windows: ReleaseAssetLink;
-  macDmg: ReleaseAssetLink;
-  macZip: ReleaseAssetLink;
-  linuxAppImage: ReleaseAssetLink;
-  linuxTarGz: ReleaseAssetLink;
-}
-
-const INITIAL_RELEASE: DynamicReleaseState = {
-  version: CRIATIVOOS_RELEASE.version,
-  releasePageUrl: CRIATIVOOS_RELEASE.releasePageUrl,
-  windows: {
-    filename: CRIATIVOOS_RELEASE.windowsFilename,
-    url: CRIATIVOOS_RELEASE.windowsUrl,
-  },
-  macDmg: {
-    filename: CRIATIVOOS_RELEASE.macDmgFilename,
-    url: CRIATIVOOS_RELEASE.macDmgUrl,
-  },
-  macZip: {
-    filename: CRIATIVOOS_RELEASE.macZipFilename,
-    url: CRIATIVOOS_RELEASE.macZipUrl,
-  },
-  linuxAppImage: {
-    filename: CRIATIVOOS_RELEASE.linuxAppImageFilename,
-    url: CRIATIVOOS_RELEASE.linuxAppImageUrl,
-  },
-  linuxTarGz: {
-    filename: CRIATIVOOS_RELEASE.linuxTarGzFilename,
-    url: CRIATIVOOS_RELEASE.linuxTarGzUrl,
-  },
-};
-
-function extractReleaseFromGithubPayload(ghData: {
-  tag_name?: string;
-  html_url?: string;
-  assets?: Array<{ name?: string; browser_download_url?: string }>;
-}): DynamicReleaseState | null {
-  const rawTag = String(ghData?.tag_name || "").trim();
-  if (!rawTag) return null;
-  const version = rawTag.startsWith("v") ? rawTag : `v${rawTag}`;
-  const assets = Array.isArray(ghData?.assets) ? ghData.assets : [];
-
-  const pick = (matcher: (lower: string) => boolean, fallback: ReleaseAssetLink): ReleaseAssetLink => {
-    const found = assets.find((asset) => {
-      const lower = String(asset?.name || "").toLowerCase();
-      return Boolean(asset?.browser_download_url) && !lower.endsWith(".blockmap") && matcher(lower);
-    });
-    return found
-      ? { filename: String(found.name), url: String(found.browser_download_url) }
-      : fallback;
-  };
-
-  return {
-    version,
-    releasePageUrl: ghData.html_url
-      ? String(ghData.html_url)
-      : `https://github.com/${CRIATIVOOS_RELEASE.githubRepo}/releases/tag/${version}`,
-    windows: pick((l) => l.endsWith(".exe"), INITIAL_RELEASE.windows),
-    macDmg: pick((l) => l.endsWith(".dmg"), INITIAL_RELEASE.macDmg),
-    macZip: pick(
-      (l) => l.endsWith(".zip") && (l.includes("mac") || l.includes("darwin") || l.includes("universal")),
-      INITIAL_RELEASE.macZip
-    ),
-    linuxAppImage: pick((l) => l.endsWith(".appimage"), INITIAL_RELEASE.linuxAppImage),
-    linuxTarGz: pick((l) => l.endsWith(".tar.gz"), INITIAL_RELEASE.linuxTarGz),
-  };
-}
+import {
+  type DynamicReleaseState,
+  INITIAL_RELEASE,
+  fetchLatestRelease,
+} from "../utils/fetchLatestRelease";
 
 export const ThankYouPage: React.FC = () => {
   const [release, setRelease] = useState<DynamicReleaseState>(INITIAL_RELEASE);
@@ -100,54 +29,12 @@ export const ThankYouPage: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
 
-    async function loadLatestRelease() {
-      try {
-        const apiRes = await fetch("/api/release/latest", {
-          headers: { Accept: "application/json" },
-        });
-        if (apiRes.ok) {
-          const contentType = apiRes.headers.get("content-type") || "";
-          if (contentType.includes("application/json")) {
-            const payload = (await apiRes.json()) as Partial<DynamicReleaseState>;
-            if (!cancelled && payload?.version && payload?.windows?.url) {
-              setRelease({
-                version: payload.version,
-                releasePageUrl: payload.releasePageUrl || INITIAL_RELEASE.releasePageUrl,
-                windows: payload.windows,
-                macDmg: payload.macDmg || INITIAL_RELEASE.macDmg,
-                macZip: payload.macZip || INITIAL_RELEASE.macZip,
-                linuxAppImage: payload.linuxAppImage || INITIAL_RELEASE.linuxAppImage,
-                linuxTarGz: payload.linuxTarGz || INITIAL_RELEASE.linuxTarGz,
-              });
-              return;
-            }
-          }
-        }
-      } catch {
-        // Fallback direto via GitHub API caso o host seja estatico sem backend Node/Vercel
+    void fetchLatestRelease().then((latest) => {
+      if (!cancelled) {
+        setRelease(latest);
       }
+    });
 
-      try {
-        const ghRes = await fetch(
-          `https://api.github.com/repos/${CRIATIVOOS_RELEASE.githubRepo}/releases/latest`,
-          { headers: { Accept: "application/vnd.github+json" } }
-        );
-        if (!ghRes.ok) return;
-        const ghData = (await ghRes.json()) as {
-          tag_name?: string;
-          html_url?: string;
-          assets?: Array<{ name?: string; browser_download_url?: string }>;
-        };
-        const parsed = extractReleaseFromGithubPayload(ghData);
-        if (!cancelled && parsed) {
-          setRelease(parsed);
-        }
-      } catch {
-        // Mantem fallback estatico silenciosamente
-      }
-    }
-
-    void loadLatestRelease();
     return () => {
       cancelled = true;
     };
@@ -274,12 +161,10 @@ export const ThankYouPage: React.FC = () => {
             Linux .tar.gz <ExternalLink className="h-3 w-3" />
           </a>
           <a
-            href={release.releasePageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={SITE_URLS.changelog}
             className="inline-flex items-center gap-1 hover:text-[#B9FC01]"
           >
-            Ver todos os arquivos de instalação <ExternalLink className="h-3 w-3" />
+            Ver novidades e histórico de versões
           </a>
         </div>
 

@@ -12,61 +12,23 @@ import {
   Users,
 } from "lucide-react";
 import { CriativoSymbol } from "../components/brand/CriativoSymbol";
+import { WORKSHOP_LINKS } from "../config/campaignLinks";
 import {
-  CRIATIVOOS_RELEASE,
-  WORKSHOP_LINKS,
-} from "../config/campaignLinks";
-
-interface ReleaseAssetLink {
-  filename: string;
-  url: string;
-}
-
-interface DynamicReleaseState {
-  version: string;
-  releasePageUrl: string;
-  windows: ReleaseAssetLink;
-  macDmg: ReleaseAssetLink;
-  linuxAppImage: ReleaseAssetLink;
-}
-
-const INITIAL_RELEASE: DynamicReleaseState = {
-  version: CRIATIVOOS_RELEASE.version,
-  releasePageUrl: CRIATIVOOS_RELEASE.releasePageUrl,
-  windows: {
-    filename: CRIATIVOOS_RELEASE.windowsFilename,
-    url: CRIATIVOOS_RELEASE.windowsUrl,
-  },
-  macDmg: {
-    filename: CRIATIVOOS_RELEASE.macDmgFilename,
-    url: CRIATIVOOS_RELEASE.macDmgUrl,
-  },
-  linuxAppImage: {
-    filename: CRIATIVOOS_RELEASE.linuxAppImageFilename,
-    url: CRIATIVOOS_RELEASE.linuxAppImageUrl,
-  },
-};
+  type DynamicReleaseState,
+  INITIAL_RELEASE,
+  fetchLatestRelease,
+} from "../utils/fetchLatestRelease";
 
 export const WorkshopThankYouPage: React.FC = () => {
   const [release, setRelease] = useState<DynamicReleaseState>(INITIAL_RELEASE);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/release/latest")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data || !data.version) return;
-        setRelease({
-          version: data.version || INITIAL_RELEASE.version,
-          releasePageUrl: data.releasePageUrl || INITIAL_RELEASE.releasePageUrl,
-          windows: data.windows?.url ? data.windows : INITIAL_RELEASE.windows,
-          macDmg: data.macDmg?.url ? data.macDmg : INITIAL_RELEASE.macDmg,
-          linuxAppImage: data.linuxAppImage?.url
-            ? data.linuxAppImage
-            : INITIAL_RELEASE.linuxAppImage,
-        });
-      })
-      .catch(() => undefined);
+    void fetchLatestRelease().then((latest) => {
+      if (active) {
+        setRelease(latest);
+      }
+    });
 
     return () => {
       active = false;

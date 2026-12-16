@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Download,
-  ExternalLink,
   RotateCcw,
   Search,
   Sparkles,
@@ -13,7 +12,7 @@ import {
   type ChangelogFilter,
   type ChangelogRelease,
 } from "../data/changelogData";
-import { CRIATIVOOS_RELEASE, SITE_URLS } from "../config/campaignLinks";
+import { SITE_URLS } from "../config/campaignLinks";
 import { ChangelogReleaseCard, formatReleaseDateLong } from "../components/changelog/ChangelogReleaseCard";
 import { Footer } from "../components/landing/Footer";
 import { SpecularButton } from "../components/fx/SpecularButton";
@@ -90,9 +89,6 @@ export const ChangelogPage: React.FC = () => {
   const [activeAnchor, setActiveAnchor] = useState<string>(
     CRIATIVOOS_CHANGELOG_RELEASES[0]?.anchor ?? "v1-0-9"
   );
-  const [latestReleaseUrl, setLatestReleaseUrl] = useState<string>(
-    CRIATIVOOS_RELEASE.releasePageUrl
-  );
 
   const indexScrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -110,22 +106,6 @@ export const ChangelogPage: React.FC = () => {
   );
 
   const latestRelease = CRIATIVOOS_CHANGELOG_RELEASES[0];
-
-  // Sincroniza URL da release no GitHub caso haja publicação mais nova no endpoint dinâmico
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/release/latest", { headers: { Accept: "application/json" } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { releasePageUrl?: string } | null) => {
-        if (!cancelled && data?.releasePageUrl) {
-          setLatestReleaseUrl(data.releasePageUrl);
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   // Rola até a âncora inicial (ex.: /changelog#v1-0-6) ao abrir a página
   useEffect(() => {
@@ -298,13 +278,10 @@ export const ChangelogPage: React.FC = () => {
                   <span>Baixar instaladores</span>
                 </a>
                 <a
-                  href={latestReleaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={SITE_URLS.supportCenter}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/25 hover:text-white"
                 >
-                  <span>Release no GitHub</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Central de Suporte</span>
                 </a>
               </div>
             </section>
