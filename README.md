@@ -54,6 +54,7 @@ O arquivo `vercel.json` e a função `api/health.js` já configuram framework Vi
   2. Confira **Diretório raiz:** `./`, **Comando de compilação:** `npm run build` e **Diretório de saída:** `dist`.
   3. **Variáveis de ambiente:** **não são obrigatórias** para o site subir no ar. Se ainda não cadastrar nada, o site publica normalmente com placeholders seguros (`#checkout-*`). Quando quiser ativar links reais de checkout e WhatsApp, adicione `VITE_CHECKOUT_*` e `VITE_SUPPORT_WHATSAPP_URL` antes de salvar e reimplantar.
   4. Clique em **Salvar e reimplantar**. O arquivo `public/.htaccess` é copiado automaticamente para `dist/.htaccess` garantindo todas as rotas SPA sem 404.
+  *(Nota: no preset estático `Vite`, a captura de leads da página `/folha-de-personagem` faz fallback automático para `POST https://painel.criativoaistudio.com.br/api/leads/public/folha-de-personagem-8k` com CORS e proteção de origem, sem expor o token do webhook no navegador. Para usar `FOLHA_PERSONAGEM_WEBHOOK_URL` e `/api/tickets` no próprio servidor, é necessário rodar o site com Node/Express via `server.js`.)*
   *(Nota: `app.js` + `server.js` também foram ajustados sem `top-level await` para compatibilidade caso execute sob `lsnode.js` em modo Express após `npm run build`.)*
 - **Via Hospedagem Web Tradicional / Estática (Apache/LiteSpeed):**
   1. Execute `npm run build` localmente.

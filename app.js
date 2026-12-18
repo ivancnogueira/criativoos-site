@@ -316,6 +316,7 @@ export function createSiteApp(options = {}) {
     let backedUp = false;
 
     if (webhookUrl && !isTestLead) {
+      const safeWebhookLogUrl = webhookUrl.split("?")[0];
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 4000);
       try {
@@ -330,8 +331,18 @@ export function createSiteApp(options = {}) {
           signal: controller.signal,
         });
         forwarded = whRes.ok;
-      } catch {
+        if (!whRes.ok) {
+          const detail = await whRes.text().catch(() => "");
+          console.error(
+            `[Lead Webhook] Falha HTTP ${whRes.status} ao enviar para ${safeWebhookLogUrl}: ${detail.slice(0, 300)}`
+          );
+        }
+      } catch (err) {
         forwarded = false;
+        console.error(
+          `[Lead Webhook] Erro de rede ao enviar para ${safeWebhookLogUrl}:`,
+          err instanceof Error ? err.message : String(err)
+        );
       } finally {
         clearTimeout(timeout);
       }

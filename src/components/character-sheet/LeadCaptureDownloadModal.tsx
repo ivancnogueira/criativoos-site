@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Download, Loader2, Lock, Mail, Phone, Sparkles, User, X } from "lucide-react";
+import { CRIATIVOOS_RELEASE } from "../../config/campaignLinks";
 
 export interface SavedLeadProfile {
   name: string;
@@ -9,6 +10,7 @@ export interface SavedLeadProfile {
 }
 
 export const LEAD_STORAGE_KEY = "criativoos_folha8k_lead_v1";
+export const FOLHA_LEAD_SOURCE_TAG = "folha-de-personagem-8k";
 
 export function readSavedLead(): SavedLeadProfile | null {
   try {
@@ -59,6 +61,84 @@ export function readCurrentUtms(): {
   }
 }
 
+interface LeadPostAttemptResult {
+  ok: boolean;
+  shouldFallback: boolean;
+  status: number;
+  reason?: string;
+}
+
+function resolveDirectLeadEndpoint(): string {
+  const envUrl = import.meta.env?.VITE_FOLHA_PERSONAGEM_WEBHOOK_URL;
+  if (typeof envUrl === "string" && envUrl.trim().length > 0) {
+    return envUrl.trim();
+  }
+  const painelBase = CRIATIVOOS_RELEASE.painelUrl.replace(/\/+$/, "");
+  return `${painelBase}/api/leads/public/${FOLHA_LEAD_SOURCE_TAG}`;
+}
+
+async function postLeadJson(
+  url: string,
+  body: Record<string, unknown>,
+  timeoutMs: number
+): Promise<LeadPostAttemptResult> {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
+    const isJson = contentType.includes("application/json");
+
+    if (!isJson) {
+      return {
+        ok: false,
+        shouldFallback: true,
+        status: res.status,
+        reason: `non_json_response:${contentType || "unknown"}`,
+      };
+    }
+
+    if (res.ok) {
+      let data: { ok?: boolean } | null = null;
+      try {
+        data = (await res.json()) as { ok?: boolean };
+      } catch {
+        data = null;
+      }
+      if (data && data.ok === false) {
+        return {
+          ok: false,
+          shouldFallback: false,
+          status: res.status,
+          reason: "api_returned_ok_false",
+        };
+      }
+      return { ok: true, shouldFallback: false, status: res.status };
+    }
+
+    const shouldFallback = res.status === 404 || res.status === 405 || res.status >= 500;
+    return {
+      ok: false,
+      shouldFallback,
+      status: res.status,
+      reason: `http_${res.status}`,
+    };
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : "network_error";
+    return { ok: false, shouldFallback: true, status: 0, reason };
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
 export async function dispatchLeadCapture(payload: {
   name: string;
   email: string;
@@ -66,26 +146,33 @@ export async function dispatchLeadCapture(payload: {
   asset_label: string;
   lang: string;
   slots_loaded: number;
-}): Promise<void> {
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 4000);
-  try {
-    const utms = readCurrentUtms();
-    await fetch("/api/leads/folha-personagem", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...payload,
-        page_path: window.location.pathname || "/folha-de-personagem",
-        ...utms,
-      }),
-      signal: controller.signal,
-    });
-  } catch {
-    // Nunca bloqueia o download 8K do usuario se houver oscilacao de rede
-  } finally {
-    window.clearTimeout(timeout);
+}): Promise<boolean> {
+  const utms = readCurrentUtms();
+  const body = {
+    ...payload,
+    source_tag: FOLHA_LEAD_SOURCE_TAG,
+    page_path: window.location.pathname || "/folha-de-personagem",
+    ...utms,
+    website: "",
+  };
+
+  // Em hospedagem Node/Express usa /api/leads/folha-personagem; em SPA estatica (Vite/Hostinger) cai no endpoint publico do painel
+  const localAttempt = await postLeadJson("/api/leads/folha-personagem", body, 4000);
+  if (localAttempt.ok) return true;
+  if (!localAttempt.shouldFallback) {
+    console.warn("[Folha8K Lead] Rejeitado pelo endpoint local:", localAttempt);
+    return false;
   }
+
+  const directUrl = resolveDirectLeadEndpoint();
+  const directAttempt = await postLeadJson(directUrl, body, 6000);
+  if (directAttempt.ok) return true;
+
+  console.warn("[Folha8K Lead] Falha ao encaminhar lead ao painel:", {
+    url: directUrl,
+    ...directAttempt,
+  });
+  return false;
 }
 
 function formatWhatsappMask(raw: string): string {

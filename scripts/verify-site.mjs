@@ -317,6 +317,12 @@ async function run() {
     const okLeadJson = await okLeadRes.json();
     assert.equal(okLeadJson.ok, true);
 
+    const leadModalSrc = readUtf8("src/components/character-sheet/LeadCaptureDownloadModal.tsx");
+    assert.ok(
+      leadModalSrc.includes("/api/leads/public/") && leadModalSrc.includes("application/json"),
+      "LeadCaptureDownloadModal precisa validar JSON e ter fallback para /api/leads/public/ em hospedagem Vite estatica"
+    );
+
     for (const [seoPath, expectedCt] of [
       ["/robots.txt", "text/plain"],
       ["/sitemap.xml", "application/xml"],
