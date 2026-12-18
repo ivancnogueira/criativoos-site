@@ -45,6 +45,37 @@ export const CHANGELOG_CATEGORY_META: Record<
 
 export const CRIATIVOOS_CHANGELOG_RELEASES: readonly ChangelogRelease[] = [
   {
+    version: "v1.3.1",
+    anchor: "v1-3-1",
+    date: "2026-12-18",
+    summary:
+      "Hotfix v1.3.1: correcao definitiva do login Google Antigravity (CLI 1.5.29+) com fluxo oficial acp --login e campo de codigo OAuth no Desktop e VPS, alem do novo modal de Novidades em 2 colunas com palco animado de avatares rotativos.",
+    groups: [
+      {
+        type: "added",
+        heading: "Novidades",
+        items: [
+          "Novo modal de Novidades em 2 colunas com palco animado de avatares rotativos que conversam, reagem ao cursor e renovam o elenco automaticamente a cada nova versao.",
+          "Campo integrado para colar o codigo de autorizacao ou URL completa do Google no Onboarding e na tela de Conectores (Desktop e servidores remotos VPS).",
+        ],
+      },
+      {
+        type: "changed",
+        heading: "Melhorias",
+        items: [
+          "Fluxo de autenticacao Google do Antigravity migrado para o modo oficial acp --login, mantendo a CLI sempre atualizada e evitando abas duplicadas no navegador.",
+        ],
+      },
+      {
+        type: "fixed",
+        heading: "Correcoes",
+        items: [
+          "Corrigida a tela preta exibida ao conectar novas contas Google Antigravity nas versoes 1.5.29 a 1.6.0 da CLI causada por ausencia de cookie CSRF na pagina local de onboarding.",
+        ],
+      },
+    ],
+  },
+  {
     version: "v1.3.0",
     anchor: "v1-3-0",
     date: "2026-12-16",
